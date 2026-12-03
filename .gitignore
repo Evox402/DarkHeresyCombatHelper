@@ -6,3 +6,4 @@ coverage
 book/
 *.pdf
 .claude/settings.local.json
+meta/screens/

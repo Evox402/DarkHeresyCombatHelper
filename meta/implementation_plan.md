@@ -14,22 +14,22 @@ covered by the §8 acceptance tests.
 screenshot of Home and Ranged at 390×844.
 
 ### Tasks
-- [ ] **T1.1** Import handoff
+- [x] **T1.1** Import handoff
   - Read `design-handoff/HANDOVER.md`. Move the exported project into the repo root (keep
     `design-handoff/` as the untouched original). Add `.gitignore` (node_modules, dist, book/, *.pdf).
   - Acceptance: WHEN `npm install && npm run dev` runs THEN Home renders with four tiles.
   - Dependencies: none
-- [ ] **T1.2** Gap report vs PRD
+- [x] **T1.2** Gap report vs PRD
   - Compare HANDOVER.md + code to PRD MVP list and `modifier-rules.md`; write findings into
     `meta/worklog.md` (screens missing, logic mocked, deviations from SPEC data models).
   - Acceptance: WHEN reading the worklog entry THEN every PRD MVP bullet is marked done / partial / missing.
   - Dependencies: T1.1
-- [ ] **T1.3** Rules definitions match spec
+- [x] **T1.3** Rules definitions match spec
   - Align `src/rules/modifiers.ts` ids/values/groups/lifetimes with `modifier-rules.md` §3–6 (+ weapon
     auto-mods). Copy `meta/data/weapons.json` to `src/data/` if the handoff diverged.
   - Acceptance: WHEN grepping each id from modifier-rules.md THEN it exists in modifiers.ts with the same value.
   - Dependencies: T1.1
-- [ ] **T1.4** Acceptance tests
+- [x] **T1.4** Acceptance tests
   - `src/rules/compute.test.ts`: one test per §8 row; plus cap ±60, range bands (Long Las 75/300/450),
     Extra Grip/Compact halving, disable reasons (Called Shot + Semi, Inaccurate aim, Parry vs ranged).
     Fix `compute.ts` until green (rules doc wins).

@@ -1,0 +1,1137 @@
+[
+ {
+  "id": "laspistol",
+  "name": "Laspistol",
+  "classes": [
+   "pistol"
+  ],
+  "group": "Las",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10+2 E",
+  "pen": "0",
+  "qualities": [
+   "Reliable"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "las-carbine",
+  "name": "Las Carbine",
+  "classes": [
+   "basic"
+  ],
+  "group": "Las",
+  "range": 60,
+  "rof": {
+   "single": true,
+   "semi": 2,
+   "full": null
+  },
+  "damage": "1d10+2 E",
+  "pen": "0",
+  "qualities": [
+   "Reliable"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "lasgun",
+  "name": "Lasgun",
+  "classes": [
+   "basic"
+  ],
+  "group": "Las",
+  "range": 100,
+  "rof": {
+   "single": true,
+   "semi": 3,
+   "full": null
+  },
+  "damage": "1d10+3 E",
+  "pen": "0",
+  "qualities": [
+   "Reliable"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "long-las",
+  "name": "Long Las",
+  "classes": [
+   "basic"
+  ],
+  "group": "Las",
+  "range": 150,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10+3 E",
+  "pen": "1",
+  "qualities": [
+   "Accurate",
+   "Reliable"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "mp-lascannon",
+  "name": "MP Lascannon",
+  "classes": [
+   "heavy"
+  ],
+  "group": "Las",
+  "range": 300,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "5d10+10 E",
+  "pen": "10",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "autopistol",
+  "name": "Autopistol",
+  "classes": [
+   "pistol"
+  ],
+  "group": "SP",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": 6
+  },
+  "damage": "1d10+2 I",
+  "pen": "0",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "stub-revolver",
+  "name": "Stub Revolver",
+  "classes": [
+   "pistol"
+  ],
+  "group": "SP",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10+3 I",
+  "pen": "0",
+  "qualities": [
+   "Reliable"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "stub-automatic",
+  "name": "Stub Automatic",
+  "classes": [
+   "pistol"
+  ],
+  "group": "SP",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": 3,
+   "full": null
+  },
+  "damage": "1d10+3 I",
+  "pen": "0",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "hand-cannon",
+  "name": "Hand Cannon",
+  "classes": [
+   "pistol"
+  ],
+  "group": "SP",
+  "range": 35,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10+4 I",
+  "pen": "2",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "autogun",
+  "name": "Autogun",
+  "classes": [
+   "basic"
+  ],
+  "group": "SP",
+  "range": 90,
+  "rof": {
+   "single": true,
+   "semi": 3,
+   "full": 10
+  },
+  "damage": "1d10+3 I",
+  "pen": "0",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "hunting-rifle",
+  "name": "Hunting Rifle",
+  "classes": [
+   "basic"
+  ],
+  "group": "SP",
+  "range": 150,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10+3 I",
+  "pen": "0",
+  "qualities": [
+   "Accurate"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "shotgun",
+  "name": "Shotgun",
+  "classes": [
+   "basic"
+  ],
+  "group": "SP",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10+4 I",
+  "pen": "0",
+  "qualities": [
+   "Scatter",
+   "Reliable"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "pump-action-shotgun",
+  "name": "Pump-Action Shotgun",
+  "classes": [
+   "basic"
+  ],
+  "group": "SP",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10+4 I",
+  "pen": "0",
+  "qualities": [
+   "Scatter"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "combat-shotgun",
+  "name": "Combat Shotgun",
+  "classes": [
+   "basic"
+  ],
+  "group": "SP",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": 3,
+   "full": null
+  },
+  "damage": "1d10+4 I",
+  "pen": "0",
+  "qualities": [
+   "Scatter"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "heavy-stubber",
+  "name": "Heavy Stubber",
+  "classes": [
+   "heavy"
+  ],
+  "group": "SP",
+  "range": 120,
+  "rof": {
+   "single": false,
+   "semi": null,
+   "full": 10
+  },
+  "damage": "1d10+4 I",
+  "pen": "3",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "bolt-pistol",
+  "name": "Bolt Pistol",
+  "classes": [
+   "pistol"
+  ],
+  "group": "Bolt",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": 2,
+   "full": null
+  },
+  "damage": "1d10+5 X",
+  "pen": "4",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "boltgun",
+  "name": "Boltgun",
+  "classes": [
+   "basic"
+  ],
+  "group": "Bolt",
+  "range": 90,
+  "rof": {
+   "single": true,
+   "semi": 2,
+   "full": null
+  },
+  "damage": "1d10+5 X",
+  "pen": "4",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "heavy-bolter",
+  "name": "Heavy Bolter",
+  "classes": [
+   "heavy"
+  ],
+  "group": "Bolt",
+  "range": 120,
+  "rof": {
+   "single": false,
+   "semi": null,
+   "full": 10
+  },
+  "damage": "2d10 X",
+  "pen": "5",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "inferno-pistol",
+  "name": "Inferno Pistol",
+  "classes": [
+   "pistol"
+  ],
+  "group": "Melta",
+  "range": 10,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "2d10+4 E",
+  "pen": "12",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "meltagun",
+  "name": "Meltagun",
+  "classes": [
+   "basic"
+  ],
+  "group": "Melta",
+  "range": 20,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "2d10+4 E",
+  "pen": "12",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "plasma-pistol",
+  "name": "Plasma Pistol",
+  "classes": [
+   "pistol"
+  ],
+  "group": "Plasma",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10+6 E",
+  "pen": "6",
+  "qualities": [
+   "Recharge",
+   "Overheats"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "plasma-gun",
+  "name": "Plasma Gun",
+  "classes": [
+   "basic"
+  ],
+  "group": "Plasma",
+  "range": 90,
+  "rof": {
+   "single": true,
+   "semi": 2,
+   "full": null
+  },
+  "damage": "1d10+6 E",
+  "pen": "6",
+  "qualities": [
+   "Recharge",
+   "Overheats"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "hand-flamer",
+  "name": "Hand Flamer",
+  "classes": [
+   "pistol"
+  ],
+  "group": "Flame",
+  "range": 10,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10+4 E",
+  "pen": "2",
+  "qualities": [
+   "Flame"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "flamer",
+  "name": "Flamer",
+  "classes": [
+   "basic"
+  ],
+  "group": "Flame",
+  "range": 20,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10+4 E",
+  "pen": "3",
+  "qualities": [
+   "Flame"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "bolas",
+  "name": "Bolas",
+  "classes": [
+   "thrown"
+  ],
+  "group": "Primitive",
+  "range": 10,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "—",
+  "pen": "0",
+  "qualities": [
+   "Primitive",
+   "Snare",
+   "Inaccurate"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "hand-bow",
+  "name": "Hand Bow",
+  "classes": [
+   "pistol"
+  ],
+  "group": "Primitive",
+  "range": 15,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10 R",
+  "pen": "0",
+  "qualities": [
+   "Primitive"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "flintlock-pistol",
+  "name": "Flintlock Pistol",
+  "classes": [
+   "pistol"
+  ],
+  "group": "Primitive",
+  "range": 15,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10+2 I",
+  "pen": "0",
+  "qualities": [
+   "Primitive",
+   "Unreliable",
+   "Inaccurate"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "musket",
+  "name": "Musket",
+  "classes": [
+   "basic"
+  ],
+  "group": "Primitive",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10+2 I",
+  "pen": "0",
+  "qualities": [
+   "Primitive",
+   "Unreliable",
+   "Inaccurate"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "bow",
+  "name": "Bow",
+  "classes": [
+   "basic"
+  ],
+  "group": "Primitive",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10 R",
+  "pen": "0",
+  "qualities": [
+   "Primitive",
+   "Reliable"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "sling",
+  "name": "Sling",
+  "classes": [
+   "basic"
+  ],
+  "group": "Primitive",
+  "range": 15,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10-2 I",
+  "pen": "0",
+  "qualities": [
+   "Primitive"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "crossbow",
+  "name": "Crossbow",
+  "classes": [
+   "basic"
+  ],
+  "group": "Primitive",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10 R",
+  "pen": "0",
+  "qualities": [
+   "Primitive"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "grenade-launcher",
+  "name": "Grenade Launcher",
+  "classes": [
+   "basic"
+  ],
+  "group": "Launcher",
+  "range": 60,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "*",
+  "pen": "*",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "rpg-launcher",
+  "name": "RPG Launcher",
+  "classes": [
+   "heavy"
+  ],
+  "group": "Launcher",
+  "range": 120,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "*",
+  "pen": "*",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "frag",
+  "name": "Frag",
+  "classes": [
+   "thrown"
+  ],
+  "group": "Thrown",
+  "range": "SB×3",
+  "rof": null,
+  "damage": "2d10 X",
+  "pen": "0",
+  "qualities": [
+   "Blast (4)"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "krak",
+  "name": "Krak",
+  "classes": [
+   "thrown"
+  ],
+  "group": "Thrown",
+  "range": "SB×3",
+  "rof": null,
+  "damage": "2d10+4 X",
+  "pen": "6",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "blind",
+  "name": "Blind",
+  "classes": [
+   "thrown"
+  ],
+  "group": "Thrown",
+  "range": "SB×3",
+  "rof": null,
+  "damage": "—",
+  "pen": "0",
+  "qualities": [
+   "Smoke"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "photon-flash",
+  "name": "Photon Flash",
+  "classes": [
+   "thrown"
+  ],
+  "group": "Thrown",
+  "range": "SB×3",
+  "rof": null,
+  "damage": "Special",
+  "pen": "0",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "hallucinogen",
+  "name": "Hallucinogen",
+  "classes": [
+   "thrown"
+  ],
+  "group": "Thrown",
+  "range": "SB×3",
+  "rof": null,
+  "damage": "Special",
+  "pen": "0",
+  "qualities": [],
+  "twoHanded": false
+ },
+ {
+  "id": "fire-bomb",
+  "name": "Fire Bomb",
+  "classes": [
+   "thrown"
+  ],
+  "group": "Thrown",
+  "range": "SB×3",
+  "rof": null,
+  "damage": "1d10+3 E",
+  "pen": "6",
+  "qualities": [
+   "Blast (3)"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "needle-pistol",
+  "name": "Needle Pistol",
+  "classes": [
+   "pistol"
+  ],
+  "group": "Exotic",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10 R",
+  "pen": "0",
+  "qualities": [
+   "Accurate",
+   "Toxic"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "web-pistol",
+  "name": "Web Pistol",
+  "classes": [
+   "pistol"
+  ],
+  "group": "Exotic",
+  "range": 30,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "—",
+  "pen": "0",
+  "qualities": [
+   "Snare"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "needle-rifle",
+  "name": "Needle Rifle",
+  "classes": [
+   "basic"
+  ],
+  "group": "Exotic",
+  "range": 180,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "1d10 R",
+  "pen": "0",
+  "qualities": [
+   "Accurate",
+   "Toxic"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "webber",
+  "name": "Webber",
+  "classes": [
+   "basic"
+  ],
+  "group": "Exotic",
+  "range": 50,
+  "rof": {
+   "single": true,
+   "semi": null,
+   "full": null
+  },
+  "damage": "—",
+  "pen": "0",
+  "qualities": [
+   "Blast (5)",
+   "Snare"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "axe",
+  "name": "Axe",
+  "classes": [
+   "melee"
+  ],
+  "group": "Primitive",
+  "range": null,
+  "rof": null,
+  "damage": "1d10+1 R",
+  "pen": "0",
+  "qualities": [
+   "Primitive",
+   "Unbalanced"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "brass-knuckles",
+  "name": "Brass Knuckles",
+  "classes": [
+   "melee"
+  ],
+  "group": "Primitive",
+  "range": null,
+  "rof": null,
+  "damage": "1d5–1 I",
+  "pen": "0",
+  "qualities": [
+   "Primitive"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "club",
+  "name": "Club",
+  "classes": [
+   "melee"
+  ],
+  "group": "Primitive",
+  "range": null,
+  "rof": null,
+  "damage": "1d10 I",
+  "pen": "0",
+  "qualities": [
+   "Primitive"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "flail",
+  "name": "Flail",
+  "classes": [
+   "melee"
+  ],
+  "group": "Primitive",
+  "range": null,
+  "rof": null,
+  "damage": "1d10+2 I",
+  "pen": "0",
+  "qualities": [
+   "Flexible",
+   "Primitive"
+  ],
+  "twoHanded": true
+ },
+ {
+  "id": "great-weapon",
+  "name": "Great Weapon",
+  "classes": [
+   "melee"
+  ],
+  "group": "Primitive",
+  "range": null,
+  "rof": null,
+  "damage": "2d10 R",
+  "pen": "2",
+  "qualities": [
+   "Primitive",
+   "Unwieldy"
+  ],
+  "twoHanded": true
+ },
+ {
+  "id": "hammer",
+  "name": "Hammer",
+  "classes": [
+   "melee"
+  ],
+  "group": "Primitive",
+  "range": null,
+  "rof": null,
+  "damage": "1d10+1 I",
+  "pen": "0",
+  "qualities": [
+   "Primitive",
+   "Unbalanced"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "improvised",
+  "name": "Improvised",
+  "classes": [
+   "melee"
+  ],
+  "group": "Primitive",
+  "range": null,
+  "rof": null,
+  "damage": "1d10–2 I",
+  "pen": "0",
+  "qualities": [
+   "Primitive",
+   "Unbalanced"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "knife",
+  "name": "Knife",
+  "classes": [
+   "melee",
+   "thrown"
+  ],
+  "group": "Primitive",
+  "range": 3,
+  "rof": null,
+  "damage": "1d5 R",
+  "pen": "0",
+  "qualities": [
+   "Primitive"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "throwing-star-knife",
+  "name": "Throwing Star/Knife",
+  "classes": [
+   "thrown"
+  ],
+  "group": "Primitive",
+  "range": 5,
+  "rof": null,
+  "damage": "1d5 R",
+  "pen": "0",
+  "qualities": [
+   "Primitive"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "shield",
+  "name": "Shield",
+  "classes": [
+   "melee"
+  ],
+  "group": "Primitive",
+  "range": null,
+  "rof": null,
+  "damage": "1d5 I",
+  "pen": "0",
+  "qualities": [
+   "Defensive",
+   "Primitive"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "spear",
+  "name": "Spear",
+  "classes": [
+   "melee",
+   "thrown"
+  ],
+  "group": "Primitive",
+  "range": 10,
+  "rof": null,
+  "damage": "1d10 R",
+  "pen": "0",
+  "qualities": [
+   "Primitive"
+  ],
+  "twoHanded": true
+ },
+ {
+  "id": "sword",
+  "name": "Sword",
+  "classes": [
+   "melee"
+  ],
+  "group": "Primitive",
+  "range": null,
+  "rof": null,
+  "damage": "1d10 R",
+  "pen": "0",
+  "qualities": [
+   "Balanced",
+   "Primitive"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "staff",
+  "name": "Staff",
+  "classes": [
+   "melee"
+  ],
+  "group": "Primitive",
+  "range": null,
+  "rof": null,
+  "damage": "1d10 I",
+  "pen": "0",
+  "qualities": [
+   "Balanced",
+   "Primitive"
+  ],
+  "twoHanded": true
+ },
+ {
+  "id": "chainsword",
+  "name": "Chainsword",
+  "classes": [
+   "melee"
+  ],
+  "group": "Chain",
+  "range": null,
+  "rof": null,
+  "damage": "1d10+2 R",
+  "pen": "2",
+  "qualities": [
+   "Balanced",
+   "Tearing"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "chain-axe",
+  "name": "Chain Axe",
+  "classes": [
+   "melee"
+  ],
+  "group": "Chain",
+  "range": null,
+  "rof": null,
+  "damage": "1d10+4 R",
+  "pen": "2",
+  "qualities": [
+   "Tearing"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "power-blade",
+  "name": "Power Blade",
+  "classes": [
+   "melee"
+  ],
+  "group": "Power",
+  "range": null,
+  "rof": null,
+  "damage": "1d10+3 E",
+  "pen": "6",
+  "qualities": [
+   "Power Field"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "power-sword",
+  "name": "Power Sword",
+  "classes": [
+   "melee"
+  ],
+  "group": "Power",
+  "range": null,
+  "rof": null,
+  "damage": "1d10+5 E",
+  "pen": "6",
+  "qualities": [
+   "Balanced",
+   "Power Field"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "shock-maul",
+  "name": "Shock Maul",
+  "classes": [
+   "melee"
+  ],
+  "group": "Shock",
+  "range": null,
+  "rof": null,
+  "damage": "1d10 I",
+  "pen": "0",
+  "qualities": [
+   "Shocking"
+  ],
+  "twoHanded": false
+ },
+ {
+  "id": "electro-flail",
+  "name": "Electro-Flail",
+  "classes": [
+   "melee"
+  ],
+  "group": "Shock",
+  "range": null,
+  "rof": null,
+  "damage": "1d10+2 I",
+  "pen": "0",
+  "qualities": [
+   "Flexible",
+   "Shocking"
+  ],
+  "twoHanded": true
+ }
+]
