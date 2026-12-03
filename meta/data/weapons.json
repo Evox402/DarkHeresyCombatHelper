@@ -1,0 +1,1512 @@
+{
+ "_note": "Dark Heresy core rulebook weapon profiles (Tables 5-7..5-9), extracted from the RulesetAnalyzer dark-heresy ruleset. range: metres (int), string like 'SB×3' for thrown, null = melee only. rof null = melee/thrown. twoHanded: marked † in the book. Grenade Launcher/RPG damage depends on the loaded grenade/missile. trainingGroup = Talent group required (Pistol/Basic/Heavy/Melee/Thrown Weapon Training (<group>)); without it: -20 and ranged counts Unreliable.",
+ "weapons": [
+  {
+   "id": "laspistol",
+   "name": "Laspistol",
+   "class": [
+    "pistol"
+   ],
+   "trainingGroup": "Las",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10+2 E",
+   "pen": "0",
+   "clip": "30",
+   "reload": "Full",
+   "qualities": [
+    "Reliable"
+   ],
+   "weight": "1.5kg",
+   "cost": "50",
+   "availability": "Common",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "las-carbine",
+   "name": "Las Carbine",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Las",
+   "range": 60,
+   "rof": {
+    "single": true,
+    "semi": 2,
+    "full": null
+   },
+   "damage": "1d10+2 E",
+   "pen": "0",
+   "clip": "40",
+   "reload": "Full",
+   "qualities": [
+    "Reliable"
+   ],
+   "weight": "3kg",
+   "cost": "75",
+   "availability": "Common",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "lasgun",
+   "name": "Lasgun",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Las",
+   "range": 100,
+   "rof": {
+    "single": true,
+    "semi": 3,
+    "full": null
+   },
+   "damage": "1d10+3 E",
+   "pen": "0",
+   "clip": "60",
+   "reload": "Full",
+   "qualities": [
+    "Reliable"
+   ],
+   "weight": "4kg",
+   "cost": "75",
+   "availability": "Common",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "long-las",
+   "name": "Long Las",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Las",
+   "range": 150,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10+3 E",
+   "pen": "1",
+   "clip": "40",
+   "reload": "Full",
+   "qualities": [
+    "Accurate",
+    "Reliable"
+   ],
+   "weight": "4.5kg",
+   "cost": "100",
+   "availability": "Scarce",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "mp-lascannon",
+   "name": "MP Lascannon",
+   "class": [
+    "heavy"
+   ],
+   "trainingGroup": "Las",
+   "range": 300,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "5d10+10 E",
+   "pen": "10",
+   "clip": "5",
+   "reload": "2Full",
+   "qualities": [],
+   "weight": "55kg",
+   "cost": "5,000",
+   "availability": "Very Rare",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "autopistol",
+   "name": "Autopistol",
+   "class": [
+    "pistol"
+   ],
+   "trainingGroup": "SP",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": 6
+   },
+   "damage": "1d10+2 I",
+   "pen": "0",
+   "clip": "18",
+   "reload": "Full",
+   "qualities": [],
+   "weight": "2.5kg",
+   "cost": "75",
+   "availability": "Common",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "stub-revolver",
+   "name": "Stub Revolver",
+   "class": [
+    "pistol"
+   ],
+   "trainingGroup": "SP",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10+3 I",
+   "pen": "0",
+   "clip": "6",
+   "reload": "2Full",
+   "qualities": [
+    "Reliable"
+   ],
+   "weight": "1kg",
+   "cost": "40",
+   "availability": "Plentiful",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "stub-automatic",
+   "name": "Stub Automatic",
+   "class": [
+    "pistol"
+   ],
+   "trainingGroup": "SP",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": 3,
+    "full": null
+   },
+   "damage": "1d10+3 I",
+   "pen": "0",
+   "clip": "9",
+   "reload": "Full",
+   "qualities": [],
+   "weight": "1.5kg",
+   "cost": "50",
+   "availability": "Plentiful",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "hand-cannon",
+   "name": "Hand Cannon",
+   "class": [
+    "pistol"
+   ],
+   "trainingGroup": "SP",
+   "range": 35,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10+4 I",
+   "pen": "2",
+   "clip": "5",
+   "reload": "2Full",
+   "qualities": [],
+   "weight": "3kg",
+   "cost": "65",
+   "availability": "Average",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "autogun",
+   "name": "Autogun",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "SP",
+   "range": 90,
+   "rof": {
+    "single": true,
+    "semi": 3,
+    "full": 10
+   },
+   "damage": "1d10+3 I",
+   "pen": "0",
+   "clip": "30",
+   "reload": "Full",
+   "qualities": [],
+   "weight": "3.5kg",
+   "cost": "100",
+   "availability": "Average",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "hunting-rifle",
+   "name": "Hunting Rifle",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "SP",
+   "range": 150,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10+3 I",
+   "pen": "0",
+   "clip": "5",
+   "reload": "Full",
+   "qualities": [
+    "Accurate"
+   ],
+   "weight": "5kg",
+   "cost": "100",
+   "availability": "Scarce",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "shotgun",
+   "name": "Shotgun",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "SP",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10+4 I",
+   "pen": "0",
+   "clip": "2",
+   "reload": "2Full",
+   "qualities": [
+    "Scatter",
+    "Reliable"
+   ],
+   "weight": "5kg",
+   "cost": "60",
+   "availability": "Common",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "pump-action-shotgun",
+   "name": "Pump-Action Shotgun",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "SP",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10+4 I",
+   "pen": "0",
+   "clip": "8",
+   "reload": "2Full",
+   "qualities": [
+    "Scatter"
+   ],
+   "weight": "5kg",
+   "cost": "75",
+   "availability": "Average",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "combat-shotgun",
+   "name": "Combat Shotgun",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "SP",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": 3,
+    "full": null
+   },
+   "damage": "1d10+4 I",
+   "pen": "0",
+   "clip": "18",
+   "reload": "Full",
+   "qualities": [
+    "Scatter"
+   ],
+   "weight": "6.5kg",
+   "cost": "150",
+   "availability": "Scarce",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "heavy-stubber",
+   "name": "Heavy Stubber",
+   "class": [
+    "heavy"
+   ],
+   "trainingGroup": "SP",
+   "range": 120,
+   "rof": {
+    "single": false,
+    "semi": null,
+    "full": 10
+   },
+   "damage": "1d10+4 I",
+   "pen": "3",
+   "clip": "200",
+   "reload": "2Full",
+   "qualities": [],
+   "weight": "35kg",
+   "cost": "750",
+   "availability": "Scarce",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "bolt-pistol",
+   "name": "Bolt Pistol",
+   "class": [
+    "pistol"
+   ],
+   "trainingGroup": "Bolt",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": 2,
+    "full": null
+   },
+   "damage": "1d10+5 X",
+   "pen": "4",
+   "clip": "8",
+   "reload": "Full",
+   "qualities": [],
+   "weight": "3.5 kg",
+   "cost": "250",
+   "availability": "Rare",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "boltgun",
+   "name": "Boltgun",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Bolt",
+   "range": 90,
+   "rof": {
+    "single": true,
+    "semi": 2,
+    "full": null
+   },
+   "damage": "1d10+5 X",
+   "pen": "4",
+   "clip": "24",
+   "reload": "Full",
+   "qualities": [],
+   "weight": "7 kg",
+   "cost": "500",
+   "availability": "Very Rare",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "heavy-bolter",
+   "name": "Heavy Bolter",
+   "class": [
+    "heavy"
+   ],
+   "trainingGroup": "Bolt",
+   "range": 120,
+   "rof": {
+    "single": false,
+    "semi": null,
+    "full": 10
+   },
+   "damage": "2d10 X",
+   "pen": "5",
+   "clip": "60",
+   "reload": "2Full",
+   "qualities": [],
+   "weight": "40 kg",
+   "cost": "2,000",
+   "availability": "Very Rare",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "inferno-pistol",
+   "name": "Inferno Pistol",
+   "class": [
+    "pistol"
+   ],
+   "trainingGroup": "Melta",
+   "range": 10,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "2d10+4 E",
+   "pen": "12",
+   "clip": "3",
+   "reload": "Full",
+   "qualities": [],
+   "weight": "2.5 kg",
+   "cost": "7,500",
+   "availability": "Very Rare",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "meltagun",
+   "name": "Meltagun",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Melta",
+   "range": 20,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "2d10+4 E",
+   "pen": "12",
+   "clip": "5",
+   "reload": "2Full",
+   "qualities": [],
+   "weight": "8 kg",
+   "cost": "4,000",
+   "availability": "Rare",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "plasma-pistol",
+   "name": "Plasma Pistol",
+   "class": [
+    "pistol"
+   ],
+   "trainingGroup": "Plasma",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10+6 E",
+   "pen": "6",
+   "clip": "10",
+   "reload": "4Full",
+   "qualities": [
+    "Recharge",
+    "Overheats"
+   ],
+   "weight": "4 kg",
+   "cost": "4,000",
+   "availability": "Very Rare",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "plasma-gun",
+   "name": "Plasma Gun",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Plasma",
+   "range": 90,
+   "rof": {
+    "single": true,
+    "semi": 2,
+    "full": null
+   },
+   "damage": "1d10+6 E",
+   "pen": "6",
+   "clip": "20",
+   "reload": "8Full",
+   "qualities": [
+    "Recharge",
+    "Overheats"
+   ],
+   "weight": "11 kg",
+   "cost": "3,000",
+   "availability": "Very Rare",
+   "twoHanded": false,
+   "source": "core:p130"
+  },
+  {
+   "id": "hand-flamer",
+   "name": "Hand Flamer",
+   "class": [
+    "pistol"
+   ],
+   "trainingGroup": "Flame",
+   "range": 10,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10+4 E",
+   "pen": "2",
+   "clip": "2",
+   "reload": "2Full",
+   "qualities": [
+    "Flame"
+   ],
+   "weight": "3.5 kg",
+   "cost": "200",
+   "availability": "Rare",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "flamer",
+   "name": "Flamer",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Flame",
+   "range": 20,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10+4 E",
+   "pen": "3",
+   "clip": "3",
+   "reload": "2Full",
+   "qualities": [
+    "Flame"
+   ],
+   "weight": "6 kg",
+   "cost": "300",
+   "availability": "Scarce",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "bolas",
+   "name": "Bolas",
+   "class": [
+    "thrown"
+   ],
+   "trainingGroup": "Primitive",
+   "range": 10,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "—",
+   "pen": "0",
+   "clip": "1",
+   "reload": "—",
+   "qualities": [
+    "Primitive",
+    "Snare",
+    "Inaccurate"
+   ],
+   "weight": "1.5 kg",
+   "cost": "10",
+   "availability": "Average",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "hand-bow",
+   "name": "Hand Bow",
+   "class": [
+    "pistol"
+   ],
+   "trainingGroup": "Primitive",
+   "range": 15,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10 R",
+   "pen": "0",
+   "clip": "1",
+   "reload": "Full",
+   "qualities": [
+    "Primitive"
+   ],
+   "weight": "1 kg",
+   "cost": "200",
+   "availability": "Rare",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "flintlock-pistol",
+   "name": "Flintlock Pistol",
+   "class": [
+    "pistol"
+   ],
+   "trainingGroup": "Primitive",
+   "range": 15,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10+2 I",
+   "pen": "0",
+   "clip": "1",
+   "reload": "3Full",
+   "qualities": [
+    "Primitive",
+    "Unreliable",
+    "Inaccurate"
+   ],
+   "weight": "4 kg",
+   "cost": "10",
+   "availability": "Common",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "musket",
+   "name": "Musket",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Primitive",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10+2 I",
+   "pen": "0",
+   "clip": "1",
+   "reload": "5Full",
+   "qualities": [
+    "Primitive",
+    "Unreliable",
+    "Inaccurate"
+   ],
+   "weight": "7 kg",
+   "cost": "30",
+   "availability": "Common",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "bow",
+   "name": "Bow",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Primitive",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10 R",
+   "pen": "0",
+   "clip": "1",
+   "reload": "Half",
+   "qualities": [
+    "Primitive",
+    "Reliable"
+   ],
+   "weight": "2 kg",
+   "cost": "10",
+   "availability": "Common",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "sling",
+   "name": "Sling",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Primitive",
+   "range": 15,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10-2 I",
+   "pen": "0",
+   "clip": "1",
+   "reload": "Full",
+   "qualities": [
+    "Primitive"
+   ],
+   "weight": "0.5 kg",
+   "cost": "10",
+   "availability": "Plentiful",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "crossbow",
+   "name": "Crossbow",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Primitive",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10 R",
+   "pen": "0",
+   "clip": "1",
+   "reload": "2Full",
+   "qualities": [
+    "Primitive"
+   ],
+   "weight": "3 kg",
+   "cost": "10",
+   "availability": "Common",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "grenade-launcher",
+   "name": "Grenade Launcher",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Launcher",
+   "range": 60,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "*",
+   "pen": "*",
+   "clip": "6",
+   "reload": "Full",
+   "qualities": [],
+   "weight": "9 kg",
+   "cost": "500",
+   "availability": "Scarce",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "rpg-launcher",
+   "name": "RPG Launcher",
+   "class": [
+    "heavy"
+   ],
+   "trainingGroup": "Launcher",
+   "range": 120,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "*",
+   "pen": "*",
+   "clip": "1",
+   "reload": "Full",
+   "qualities": [],
+   "weight": "15 kg",
+   "cost": "1,200",
+   "availability": "Rare",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "frag",
+   "name": "Frag",
+   "class": [
+    "thrown"
+   ],
+   "trainingGroup": "Thrown",
+   "range": "SB×3",
+   "rof": null,
+   "damage": "2d10 X",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Blast (4)"
+   ],
+   "weight": "0.5 kg",
+   "cost": "10",
+   "availability": "Common",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "krak",
+   "name": "Krak",
+   "class": [
+    "thrown"
+   ],
+   "trainingGroup": "Thrown",
+   "range": "SB×3",
+   "rof": null,
+   "damage": "2d10+4 X",
+   "pen": "6",
+   "clip": null,
+   "reload": null,
+   "qualities": [],
+   "weight": "0.5 kg",
+   "cost": "50",
+   "availability": "Rare",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "blind",
+   "name": "Blind",
+   "class": [
+    "thrown"
+   ],
+   "trainingGroup": "Thrown",
+   "range": "SB×3",
+   "rof": null,
+   "damage": "—",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Smoke"
+   ],
+   "weight": "0.5 kg",
+   "cost": "25",
+   "availability": "Scarce",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "photon-flash",
+   "name": "Photon Flash",
+   "class": [
+    "thrown"
+   ],
+   "trainingGroup": "Thrown",
+   "range": "SB×3",
+   "rof": null,
+   "damage": "Special",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [],
+   "weight": "0.5 kg",
+   "cost": "60",
+   "availability": "Scarce",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "hallucinogen",
+   "name": "Hallucinogen",
+   "class": [
+    "thrown"
+   ],
+   "trainingGroup": "Thrown",
+   "range": "SB×3",
+   "rof": null,
+   "damage": "Special",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [],
+   "weight": "0.5 kg",
+   "cost": "40",
+   "availability": "Rare",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "fire-bomb",
+   "name": "Fire Bomb",
+   "class": [
+    "thrown"
+   ],
+   "trainingGroup": "Thrown",
+   "range": "SB×3",
+   "rof": null,
+   "damage": "1d10+3 E",
+   "pen": "6",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Blast (3)"
+   ],
+   "weight": "0.5 kg",
+   "cost": "5",
+   "availability": "Plentiful",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "needle-pistol",
+   "name": "Needle Pistol",
+   "class": [
+    "pistol"
+   ],
+   "trainingGroup": "Exotic",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10 R",
+   "pen": "0",
+   "clip": "6",
+   "reload": "Full",
+   "qualities": [
+    "Accurate",
+    "Toxic"
+   ],
+   "weight": "1.5 kg",
+   "cost": "1,250",
+   "availability": "Very Rare",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "web-pistol",
+   "name": "Web Pistol",
+   "class": [
+    "pistol"
+   ],
+   "trainingGroup": "Exotic",
+   "range": 30,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "—",
+   "pen": "0",
+   "clip": "1",
+   "reload": "Full",
+   "qualities": [
+    "Snare"
+   ],
+   "weight": "3.5 kg",
+   "cost": "1,200",
+   "availability": "Rare",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "needle-rifle",
+   "name": "Needle Rifle",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Exotic",
+   "range": 180,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "1d10 R",
+   "pen": "0",
+   "clip": "6",
+   "reload": "2Full",
+   "qualities": [
+    "Accurate",
+    "Toxic"
+   ],
+   "weight": "2 kg",
+   "cost": "1,000",
+   "availability": "Very Rare",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "webber",
+   "name": "Webber",
+   "class": [
+    "basic"
+   ],
+   "trainingGroup": "Exotic",
+   "range": 50,
+   "rof": {
+    "single": true,
+    "semi": null,
+    "full": null
+   },
+   "damage": "—",
+   "pen": "0",
+   "clip": "1",
+   "reload": "Full",
+   "qualities": [
+    "Blast (5)",
+    "Snare"
+   ],
+   "weight": "8 kg",
+   "cost": "1,800",
+   "availability": "Rare",
+   "twoHanded": false,
+   "source": "core:p131-132"
+  },
+  {
+   "id": "axe",
+   "name": "Axe",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Primitive",
+   "range": null,
+   "rof": null,
+   "damage": "1d10+1 R",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Primitive",
+    "Unbalanced"
+   ],
+   "weight": "4 kg",
+   "cost": "20",
+   "availability": "Average",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "brass-knuckles",
+   "name": "Brass Knuckles",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Primitive",
+   "range": null,
+   "rof": null,
+   "damage": "1d5–1 I",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Primitive"
+   ],
+   "weight": "0.5 kg",
+   "cost": "5",
+   "availability": "Plentiful",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "club",
+   "name": "Club",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Primitive",
+   "range": null,
+   "rof": null,
+   "damage": "1d10 I",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Primitive"
+   ],
+   "weight": "2 kg",
+   "cost": "5",
+   "availability": "Abundant",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "flail",
+   "name": "Flail",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Primitive",
+   "range": null,
+   "rof": null,
+   "damage": "1d10+2 I",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Flexible",
+    "Primitive"
+   ],
+   "weight": "4 kg",
+   "cost": "20",
+   "availability": "Scarce",
+   "twoHanded": true,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "great-weapon",
+   "name": "Great Weapon",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Primitive",
+   "range": null,
+   "rof": null,
+   "damage": "2d10 R",
+   "pen": "2",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Primitive",
+    "Unwieldy"
+   ],
+   "weight": "7 kg",
+   "cost": "70",
+   "availability": "Scarce",
+   "twoHanded": true,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Primitive",
+   "range": null,
+   "rof": null,
+   "damage": "1d10+1 I",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Primitive",
+    "Unbalanced"
+   ],
+   "weight": "4 kg",
+   "cost": "10",
+   "availability": "Common",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "improvised",
+   "name": "Improvised",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Primitive",
+   "range": null,
+   "rof": null,
+   "damage": "1d10–2 I",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Primitive",
+    "Unbalanced"
+   ],
+   "weight": "—",
+   "cost": "—",
+   "availability": "—",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "knife",
+   "name": "Knife",
+   "class": [
+    "melee",
+    "thrown"
+   ],
+   "trainingGroup": "Primitive",
+   "range": 3,
+   "rof": null,
+   "damage": "1d5 R",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Primitive"
+   ],
+   "weight": "0.5 kg",
+   "cost": "5",
+   "availability": "Abundant",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "throwing-star-knife",
+   "name": "Throwing Star/Knife",
+   "class": [
+    "thrown"
+   ],
+   "trainingGroup": "Primitive",
+   "range": 5,
+   "rof": null,
+   "damage": "1d5 R",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Primitive"
+   ],
+   "weight": "0.5 kg",
+   "cost": "5",
+   "availability": "Plentiful",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "shield",
+   "name": "Shield",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Primitive",
+   "range": null,
+   "rof": null,
+   "damage": "1d5 I",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Defensive",
+    "Primitive"
+   ],
+   "weight": "3 kg",
+   "cost": "25",
+   "availability": "Average",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "spear",
+   "name": "Spear",
+   "class": [
+    "melee",
+    "thrown"
+   ],
+   "trainingGroup": "Primitive",
+   "range": 10,
+   "rof": null,
+   "damage": "1d10 R",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Primitive"
+   ],
+   "weight": "3 kg",
+   "cost": "15",
+   "availability": "Common",
+   "twoHanded": true,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "sword",
+   "name": "Sword",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Primitive",
+   "range": null,
+   "rof": null,
+   "damage": "1d10 R",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Balanced",
+    "Primitive"
+   ],
+   "weight": "3 kg",
+   "cost": "15",
+   "availability": "Common",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "staff",
+   "name": "Staff",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Primitive",
+   "range": null,
+   "rof": null,
+   "damage": "1d10 I",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Balanced",
+    "Primitive"
+   ],
+   "weight": "3 kg",
+   "cost": "10",
+   "availability": "Plentiful",
+   "twoHanded": true,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "chainsword",
+   "name": "Chainsword",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Chain",
+   "range": null,
+   "rof": null,
+   "damage": "1d10+2 R",
+   "pen": "2",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Balanced",
+    "Tearing"
+   ],
+   "weight": "6 kg",
+   "cost": "275",
+   "availability": "Rare",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "chain-axe",
+   "name": "Chain Axe",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Chain",
+   "range": null,
+   "rof": null,
+   "damage": "1d10+4 R",
+   "pen": "2",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Tearing"
+   ],
+   "weight": "13 kg",
+   "cost": "450",
+   "availability": "Very Rare",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "power-blade",
+   "name": "Power Blade",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Power",
+   "range": null,
+   "rof": null,
+   "damage": "1d10+3 E",
+   "pen": "6",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Power Field"
+   ],
+   "weight": "1.5 kg",
+   "cost": "1,750",
+   "availability": "Very Rare",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "power-sword",
+   "name": "Power Sword",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Power",
+   "range": null,
+   "rof": null,
+   "damage": "1d10+5 E",
+   "pen": "6",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Balanced",
+    "Power Field"
+   ],
+   "weight": "3.5 kg",
+   "cost": "2,500",
+   "availability": "Very Rare",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "shock-maul",
+   "name": "Shock Maul",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Shock",
+   "range": null,
+   "rof": null,
+   "damage": "1d10 I",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Shocking"
+   ],
+   "weight": "2.5 kg",
+   "cost": "150",
+   "availability": "Scarce",
+   "twoHanded": false,
+   "source": "core:p139-140"
+  },
+  {
+   "id": "electro-flail",
+   "name": "Electro-Flail",
+   "class": [
+    "melee"
+   ],
+   "trainingGroup": "Shock",
+   "range": null,
+   "rof": null,
+   "damage": "1d10+2 I",
+   "pen": "0",
+   "clip": null,
+   "reload": null,
+   "qualities": [
+    "Flexible",
+    "Shocking"
+   ],
+   "weight": "4.5 kg",
+   "cost": "375",
+   "availability": "Rare",
+   "twoHanded": true,
+   "source": "core:p139-140"
+  }
+ ]
+}
