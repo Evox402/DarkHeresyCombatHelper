@@ -32,14 +32,13 @@ Service worker (vite-plugin-pwa) precaches everything → fully offline.
   Order: (1) disabled map from weapon/profile/selection, drop illegal selections; (2) adjusted tile
   values (talents, scope, Blind Fighting); (3) weapon auto-mods; (4) sum → clamp ±60; (5) special
   states (`noRoll` Flame, `autoHit` helpless, `cantDefend`); (6) target = base + total.
-- **`src/rules/range.ts`** — `effectiveRange(weapon, profile)`, `rangeBands(R)` → labels for tiles.
-- **`src/rules/nextAttack.ts`** — `nextSelection(selection, keepMode, pins)`.
-- **`src/lib/db.ts`** — Dexie schema v1, typed tables; `exportAll()`, `importAll(json)` (validated, versioned).
+- **Range helpers** live in `src/rules/compute.ts` (`effectiveRange`, `rangeBands`, `asMelee`, `firstFireMode`); the compute signature is `computeModifiers(screen, selection, weapon, profile, ctx)` with `ctx = { melee }` (melee selection, for Defense).
+- **`src/lib/state.ts`** — `AppData` and pure selection ops (`toggleTile`, `pinTile`, `setSel`, `nextAttack`, `applyTemplate`, `normalize`); `src/lib/store.tsx` — React context, async load from Dexie, queued `saveAll` after each mutation.
+- **`src/lib/db.ts`** — Dexie schema v1 (flat tables), `loadAll/saveAll` (single transaction), `backupText/parseBackup/exportAll/importAll` (validated, versioned). The in-memory model is `AppData` (characters nest their weapons); `toRows/fromRows` convert.
 - **Screens** — `components/home/Home`, `components/attack/RangedScreen`, `MeleeScreen`,
   `components/defense/DefenseScreen`, `components/armory/{CharacterEditor,WeaponList,WeaponCatalog,WeaponEditor}`,
   `components/templates/TemplateSheet`, `components/settings/SettingsScreen`.
-- **Selection state** — per-screen, held in a small store (React context or Zustand per handoff),
-  persisted to `settings` so a reload mid-combat keeps the tiles.
+- **Selection state** — per acolyte and per screen (`sel`, `pins`, chosen `weapon`), held in the context store and persisted in `settings.sessions` so a reload mid-combat keeps the tiles.
 
 ## Data Models
 
@@ -48,49 +47,56 @@ type Screen = 'ranged' | 'melee' | 'defense';
 type Craftsmanship = 'poor' | 'common' | 'good' | 'best';
 type WeaponClass = 'pistol' | 'basic' | 'heavy' | 'thrown' | 'melee';
 type Upgrade = 'compact'|'exterminator'|'extraGrip'|'fireSelector'|'meleeAttachment'|'mono'
-             |'overchargePack'|'redDot'|'silencer'|'telescopic';
+             |'overchargePack'|'reddot'|'silencer'|'telescopic';
 
-interface Weapon {
-  id: string; characterId: string; catalogId?: string;   // catalogId from weapons.json
-  name: string; classes: WeaponClass[]; trainingGroup: string;
-  range: number | 'SBx3' | null;                          // metres; null = melee only
+interface Weapon {                                         // src/rules/types.ts (field names as shipped)
+  id: string; catalogId?: string; name: string;
+  classes: WeaponClass[]; group: string;                  // group = training group, e.g. 'Las', 'Chain'
+  range: number | string | null;                          // metres; 'SBx3' thrown; null = melee only
   rof: { single: boolean; semi: number | null; full: number | null } | null;
-  damage: string; pen: number; qualities: string[];       // e.g. 'Accurate', 'Balanced'
-  upgrades: Upgrade[]; craftsmanship: Craftsmanship; isDefault: boolean;
+  damage?: string; pen?: string; qualities: string[];
+  upgrades: string[];                                     // ids in modifiers.ts UPGRADES (e.g. 'reddot')
+  craft: Craftsmanship; twoHanded?: boolean; unarmed?: boolean; bayonet?: boolean;
 }
 
-interface Character {
-  id: string; name: string;
-  ws?: number; bs?: number; ag?: number; s?: number;
-  dodge: 'untrained' | 'trained' | 'plus10' | 'plus20';
-  training: string[];       // e.g. 'basic:Las', 'melee:Chain', 'pistol:SP'
-  talents: string[];        // ids from modifier-rules.md §6
+interface Character {                                     // src/lib/state.ts
+  id: string; name: string; ws/bs/ag/s: number | null;
+  dodge: 'untrained' | 'trained' | '+10' | '+20';
+  training: string[];                                     // 'basic|Las', 'melee|Chain'
+  talents: Record<string, boolean>;                       // ids from modifier-rules.md §6
+  weapons: Weapon[]; defaultWeaponId: string | null;
 }
 
-interface Template { id: string; screen: Screen; name: string; preset: boolean; selection: string[] }
-interface Selection { screen: Screen; active: string[]; pinned: string[]; weaponId?: string }
-interface Settings { id: 'app'; activeCharacterId?: string; keepMode: 'smart'|'keepAll'|'clearAll';
-                     selections: Record<Screen, Selection>; collapsedGroups: string[] }
+interface Template { id: string; screen: Screen; name: string; sel: string[] }   // presets ship in code (PRESETS)
+type Selection = Record<string, true>;                    // tile id → on
+interface Session { sel: Record<Screen, Selection>; pins: Record<Screen, Selection>;
+                    weapon: Partial<Record<Screen, string>>; init: Partial<Record<Screen, boolean>> }
+
+// IndexedDB tables (Dexie v1): characters (id) · weapons (id, characterId, pos) · templates (id, screen) ·
+// settings ('app': { activeCharacterId, keepMode: 'smart'|'keep'|'clear', collapsed, sessions: Record<characterId, Session> })
 
 interface Chip { sourceId: string; label: string; value: number; note?: string }  // note: 'Deadeye'
-interface ComputeResult {
-  raw: number; total: number; capped: boolean; chips: Chip[];
-  disabled: Record<string, string>;            // tileId -> reason
-  special?: 'noRoll' | 'autoHit' | 'cantDefend' | 'braceToFire';
-  base?: number; target?: number;              // when stats exist
+interface ComputeResult {                                  // src/rules/types.ts
+  total: number; raw: number; capped: boolean; chips: Chip[];
+  disabled: Record<string, { reason: string; soft: boolean }>;   // soft = warning, selection kept
+  hidden: Record<string, boolean>;             // tiles not applicable to weapon/screen
+  values: Record<string, { value: number | null; note: string | null }>;   // adjusted tile values
+  special: 'noRoll' | 'autoHit' | 'cantDefend' | 'braceToFire' | null;
+  base: { label: string; value: number } | null; target: number | null;    // when stats exist
+  active: Record<string, boolean>;
 }
 ```
 
-Export file: `{ app: 'dh-combat-helper', version: 1, exportedAt, characters, weapons, templates }`.
-Preset templates ship in code (`preset: true`), never exported.
+Export file: `{ app: 'dh-combat-helper', version: 1, exportedAt, characters (without weapons), weapons (with characterId, pos), templates, activeCharacterId, keepMode }`. Selections/sessions are not exported.
+Preset templates ship in code (`PRESETS` in `modifiers.ts`), never stored or exported.
 
 ## API / Interface
 No network API. Public internal interface: `computeModifiers` (above). Hash routes:
 `#/`, `#/ranged`, `#/melee`, `#/defense`, `#/armory`, `#/armory/weapons`, `#/armory/weapons/:id`,
-`#/armory/catalog`, `#/settings`.
+`#/armory/catalog`, `#/settings` (Armory Data tab), `#/about`.
 
 ## Error Handling
-- Import: schema/version check; on failure a toast "Import failed: <reason>", existing data untouched
+- Import: app/version check + validation; on failure an inline "Import failed — data unchanged: <reason>" card, existing data untouched
   (import runs in one Dexie transaction, replace-all after confirm dialog).
 - Dexie open failure (private mode / quota): banner "Storage unavailable — data won't be saved", app
   still usable in memory.

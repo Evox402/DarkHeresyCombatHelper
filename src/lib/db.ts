@@ -120,9 +120,12 @@ export function parseBackup(text: string): { data: AppData } | { error: string }
   if (!Array.isArray(o.characters) || !Array.isArray(o.weapons) || !Array.isArray(o.templates)) return { error: 'Backup is missing characters, weapons or templates' };
   const bad = o.characters.findIndex((c) => !c || typeof c.name !== 'string' || typeof c.id !== 'string');
   if (bad >= 0) return { error: 'Acolyte #' + (bad + 1) + ' has no name or id' };
-  const badW = o.weapons.findIndex((w) => !w || typeof w.name !== 'string' || typeof w.characterId !== 'string');
-  if (badW >= 0) return { error: 'Weapon #' + (badW + 1) + ' has no name or owner' };
-  const weapons = o.weapons.map((w) => ({ ...w, id: w.id || uid('w') }));
+  const ids = new Set(o.characters.map((c) => c.id));
+  const badW = o.weapons.findIndex((w) => !w || typeof w.name !== 'string' || !ids.has(w.characterId));
+  if (badW >= 0) return { error: 'Weapon #' + (badW + 1) + ' has no name or belongs to an unknown acolyte' };
+  if (o.keepMode && !['smart', 'keep', 'clear'].includes(o.keepMode)) return { error: 'Unknown keep mode "' + String(o.keepMode) + '"' };
+  const seen = new Set<string>();
+  const weapons = o.weapons.map((w) => { const id = w.id && !seen.has(w.id) ? w.id : uid('w'); seen.add(id); return { ...w, id }; });
   const d = fromRows(o.characters, weapons, o.templates);
   if (o.activeCharacterId && d.characters.some((c) => c.id === o.activeCharacterId)) d.activeId = o.activeCharacterId;
   if (o.keepMode) d.settings.keepMode = o.keepMode;

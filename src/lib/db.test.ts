@@ -44,3 +44,15 @@ describe('db', () => {
     expect('error' in parseBackup(JSON.stringify({ ...good, version: 99 }))).toBe(true);
   });
 });
+
+describe('parseBackup validation', () => {
+  it('regenerates duplicate weapon ids and rejects orphan weapons / bad keepMode', async () => {
+    const d = demoData(); await saveAll(d, db);
+    const good = JSON.parse(await exportAll(db));
+    const dup = { ...good, weapons: good.weapons.map((w: { id: string }) => ({ ...w, id: 'same' })) };
+    const r = parseBackup(JSON.stringify(dup));
+    expect('data' in r && new Set(r.data.characters[0].weapons.map((w) => w.id)).size).toBe(7);
+    expect('error' in parseBackup(JSON.stringify({ ...good, weapons: [{ ...good.weapons[0], characterId: 'nope' }] }))).toBe(true);
+    expect('error' in parseBackup(JSON.stringify({ ...good, keepMode: 'x' }))).toBe(true);
+  });
+});

@@ -3,6 +3,12 @@
 Running handoff log. Every session appends before ending. New sessions read the last entry first.
 Tag entries for post-MVP work with the change slug, e.g. `## [2026-09-10] [2026-09-10-export-csv] — ...`.
 
+## [2026-12-03] — Completion: review + SPEC
+**Done:** Full build/test/lint green (35 tests). /code-review (medium, whole diff): fixed duplicate weapon ids on import (regenerated), orphan weapons / bad keepMode rejected, null-tile guards in toggleTile/pinTile, `migrate` drops non-object entries, 4 s load timeout → in-memory fallback + banner, DB reload when a tab regains visibility (stale second tab no longer overwrites). Playwright offline smoke (preview) still +20/≤62/4 taps. SPEC.md updated to shipped shapes (Weapon/Character/Session/ComputeResult, tables, backup format, routes).
+**Left as is (known):** `saveAll` rewrites all tables on every mutation (tiny data; fine); backup excludes sessions/collapsed by design; legacy localStorage key removed only after first successful save — failed save + reload could resurrect it; `.woff` not precached (woff2 only; all target browsers); CLAUDE.md/design_guideline.md still mention deleted claude-design-input/ (CLAUDE.md not editable by agent); Actions node20 deprecation notice; real-phone install check.
+**Next:** owner phone install check; post-MVP via /feature.
+**Blockers:** None.
+
 ## [2026-12-03] — Phase 4: published
 **Done:** Public repo github.com/Evox402/DarkHeresyCombatHelper created; removed claude-design-input/ + initialInstructions.md (duplicates); pushed main; Pages enabled (build_type=workflow); Actions run green (tests, lint, build, deploy). Live: https://evox402.github.io/DarkHeresyCombatHelper/ — Playwright against the live URL: SW installs, offline reload works, scenario 1 = +20 / ≤62, 4 taps, no errors. T4.2 checked except the real-phone "Add to Home screen" check (owner).
 **Remaining:** Completion beat (/code-review, SPEC.md update: catalog field names, sessions in settings, backup format), Actions Node 20 deprecation notice (bump action versions later). CLAUDE.md / design_guideline.md still mention claude-design-input/ (CLAUDE.md not editable by me).

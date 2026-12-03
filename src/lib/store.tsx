@@ -26,7 +26,7 @@ function legacyLocal(): AppData | null {
 }
 async function load(): Promise<{ data: AppData; ok: boolean }> {
   try {
-    const stored = await loadAll();
+    const stored = await Promise.race([loadAll(), new Promise<never>((_, rej) => window.setTimeout(() => rej(new Error('timeout')), 4000))]);
     if (stored) return { data: stored, ok: true };
     const legacy = legacyLocal();
     if (legacy) { await saveAll(legacy); try { window.localStorage.removeItem(KEY); } catch { /* ignore */ } return { data: legacy, ok: true }; }
@@ -54,6 +54,18 @@ function Inner({ init, initOk, children }: { init: AppData; initOk: boolean; chi
   const writing = useRef<Promise<void>>(Promise.resolve());
   const tt = useRef<number>(0);
   const pt = useRef<number>(0);
+  // Another tab/PWA window may have saved meanwhile: reload from DB when this one regains focus.
+  useEffect(() => {
+    const onVis = () => {
+      if (document.visibilityState !== 'visible') return;
+      writing.current = writing.current.then(async () => {
+        const fresh = await loadAll();
+        if (fresh) { dataRef.current = fresh; setData(fresh); }
+      }).catch(() => undefined);
+    };
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
   const persist = useCallback((d: AppData) => {
     writing.current = writing.current.then(() => saveAll(d)).catch(() => setStorageOk(false));
   }, []);

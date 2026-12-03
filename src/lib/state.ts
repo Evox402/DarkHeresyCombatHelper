@@ -50,10 +50,11 @@ export function migrate(raw: unknown): AppData {
   if (!Array.isArray(out.characters)) out.characters = [];
   if (!Array.isArray(out.templates)) out.templates = [];
   if (!out.sessions || typeof out.sessions !== 'object') out.sessions = {};
+  out.characters = out.characters.filter((c) => c && typeof c === 'object');
   out.characters.forEach((c) => {
     c.training = Array.isArray(c.training) ? c.training : [];
     c.talents = c.talents && typeof c.talents === 'object' ? c.talents : {};
-    c.weapons = Array.isArray(c.weapons) ? c.weapons : [];
+    c.weapons = (Array.isArray(c.weapons) ? c.weapons : []).filter((w) => w && typeof w === 'object');
     c.dodge = c.dodge || 'untrained';
     c.weapons.forEach((w) => { w.upgrades = w.upgrades || []; w.qualities = w.qualities || []; w.craft = w.craft || 'common'; w.classes = w.classes || ['basic']; });
   });
@@ -173,6 +174,7 @@ export function setSel(d: AppData, screen: Screen, ids: string[], keepScene?: bo
 
 export function toggleTile(d: AppData, screen: Screen, id: string): string | null {
   const s = sessOf(d); const sel = s.sel[screen]; const tl = TILE_INDEX[screen][id];
+  if (!tl) return null;
   if (sel[id]) delete sel[id];
   else {
     clearExclusive(screen, sel, tl.x);
@@ -187,6 +189,7 @@ export function toggleTile(d: AppData, screen: Screen, id: string): string | nul
 
 export function pinTile(d: AppData, screen: Screen, id: string): string {
   const s = sessOf(d); const pins = s.pins[screen]; const sel = s.sel[screen]; const tl = TILE_INDEX[screen][id];
+  if (!tl) return '';
   if (pins[id]) { delete pins[id]; return tl.label + ' unpinned'; }
   pins[id] = true;
   if (!sel[id]) {
