@@ -1,0 +1,1898 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DH Combat Helper</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Pirata+One&amp;family=Share+Tech+Mono&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050604}
+a{color:#c9a54e}a:hover{color:#e6c873}
+.dh{--bg:#0a0b08;--surface:#12150f;--surface-2:#1b2016;--border:#3d3622;--text-primary:#e2ebd0;--text-muted:#9ba68b;--accent:#c9a54e;--accent-subtle:#2a2211;--gain:#5cf08a;--loss:#ff5d4d}
+.dh *{box-sizing:border-box}
+.dh button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;margin:0}
+.dh button:focus-visible,.dh input:focus-visible,.dh textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dh-mono{font-family:'Share Tech Mono',ui-monospace,monospace}
+.dh-goth{font-family:'Pirata One',Georgia,serif;font-weight:400}
+.dh-scroll{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dh-scroll::-webkit-scrollbar{display:none}
+.dh-scan{position:absolute;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.18) 2px,rgba(0,0,0,.18) 3px)}
+.dh-vig{position:absolute;inset:0;pointer-events:none;z-index:59;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 58%,rgba(0,0,0,.5) 100%)}
+.dh-tile{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:3px;min-height:78px;padding:8px 8px 7px;border:1px solid var(--border);border-radius:3px;background:linear-gradient(180deg,#161b12,#0f120c);text-align:left;color:var(--text-primary);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:border-color .12s,background .12s,transform .06s}
+.dh-tile:active{transform:scale(.97)}
+.dh-tile .ic{color:var(--accent)}
+.dh-tile.on{background:linear-gradient(180deg,#183420,#0e1d11);border-color:var(--gain);box-shadow:inset 0 0 0 1px var(--gain),0 0 14px rgba(92,240,138,.2)}
+.dh-tile.on .ic{color:var(--gain)}
+.dh-tile.on.neg{background:linear-gradient(180deg,#331613,#1d0c0a);border-color:var(--loss);box-shadow:inset 0 0 0 1px var(--loss),0 0 14px rgba(255,93,77,.2)}
+.dh-tile.on.neg .ic{color:var(--loss)}
+.dh-tile.off{opacity:.48;color:var(--text-muted)}
+.dh-tile.off .ic{color:var(--text-muted)}
+.dh-tile.off::after{content:'';position:absolute;inset:0;border-radius:3px;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(160,165,150,.28) 0,rgba(160,165,150,.28) 2px,rgba(0,0,0,0) 2px,rgba(0,0,0,0) 8px)}
+.dh-tile.big{min-height:104px;padding:12px}
+.dh-tile.flash{animation:dhFlash .9s ease-out}
+.dh-badge{font-family:'Share Tech Mono',monospace;font-size:17px;line-height:1;padding:3px 5px 2px;border-radius:2px;border:1px solid currentColor;white-space:nowrap}
+.gain{color:var(--gain)}.loss{color:var(--loss)}.zero{color:var(--text-muted)}
+.dh-ghead{width:100%;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:0;border-top:1px solid #4a3d1f;background:linear-gradient(90deg,#2b2312 0%,#1a160c 55%,rgba(10,11,8,0) 100%);color:var(--accent);text-align:left}
+.dh-chev{transition:transform .15s}
+.dh-chev.shut{transform:rotate(-90deg)}
+.dh-chip{flex:none;display:flex;align-items:center;gap:5px;height:34px;padding:0 10px;border:1px solid var(--border);border-radius:17px;background:var(--surface);font-size:15px;font-weight:600;white-space:nowrap}
+.dh-chip.gain{border-color:rgba(92,240,138,.5)}.dh-chip.loss{border-color:rgba(255,93,77,.5)}.dh-chip.zero{border-color:#5a5232}
+.dh-hbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:48px;height:48px;padding:0 4px;border:1px solid transparent;border-radius:3px;background:transparent;color:var(--accent);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.dh-hbtn:active{background:var(--accent-subtle)}
+.dh-bar{animation:dhCandle 3.4s infinite}
+@keyframes dhCandle{0%,100%{box-shadow:0 -10px 28px rgba(201,165,78,.14)}40%{box-shadow:0 -10px 36px rgba(214,170,80,.24)}55%{box-shadow:0 -10px 22px rgba(201,165,78,.1)}70%{box-shadow:0 -10px 32px rgba(214,170,80,.2)}}
+.dh-total{font-family:'VT323',monospace;font-size:88px;line-height:.78;text-shadow:0 0 14px currentColor;letter-spacing:-1px}
+.dh-total.flick{opacity:.8;text-shadow:0 0 22px currentColor,2px 0 rgba(92,240,138,.4)}
+.dh-special{font-family:'VT323',monospace;font-size:54px;line-height:.9;letter-spacing:1px;text-shadow:0 0 14px currentColor}
+.dh-purge{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;z-index:45;background:linear-gradient(180deg,rgba(92,240,138,0) 0%,rgba(92,240,138,0) 44%,rgba(92,240,138,.3) 49%,rgba(220,255,225,.55) 50%,rgba(92,240,138,0) 53%);animation:dhPurge .5s linear forwards}
+@keyframes dhPurge{from{transform:translateY(-55%)}to{transform:translateY(55%)}}
+@keyframes dhFlash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}
+.dh-rivet{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1d78c,#8a6a26 60%,#3b2c10);box-shadow:0 0 0 1px #000}
+.dh-input{width:100%;height:46px;padding:0 12px;background:#0c0f09;border:1px solid var(--border);border-radius:3px;color:var(--text-primary);font-family:'Share Tech Mono',monospace;font-size:18px}
+.dh-textarea{width:100%;min-height:120px;padding:10px;background:#0c0f09;border:1px solid var(--border);border-radius:3px;color:var(--gain);font-family:'Share Tech Mono',monospace;font-size:12px;resize:vertical}
+.dh-label{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin:0 0 6px}
+.dh-pill{min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:3px;background:var(--surface);color:var(--text-muted);font-size:16px;font-weight:600}
+.dh-pill.on{background:#183420;border-color:var(--gain);color:var(--gain)}
+.dh-seg{flex:1;min-height:46px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);font-size:16px;font-weight:600;border-radius:0}
+.dh-seg.on{background:var(--accent-subtle);border-color:var(--accent);color:var(--accent)}
+.dh-btn{min-height:48px;padding:0 16px;border:1px solid var(--accent);background:var(--accent-subtle);color:var(--accent);border-radius:3px;font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px}
+.dh-btn.primary{background:linear-gradient(180deg,#dcbb63,#a8842f);color:#1a1405;border-color:#ecd081}
+.dh-btn.danger{border-color:var(--loss);color:var(--loss);background:#1e0c0a}
+.dh-btn.ghost{border-color:var(--border);background:transparent;color:var(--text-primary)}
+.dh-card{position:relative;border:1px solid var(--border);border-radius:3px;background:linear-gradient(180deg,#151910,#0e110b)}
+.dh-wcard{flex:none;width:196px;min-height:70px;padding:8px 10px;border:1px solid var(--border);border-radius:3px;background:var(--surface);text-align:left;display:flex;flex-direction:column;gap:3px}
+.dh-wcard.on{border-color:var(--accent);background:linear-gradient(180deg,#2a2210,#17130a);box-shadow:inset 0 0 0 1px var(--accent)}
+.dh-home{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid #5a4a24;border-radius:4px;background:radial-gradient(ellipse at 50% 35%,#1c2416 0%,#0e110b 75%);color:var(--accent)}
+.dh-home:active{transform:scale(.98);background:#1d2a18}
+.dh-tab{flex:1;min-height:46px;border:0;border-bottom:2px solid var(--border);background:transparent;color:var(--text-muted);font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.dh-tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.dh-toast{position:absolute;left:16px;right:16px;bottom:212px;z-index:55;padding:12px 14px;border:1px solid var(--accent);border-radius:3px;background:#17130a;color:var(--text-primary);font-size:16px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.6);animation:dhToast .18s ease-out}
+@keyframes dhToast{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dh-load{height:100%;background:var(--gain);box-shadow:0 0 10px var(--gain);animation:dhLoad 1.3s ease-in-out infinite}
+@keyframes dhLoad{0%{width:4%}100%{width:100%}}
+.dh-blink{animation:dhBlink 1s steps(2) infinite}
+@keyframes dhBlink{50%{opacity:0}}
+.dh-switch{flex:none;width:44px;height:26px;border-radius:13px;border:1px solid var(--border);background:#0c0f09;position:relative}
+.dh-switch.on{border-color:var(--gain);background:#183420}
+.dh-knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--text-muted);transition:left .12s}
+.dh-switch.on .dh-knob{left:21px;background:var(--gain)}
+.dh-row{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:1px solid var(--border);border-radius:3px;background:var(--surface);text-align:left}
+</style>
+</helmet>
+<div class="dh" style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0a0b08; color: #e2ebd0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 16px;">
+
+<!-- ===== LOADING ===== -->
+<sc-if value="{{isLoading}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 32px;">
+  <sc-if value="{{hasEmblem}}" hint-placeholder-val="{{ false }}"><img src="{{emblemUrl}}" alt="" style="height: 150px; width: auto; max-width: 260px; object-fit: contain;"></sc-if>
+  <sc-if value="{{noEmblem}}" hint-placeholder-val="{{ true }}">
+  <svg viewBox="0 0 120 64" width="220" height="118" aria-hidden="true" style="color: #c9a54e;">
+    <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M33 26c-9-4-19-4-29 0 M34 32c-10-3-21-2-31 2 M35 38c-9-2-18-1-26 4 M87 26c9-4 19-4 29 0 M86 32c10-3 21-2 31 2 M85 38c9-2 18-1 26 4"></path></g>
+    <path d="M81.7 28.2 L86.7 28.1 L86.7 35.9 L81.7 35.8 L80.7 39.6 L85.1 42.0 L81.2 48.7 L76.9 46.1 L74.1 48.9 L76.7 53.2 L70.0 57.1 L67.6 52.7 L63.8 53.7 L63.9 58.7 L56.1 58.7 L56.2 53.7 L52.4 52.7 L50.0 57.1 L43.3 53.2 L45.9 48.9 L43.1 46.1 L38.8 48.7 L34.9 42.0 L39.3 39.6 L38.3 35.8 L33.3 35.9 L33.3 28.1 L38.3 28.2 L39.3 24.4 L34.9 22.0 L38.8 15.3 L43.1 17.9 L45.9 15.1 L43.3 10.8 L50.0 6.9 L52.4 11.3 L56.2 10.3 L56.1 5.3 L63.9 5.3 L63.8 10.3 L67.6 11.3 L70.0 6.9 L76.7 10.8 L74.1 15.1 L76.9 17.9 L81.2 15.3 L85.1 22.0 L80.7 24.4Z" fill="none" stroke="currentColor" stroke-width="2"></path>
+    <path d="M60 18c-7 0-12 5-12 11.5 0 4 2 6.5 4.5 8V42h15v-4.5c2.5-1.5 4.5-4 4.5-8C72 23 67 18 60 18z" fill="currentColor"></path>
+    <circle cx="55.5" cy="30" r="3" fill="#0a0b08"></circle><circle cx="64.5" cy="30" r="3" fill="#0a0b08"></circle>
+    <path d="M58 36l2-3 2 3z M56.5 42v-3 M60 42v-3 M63.5 42v-3" fill="#0a0b08" stroke="#0a0b08" stroke-width="1.2"></path>
+  </svg>
+  </sc-if>
+  <h1 class="dh-goth" style="margin: 0; font-size: 40px; color: #c9a54e; text-align: center; line-height: 1;">DH Combat Helper</h1>
+  <p class="dh-mono" style="margin: 0; font-size: 14px; color: #5cf08a; text-align: center;">++ AWAKENING THE MACHINE SPIRIT<span class="dh-blink">_</span></p>
+  <div style="width: 220px; height: 6px; border: 1px solid #3d3622; padding: 1px;"><div class="dh-load"></div></div>
+  <p class="dh-mono" style="margin: 0; font-size: 12px; color: #9ba68b; text-align: center;">Opening local data-vault (offline)</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isReady}}" hint-placeholder-val="{{ true }}">
+
+<!-- ===== HOME ===== -->
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<div style="height: 100%; display: flex; flex-direction: column;">
+  <header style="padding: 16px 16px 10px; display: flex; flex-direction: column; gap: 12px;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <sc-if value="{{hasEmblem}}" hint-placeholder-val="{{ false }}"><img src="{{emblemUrl}}" alt="" style="flex: none; height: 52px; width: auto; max-width: 72px; object-fit: contain;"></sc-if>
+      <sc-if value="{{noEmblem}}" hint-placeholder-val="{{ true }}">
+      <svg viewBox="0 0 120 64" width="72" height="38" aria-hidden="true" style="color: #c9a54e; flex: none;">
+        <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M33 26c-9-4-19-4-29 0 M34 32c-10-3-21-2-31 2 M35 38c-9-2-18-1-26 4 M87 26c9-4 19-4 29 0 M86 32c10-3 21-2 31 2 M85 38c9-2 18-1 26 4"></path></g>
+        <path d="M81.7 28.2 L86.7 28.1 L86.7 35.9 L81.7 35.8 L80.7 39.6 L85.1 42.0 L81.2 48.7 L76.9 46.1 L74.1 48.9 L76.7 53.2 L70.0 57.1 L67.6 52.7 L63.8 53.7 L63.9 58.7 L56.1 58.7 L56.2 53.7 L52.4 52.7 L50.0 57.1 L43.3 53.2 L45.9 48.9 L43.1 46.1 L38.8 48.7 L34.9 42.0 L39.3 39.6 L38.3 35.8 L33.3 35.9 L33.3 28.1 L38.3 28.2 L39.3 24.4 L34.9 22.0 L38.8 15.3 L43.1 17.9 L45.9 15.1 L43.3 10.8 L50.0 6.9 L52.4 11.3 L56.2 10.3 L56.1 5.3 L63.9 5.3 L63.8 10.3 L67.6 11.3 L70.0 6.9 L76.7 10.8 L74.1 15.1 L76.9 17.9 L81.2 15.3 L85.1 22.0 L80.7 24.4Z" fill="none" stroke="currentColor" stroke-width="2.4"></path>
+        <path d="M60 18c-7 0-12 5-12 11.5 0 4 2 6.5 4.5 8V42h15v-4.5c2.5-1.5 4.5-4 4.5-8C72 23 67 18 60 18z" fill="currentColor"></path>
+        <circle cx="55.5" cy="30" r="3" fill="#0a0b08"></circle><circle cx="64.5" cy="30" r="3" fill="#0a0b08"></circle>
+      </svg>
+      </sc-if>
+      <div style="flex: 1; min-width: 0;">
+        <h1 class="dh-goth" style="margin: 0; font-size: 31px; line-height: 1; color: #c9a54e;">DH Combat Helper</h1>
+        <p class="dh-mono" style="margin: 4px 0 0; font-size: 12px; color: #5cf08a;">COGITATOR ONLINE · OFFLINE VAULT</p>
+      </div>
+    </div>
+    <button onClick="{{home.openChars}}" aria-label="Switch acolyte" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 12px; border: 1px solid #5a4a24; border-radius: 3px; background: #14110a; text-align: left;">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c9a54e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.user}}"></path></svg>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+        <span style="font-size: 20px; font-weight: 700; color: #e2ebd0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{home.charName}}</span>
+        <span class="dh-mono" style="font-size: 12px; color: #9ba68b;">{{home.charLine}}</span>
+      </span>
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: .06em; color: #c9a54e; text-transform: uppercase;">Switch</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#c9a54e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+  </header>
+
+  <sc-if value="{{home.noChar}}" hint-placeholder-val="{{ false }}">
+  <div class="dh-card" style="margin: 0 16px 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; border-color: #c9a54e;">
+    <span class="dh-rivet" style="top: 4px; left: 4px;"></span><span class="dh-rivet" style="top: 4px; right: 4px;"></span>
+    <h2 class="dh-goth" style="margin: 0; font-size: 26px; color: #c9a54e;">Create your acolyte</h2>
+    <p style="margin: 0; font-size: 16px; color: #9ba68b; line-height: 1.25;">Add a name and your WS, BS and Ag to see target numbers. The attack screens already work without one.</p>
+    <button class="dh-btn primary" onClick="{{home.createChar}}">Create acolyte</button>
+  </div>
+  </sc-if>
+
+  <div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 4px 16px 12px;">
+    <sc-for list="{{home.tiles}}" as="ht" hint-placeholder-count="4">
+      <button class="dh-home" onClick="{{ht.go}}">
+        <span class="dh-rivet" style="top: 6px; left: 6px;"></span><span class="dh-rivet" style="top: 6px; right: 6px;"></span><span class="dh-rivet" style="bottom: 6px; left: 6px;"></span><span class="dh-rivet" style="bottom: 6px; right: 6px;"></span>
+        <svg viewBox="0 0 24 24" width="62" height="62" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ht.iconD}}"></path></svg>
+        <span style="font-size: 27px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #e2ebd0;">{{ht.label}}</span>
+        <span class="dh-mono" style="font-size: 13px; color: #5cf08a;">{{ht.sub}}</span>
+      </button>
+    </sc-for>
+  </div>
+  <footer style="display: flex; justify-content: space-between; align-items: center; padding: 0 16px 14px;">
+    <button onClick="{{home.about}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #c9a54e; font-size: 15px; font-weight: 600; text-decoration: underline;">About &amp; credits</button>
+    <button onClick="{{home.data}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #c9a54e; font-size: 15px; font-weight: 600; text-decoration: underline;">Settings / Data</button>
+  </footer>
+</div>
+</sc-if>
+
+<!-- ===== ATTACK / DEFENSE SCREENS ===== -->
+<sc-if value="{{isAttack}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column;">
+  <header style="flex: none; display: flex; align-items: center; gap: 2px; height: 60px; padding: 6px 6px; border-bottom: 1px solid #3d3622; background: #0d0f0a; position: relative; z-index: 5;">
+    <button class="dh-hbtn" onClick="{{att.back}}" aria-label="Back to home">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Home
+    </button>
+    <div style="flex: 1; min-width: 0; padding-left: 2px;">
+      <h1 class="dh-goth" style="margin: 0; font-size: 24px; line-height: 1; color: #c9a54e; white-space: nowrap;">{{att.title}}</h1>
+      <p class="dh-mono" style="margin: 3px 0 0; font-size: 11px; color: #9ba68b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{att.charName}}</p>
+    </div>
+    <button class="dh-hbtn" onClick="{{att.openTpl}}" aria-label="Templates">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.list}}"></path></svg>Preset
+    </button>
+    <button class="dh-hbtn" onClick="{{att.cycleKeep}}" aria-label="Keep mode: {{att.keepLabel}}" style="min-width: 56px;">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{att.keepIcon}}"></path></svg>{{att.keepLabel}}
+    </button>
+    <button class="dh-hbtn" onClick="{{att.reset}}" aria-label="Reset all tiles">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.reset}}"></path></svg>Reset
+    </button>
+  </header>
+
+  <div class="dh-scroll" style="flex: 1; overflow-y: auto; overflow-x: hidden; position: relative;">
+    <!-- weapon strip -->
+    <section aria-label="Weapon" style="padding: 10px 0 6px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 12px 6px;">
+        <span class="dh-label" style="margin: 0;">{{att.weaponHead}}</span>
+        <span class="dh-mono {{att.wSubCls}}" style="font-size: 13px;">{{att.wSubText}}</span>
+      </div>
+      <div class="dh-scroll" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 12px 2px;">
+        <sc-for list="{{att.weapons}}" as="wc" hint-placeholder-count="3">
+          <button class="dh-wcard {{wc.cls}}" onClick="{{wc.pick}}" aria-pressed="{{wc.pressed}}">
+            <span style="display: flex; align-items: center; gap: 6px;">
+              <sc-if value="{{wc.isDefault}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 24 24" width="14" height="14" fill="#c9a54e" aria-label="Default weapon" role="img"><path d="{{I.star}}"></path></svg></sc-if>
+              <span style="font-size: 17px; font-weight: 700; color: #e2ebd0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{wc.name}}</span>
+            </span>
+            <span class="dh-mono" style="font-size: 12px; color: #9ba68b; line-height: 1.25;">{{wc.line}}</span>
+            <span style="display: flex; gap: 4px; flex-wrap: wrap;">
+              <sc-for list="{{wc.glyphs}}" as="gl" hint-placeholder-count="2"><span class="dh-mono" style="font-size: 11px; padding: 1px 4px; border: 1px solid #5a4a24; border-radius: 2px; color: #c9a54e;">{{gl}}</span></sc-for>
+            </span>
+          </button>
+        </sc-for>
+        <sc-if value="{{att.showCta}}" hint-placeholder-val="{{ false }}">
+          <button class="dh-wcard" onClick="{{att.cta}}" style="width: 150px; border-style: dashed; border-color: #c9a54e; align-items: center; justify-content: center; color: #c9a54e;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"></path></svg>
+            <span style="font-size: 15px; font-weight: 700; text-align: center;">Requisition a weapon</span>
+          </button>
+        </sc-if>
+      </div>
+    </section>
+
+    <!-- tile groups -->
+    <sc-for list="{{att.groups}}" as="g" hint-placeholder-count="5">
+      <section style="margin-top: 4px;">
+        <button class="dh-ghead" onClick="{{g.toggle}}" aria-expanded="{{g.expanded}}">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#7a1d16"></circle><circle cx="10" cy="10" r="5" fill="none" stroke="#b8453a" stroke-width="1.3"></circle><path d="M10 6v8 M6 10h8" stroke="#d7a094" stroke-width="1.2"></path></svg>
+          <span style="flex: 1; font-size: 16px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;">{{g.title}}</span>
+          <span class="dh-mono {{g.subCls}}" style="font-size: 16px;">{{g.subText}}</span>
+          <svg class="dh-chev {{g.chevCls}}" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+        <sc-if value="{{g.open}}" hint-placeholder-val="{{ true }}">
+          <div style="padding: 8px 12px 6px; display: flex; flex-direction: column; gap: 8px;">
+            <sc-if value="{{g.hasHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; color: #9ba68b; font-style: italic;">{{g.hint}}</p></sc-if>
+            <sc-for list="{{g.rows}}" as="row" hint-placeholder-count="1">
+              <div style="display: flex; flex-direction: column; gap: 6px;">
+                <sc-if value="{{row.hasLabel}}" hint-placeholder-val="{{ false }}"><span class="dh-label" style="margin: 2px 0 0;">{{row.label}}</span></sc-if>
+                <div style="display: grid; grid-template-columns: repeat({{row.cols}}, minmax(0, 1fr)); gap: 8px;">
+                  <sc-for list="{{row.tiles}}" as="tile" hint-placeholder-count="3">
+                    <button id="{{tile.domId}}" class="dh-tile {{tile.cls}}" aria-pressed="{{tile.pressed}}" aria-label="{{tile.aria}}" onClick="{{tile.click}}" onPointerDown="{{tile.down}}" onPointerUp="{{tile.up}}" onPointerLeave="{{tile.up}}" onPointerCancel="{{tile.up}}" onContextMenu="{{tile.ctx}}">
+                      <span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 4px;">
+                        <svg class="ic" viewBox="0 0 24 24" width="{{tile.iconSize}}" height="{{tile.iconSize}}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{tile.iconD}}"></path></svg>
+                        <sc-if value="{{tile.hasValue}}" hint-placeholder-val="{{ true }}"><span class="dh-badge {{tile.valueCls}}">{{tile.valueText}}</span></sc-if>
+                      </span>
+                      <span style="font-size: {{tile.labelSize}}; font-weight: 700; line-height: 1.05;">{{tile.label}}</span>
+                      <sc-if value="{{tile.hasBand}}" hint-placeholder-val="{{ false }}"><span class="dh-mono" style="font-size: 12px; color: #c9a54e;">{{tile.band}}</span></sc-if>
+                      <sc-if value="{{tile.hasNote}}" hint-placeholder-val="{{ false }}"><span class="dh-mono" style="font-size: 11px; color: #c9a54e;">{{tile.note}}</span></sc-if>
+                      <sc-if value="{{tile.pinned}}" hint-placeholder-val="{{ false }}">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#c9a54e" stroke-width="2.4" stroke-linecap="round" role="img" aria-label="Pinned" style="position: absolute; right: 6px; bottom: 6px;"><path d="{{I.lock}}"></path></svg>
+                      </sc-if>
+                    </button>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </section>
+    </sc-for>
+    <p style="margin: 10px 12px 18px; font-size: 13px; color: #9ba68b; text-align: center;">Tap to toggle · long-press to pin (survives Next attack) · tap a group header to fold it</p>
+  </div>
+
+  <!-- result bar -->
+  <div class="dh-bar" style="flex: none; position: relative; z-index: 6; padding: 10px 12px 12px; border-top: 2px solid #c9a54e; background: linear-gradient(180deg,#16130a 0%,#0b0c08 60%); display: flex; flex-direction: column; gap: 8px;">
+    <span class="dh-rivet" style="top: 5px; left: 5px;"></span><span class="dh-rivet" style="top: 5px; right: 5px;"></span>
+    <sc-if value="{{rb.isNormal}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: flex-end; gap: 10px; min-height: 72px;" aria-live="polite">
+        <div style="display: flex; flex-direction: column; gap: 2px; min-width: 150px;">
+          <span class="dh-mono" style="font-size: 11px; letter-spacing: .14em; color: #9ba68b;">TOTAL MODIFIER</span>
+          <span class="dh-total {{rb.totalCls}}">{{rb.totalText}}</span>
+          <sc-if value="{{rb.hasCapped}}" hint-placeholder-val="{{ false }}"><span class="dh-mono" style="font-size: 12px; color: #c9a54e;">{{rb.cappedNote}}</span></sc-if>
+        </div>
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; padding-bottom: 4px;">
+          <sc-if value="{{rb.hasTarget}}" hint-placeholder-val="{{ true }}">
+            <span class="dh-mono" style="font-size: 11px; letter-spacing: .14em; color: #9ba68b;">TARGET NUMBER</span>
+            <span class="dh-mono {{rb.targetCls}}" style="font-size: 30px; line-height: 1;">{{rb.targetMain}}</span>
+            <span class="dh-mono" style="font-size: 13px; color: #c9a54e; text-align: right;">{{rb.targetText}}</span>
+          </sc-if>
+          <sc-if value="{{rb.noTarget}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 14px; color: #9ba68b; text-align: right; line-height: 1.2;">{{rb.noTargetText}}</span>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+    <sc-if value="{{rb.isSpecial}}" hint-placeholder-val="{{ false }}">
+      <div style="min-height: 72px; display: flex; flex-direction: column; justify-content: center; gap: 4px;" aria-live="polite">
+        <span class="dh-special {{rb.specialCls}}">{{rb.specialText}}</span>
+        <span style="font-size: 16px; color: #e2ebd0;">{{rb.specialSub}}</span>
+      </div>
+    </sc-if>
+    <div class="dh-scroll" style="display: flex; gap: 6px; overflow-x: auto; min-height: 34px;">
+      <sc-for list="{{rb.chips}}" as="c" hint-placeholder-count="3">
+        <button class="dh-chip {{c.cls}}" onClick="{{c.go}}" aria-label="{{c.aria}}">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: #c9a54e;"><path d="{{c.iconD}}"></path></svg>
+          <span style="color: #e2ebd0;">{{c.label}}</span>
+          <span class="dh-mono {{c.cls}}">{{c.valueText}}</span>
+        </button>
+      </sc-for>
+      <sc-if value="{{rb.noChips}}" hint-placeholder-val="{{ false }}"><span class="dh-mono" style="font-size: 13px; color: #9ba68b; align-self: center;">No modifiers active</span></sc-if>
+    </div>
+    <button class="dh-btn primary" onClick="{{rb.next}}" style="min-height: 52px; font-size: 19px;">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.next}}"></path></svg>
+      Next attack
+      <span class="dh-mono" style="font-size: 12px; font-weight: 400; letter-spacing: 0; opacity: .8;">· {{rb.keepHint}}</span>
+    </button>
+  </div>
+  <sc-if value="{{purge}}" hint-placeholder-val="{{ false }}"><div class="dh-purge"></div></sc-if>
+</div>
+</sc-if>
+
+<!-- ===== ARMORY ===== -->
+<sc-if value="{{isArmory}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column;">
+  <header style="flex: none; display: flex; align-items: center; gap: 4px; height: 60px; padding: 6px; border-bottom: 1px solid #3d3622; background: #0d0f0a;">
+    <button class="dh-hbtn" onClick="{{arm.back}}" aria-label="Back to home">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Home
+    </button>
+    <div style="flex: 1; min-width: 0;">
+      <h1 class="dh-goth" style="margin: 0; font-size: 26px; line-height: 1; color: #c9a54e;">Armory</h1>
+      <p class="dh-mono" style="margin: 3px 0 0; font-size: 11px; color: #9ba68b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{arm.charName}}</p>
+    </div>
+    <button class="dh-hbtn" onClick="{{arm.openChars}}" aria-label="Switch acolyte" style="min-width: 60px;">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.user}}"></path></svg>Switch
+    </button>
+  </header>
+  <nav style="flex: none; display: flex; padding: 0 8px; background: #0d0f0a;">
+    <sc-for list="{{arm.tabs}}" as="tb" hint-placeholder-count="3">
+      <button class="dh-tab {{tb.cls}}" onClick="{{tb.pick}}" aria-pressed="{{tb.pressed}}">{{tb.label}}</button>
+    </sc-for>
+  </nav>
+  <div class="dh-scroll" style="flex: 1; overflow-y: auto; padding: 14px 14px 28px; display: flex; flex-direction: column; gap: 18px;">
+
+    <!-- acolyte tab -->
+    <sc-if value="{{arm.isAcolyte}}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{ac.noChar}}" hint-placeholder-val="{{ false }}">
+        <div class="dh-card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px; border-color: #c9a54e;">
+          <h2 class="dh-goth" style="margin: 0; font-size: 28px; color: #c9a54e;">Create your acolyte</h2>
+          <p style="margin: 0; font-size: 16px; color: #9ba68b;">Each phone keeps its own acolytes. Stats are optional — they only add the target number.</p>
+          <button class="dh-btn primary" onClick="{{ac.create}}">Create acolyte</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ac.hasChar}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div>
+            <label class="dh-label" for="{{ac.nameId}}">Name</label>
+            <input id="{{ac.nameId}}" class="dh-input" type="text" value="{{ac.name}}" onChange="{{ac.onName}}" autocomplete="off" style="font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 600;">
+          </div>
+          <div>
+            <span class="dh-label">Characteristics (optional)</span>
+            <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">
+              <sc-for list="{{ac.stats}}" as="sx" hint-placeholder-count="4">
+                <div style="display: flex; flex-direction: column; gap: 4px;">
+                  <label for="{{sx.id}}" style="font-size: 15px; font-weight: 700; color: #c9a54e; text-align: center;">{{sx.label}}</label>
+                  <input id="{{sx.id}}" class="dh-input" type="number" inputmode="numeric" min="0" max="99" value="{{sx.value}}" onChange="{{sx.onChange}}" placeholder="—" style="text-align: center; font-size: 22px; height: 52px; color: #5cf08a;">
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div>
+            <span class="dh-label">Dodge skill</span>
+            <div style="display: flex;">
+              <sc-for list="{{ac.dodge}}" as="dg" hint-placeholder-count="4"><button class="dh-seg {{dg.cls}}" onClick="{{dg.pick}}" aria-pressed="{{dg.pressed}}">{{dg.label}}</button></sc-for>
+            </div>
+            <p class="dh-mono" style="margin: 6px 0 0; font-size: 12px; color: #9ba68b;">{{ac.dodgeHelp}}</p>
+          </div>
+          <div>
+            <span class="dh-label">Weapon training</span>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <sc-for list="{{ac.training}}" as="tr" hint-placeholder-count="5">
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <span style="font-size: 15px; font-weight: 700; color: #c9a54e; letter-spacing: .06em; text-transform: uppercase;">{{tr.label}}</span>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                    <sc-for list="{{tr.chips}}" as="tc" hint-placeholder-count="4"><button class="dh-pill {{tc.cls}}" onClick="{{tc.toggle}}" aria-pressed="{{tc.pressed}}">{{tc.label}}</button></sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+            <p style="margin: 6px 0 0; font-size: 13px; color: #9ba68b;">Melee (Primitive) is known by everyone. Untrained = −20.</p>
+          </div>
+          <div>
+            <span class="dh-label">Talents</span>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <sc-for list="{{ac.talents}}" as="tl" hint-placeholder-count="6">
+                <button class="dh-row" onClick="{{tl.toggle}}" aria-pressed="{{tl.pressed}}">
+                  <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                    <span style="font-size: 18px; font-weight: 700; color: #e2ebd0;">{{tl.label}}</span>
+                    <span style="font-size: 14px; color: #9ba68b;">{{tl.effect}}</span>
+                  </span>
+                  <span class="dh-switch {{tl.cls}}" aria-hidden="true"><span class="dh-knob"></span></span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="dh-btn ghost" onClick="{{ac.create}}" style="flex: 1;">+ New acolyte</button>
+            <button class="dh-btn danger" onClick="{{ac.del}}" style="flex: 1;">{{ac.delLabel}}</button>
+          </div>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <!-- weapons tab -->
+    <sc-if value="{{arm.isWeapons}}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{wl.noChar}}" hint-placeholder-val="{{ false }}">
+        <div class="dh-card" style="padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+          <h2 class="dh-goth" style="margin: 0; font-size: 26px; color: #c9a54e;">No acolyte yet</h2>
+          <p style="margin: 0; font-size: 16px; color: #9ba68b;">Weapons belong to an acolyte. Create one first.</p>
+          <button class="dh-btn primary" onClick="{{ac.create}}">Create acolyte</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{wl.hasChar}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+            <button class="dh-btn primary" onClick="{{wl.fromCatalog}}">Add from catalog</button>
+            <button class="dh-btn" onClick="{{wl.custom}}">Custom weapon</button>
+          </div>
+          <sc-if value="{{wl.empty}}" hint-placeholder-val="{{ false }}">
+            <div class="dh-card" style="padding: 22px 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; border-style: dashed;">
+              <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#c9a54e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.armory}}"></path></svg>
+              <h2 class="dh-goth" style="margin: 0; font-size: 26px; color: #c9a54e;">Requisition a weapon</h2>
+              <p style="margin: 0; font-size: 16px; color: #9ba68b;">Pick one of the 62 core weapons or build your own. Until then you fight Unarmed.</p>
+            </div>
+          </sc-if>
+          <sc-for list="{{wl.list}}" as="wi" hint-placeholder-count="3">
+            <div class="dh-card" style="display: flex; align-items: stretch;">
+              <button onClick="{{wi.star}}" aria-label="{{wi.starLabel}}" aria-pressed="{{wi.starPressed}}" style="flex: none; width: 52px; border: 0; border-right: 1px solid #3d3622; background: transparent; display: flex; align-items: center; justify-content: center;">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="{{wi.starFill}}" stroke="#c9a54e" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="{{I.star}}"></path></svg>
+              </button>
+              <button onClick="{{wi.edit}}" style="flex: 1; min-width: 0; padding: 10px 12px; border: 0; background: transparent; text-align: left; display: flex; flex-direction: column; gap: 3px;">
+                <span style="font-size: 19px; font-weight: 700; color: #e2ebd0;">{{wi.name}}</span>
+                <span class="dh-mono" style="font-size: 12px; color: #9ba68b; line-height: 1.3;">{{wi.line}}</span>
+                <span style="display: flex; gap: 4px; flex-wrap: wrap;">
+                  <sc-for list="{{wi.glyphs}}" as="gl" hint-placeholder-count="2"><span class="dh-mono" style="font-size: 11px; padding: 1px 4px; border: 1px solid #5a4a24; border-radius: 2px; color: #c9a54e;">{{gl}}</span></sc-for>
+                </span>
+              </button>
+              <span style="flex: none; display: flex; align-items: center; padding-right: 10px; color: #c9a54e; font-size: 14px; font-weight: 700; text-transform: uppercase;">Edit</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </sc-if>
+
+    <!-- data tab -->
+    <sc-if value="{{arm.isData}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="dh-card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+          <h2 class="dh-goth" style="margin: 0; font-size: 24px; color: #c9a54e;">Export</h2>
+          <p style="margin: 0; font-size: 15px; color: #9ba68b;">All acolytes, weapons and templates as one JSON backup.</p>
+          <button class="dh-btn" onClick="{{dt.toggleExport}}">{{dt.exportLabel}}</button>
+          <sc-if value="{{dt.exportOpen}}" hint-placeholder-val="{{ false }}">
+            <textarea class="dh-textarea" readonly="readonly" aria-label="Exported JSON" value="{{dt.exportText}}" style="min-height: 150px;"></textarea>
+            <button class="dh-btn primary" onClick="{{dt.copy}}">Copy JSON</button>
+          </sc-if>
+        </div>
+        <div class="dh-card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px;">
+          <h2 class="dh-goth" style="margin: 0; font-size: 24px; color: #c9a54e;">Import</h2>
+          <p style="margin: 0; font-size: 15px; color: #9ba68b;">Replaces everything on this device.</p>
+          <label class="dh-btn" for="{{dt.fileId}}" style="cursor: pointer;">Choose backup file</label>
+          <input id="{{dt.fileId}}" type="file" accept="application/json,.json" onChange="{{dt.onFile}}" style="position: absolute; width: 1px; height: 1px; opacity: 0;">
+          <label class="dh-label" for="{{dt.pasteId}}" style="margin: 4px 0 0;">…or paste JSON</label>
+          <textarea id="{{dt.pasteId}}" class="dh-textarea" value="{{dt.importText}}" onChange="{{dt.onImportText}}" placeholder="{ &quot;characters&quot;: [ … ] }"></textarea>
+          <button class="dh-btn primary" onClick="{{dt.doImport}}">Import pasted JSON</button>
+          <sc-if value="{{dt.hasError}}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="display: flex; gap: 10px; padding: 12px; border: 1px solid #ff5d4d; border-radius: 3px; background: #1e0c0a;">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ff5d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="{{I.skull}}"></path></svg>
+              <div style="display: flex; flex-direction: column; gap: 3px;">
+                <strong style="font-size: 17px; color: #ff5d4d;">Import failed — data unchanged</strong>
+                <span class="dh-mono" style="font-size: 13px; color: #e2ebd0;">{{dt.errorText}}</span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        <div class="dh-card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px; border-color: #6b2620;">
+          <h2 class="dh-goth" style="margin: 0; font-size: 24px; color: #ff5d4d;">Purge the vault</h2>
+          <p style="margin: 0; font-size: 15px; color: #9ba68b;">Delete every acolyte, weapon and template on this device.</p>
+          <button class="dh-btn danger" onClick="{{dt.reset}}">{{dt.resetLabel}}</button>
+        </div>
+        <button onClick="{{dt.about}}" style="min-height: 44px; border: 0; background: transparent; color: #c9a54e; font-size: 16px; font-weight: 600; text-decoration: underline;">Icon &amp; font credits</button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ===== CATALOG ===== -->
+<sc-if value="{{isCatalog}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column;">
+  <header style="flex: none; display: flex; align-items: center; gap: 4px; height: 60px; padding: 6px; border-bottom: 1px solid #3d3622; background: #0d0f0a;">
+    <button class="dh-hbtn" onClick="{{cat.back}}" aria-label="Back to weapons">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Back
+    </button>
+    <h1 class="dh-goth" style="flex: 1; margin: 0; font-size: 26px; color: #c9a54e;">Requisition</h1>
+  </header>
+  <div style="flex: none; padding: 10px 12px; border-bottom: 1px solid #3d3622;">
+    <label class="dh-label" for="{{cat.qId}}">Search 62 core weapons</label>
+    <input id="{{cat.qId}}" class="dh-input" type="search" value="{{cat.q}}" onChange="{{cat.onQ}}" placeholder="lasgun, chain, bolt…" autocomplete="off">
+  </div>
+  <div class="dh-scroll" style="flex: 1; overflow-y: auto; padding: 6px 12px 24px;">
+    <sc-for list="{{cat.sections}}" as="cs" hint-placeholder-count="3">
+      <section style="margin-top: 10px;">
+        <h2 style="margin: 0 0 6px; font-size: 15px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #c9a54e;">{{cs.label}} <span class="dh-mono" style="color: #9ba68b; font-size: 12px;">{{cs.count}}</span></h2>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <sc-for list="{{cs.items}}" as="ci" hint-placeholder-count="4">
+            <button class="dh-row" onClick="{{ci.add}}">
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+                <span style="font-size: 18px; font-weight: 700; color: #e2ebd0;">{{ci.name}}</span>
+                <span class="dh-mono" style="font-size: 12px; color: #9ba68b;">{{ci.line}}</span>
+              </span>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#c9a54e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"></path></svg>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+    </sc-for>
+    <sc-if value="{{cat.noResults}}" hint-placeholder-val="{{ false }}"><p style="margin: 24px 0; font-size: 16px; color: #9ba68b; text-align: center;">No weapon matches. Try “Custom weapon” in the Armory.</p></sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- ===== WEAPON EDITOR ===== -->
+<sc-if value="{{isEditor}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column;">
+  <header style="flex: none; display: flex; align-items: center; gap: 4px; height: 60px; padding: 6px; border-bottom: 1px solid #3d3622; background: #0d0f0a;">
+    <button class="dh-hbtn" onClick="{{ed.back}}" aria-label="Done, back to weapons">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Done
+    </button>
+    <h1 class="dh-goth" style="flex: 1; margin: 0; font-size: 24px; color: #c9a54e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ed.title}}</h1>
+    <button class="dh-hbtn" onClick="{{ed.star}}" aria-pressed="{{ed.starPressed}}" aria-label="{{ed.starLabel}}" style="min-width: 60px;">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="{{ed.starFill}}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="{{I.star}}"></path></svg>Default
+    </button>
+  </header>
+  <div class="dh-scroll" style="flex: 1; overflow-y: auto; padding: 14px 14px 28px; display: flex; flex-direction: column; gap: 16px;">
+    <div><label class="dh-label" for="{{ed.nameId}}">Name</label><input id="{{ed.nameId}}" class="dh-input" type="text" value="{{ed.name}}" onChange="{{ed.onName}}" style="font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 600;"></div>
+    <div>
+      <span class="dh-label">Class</span>
+      <div style="display: flex;"><sc-for list="{{ed.classes}}" as="ec" hint-placeholder-count="5"><button class="dh-seg {{ec.cls}}" onClick="{{ec.pick}}" aria-pressed="{{ec.pressed}}" style="font-size: 15px;">{{ec.label}}</button></sc-for></div>
+    </div>
+    <div>
+      <span class="dh-label">Training group</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-for list="{{ed.groups}}" as="eg" hint-placeholder-count="4"><button class="dh-pill {{eg.cls}}" onClick="{{eg.pick}}" aria-pressed="{{eg.pressed}}">{{eg.label}}</button></sc-for></div>
+    </div>
+    <sc-if value="{{ed.isRanged}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div><label class="dh-label" for="{{ed.rangeId}}">Range (m, or SB×3 for thrown)</label><input id="{{ed.rangeId}}" class="dh-input" type="text" inputmode="numeric" value="{{ed.range}}" onChange="{{ed.onRange}}"></div>
+        <div>
+          <span class="dh-label">Rate of fire</span>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end;">
+            <button class="dh-pill {{ed.singleCls}}" onClick="{{ed.toggleSingle}}" aria-pressed="{{ed.singlePressed}}" style="height: 46px;">Single</button>
+            <div><label for="{{ed.semiId}}" style="display: block; font-size: 13px; color: #9ba68b; margin-bottom: 4px;">Semi (blank = –)</label><input id="{{ed.semiId}}" class="dh-input" type="number" inputmode="numeric" min="0" value="{{ed.semi}}" onChange="{{ed.onSemi}}" placeholder="–"></div>
+            <div><label for="{{ed.fullId}}" style="display: block; font-size: 13px; color: #9ba68b; margin-bottom: 4px;">Full (blank = –)</label><input id="{{ed.fullId}}" class="dh-input" type="number" inputmode="numeric" min="0" value="{{ed.full}}" onChange="{{ed.onFull}}" placeholder="–"></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+      <div><label class="dh-label" for="{{ed.dmgId}}">Damage</label><input id="{{ed.dmgId}}" class="dh-input" type="text" value="{{ed.damage}}" onChange="{{ed.onDamage}}"></div>
+      <div><label class="dh-label" for="{{ed.penId}}">Pen</label><input id="{{ed.penId}}" class="dh-input" type="text" value="{{ed.pen}}" onChange="{{ed.onPen}}"></div>
+    </div>
+    <div>
+      <span class="dh-label">Craftsmanship</span>
+      <div style="display: flex;"><sc-for list="{{ed.crafts}}" as="cr" hint-placeholder-count="4"><button class="dh-seg {{cr.cls}}" onClick="{{cr.pick}}" aria-pressed="{{cr.pressed}}">{{cr.label}}</button></sc-for></div>
+      <p class="dh-mono" style="margin: 6px 0 0; font-size: 12px; color: #9ba68b;">Melee: Poor −10 · Good +5 · Best +10</p>
+    </div>
+    <div>
+      <span class="dh-label">Upgrades (legal for this class)</span>
+      <sc-if value="{{ed.hasUps}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-for list="{{ed.ups}}" as="eu" hint-placeholder-count="3"><button class="dh-pill {{eu.cls}}" onClick="{{eu.toggle}}" aria-pressed="{{eu.pressed}}">{{eu.label}}</button></sc-for></div></sc-if>
+      <sc-if value="{{ed.noUps}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; color: #9ba68b;">No upgrades apply to this class.</p></sc-if>
+    </div>
+    <div>
+      <span class="dh-label">Qualities</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px;"><sc-for list="{{ed.quals}}" as="eq" hint-placeholder-count="6"><button class="dh-pill {{eq.cls}}" onClick="{{eq.toggle}}" aria-pressed="{{eq.pressed}}" style="min-height: 40px; font-size: 15px;">{{eq.label}}</button></sc-for></div>
+    </div>
+    <button class="dh-btn danger" onClick="{{ed.del}}">{{ed.delLabel}}</button>
+  </div>
+</div>
+</sc-if>
+
+<!-- ===== ABOUT ===== -->
+<sc-if value="{{isAbout}}" hint-placeholder-val="{{ false }}">
+<div style="height: 100%; display: flex; flex-direction: column;">
+  <header style="flex: none; display: flex; align-items: center; gap: 4px; height: 60px; padding: 6px; border-bottom: 1px solid #3d3622; background: #0d0f0a;">
+    <button class="dh-hbtn" onClick="{{about.back}}" aria-label="Back">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>Back
+    </button>
+    <h1 class="dh-goth" style="flex: 1; margin: 0; font-size: 26px; color: #c9a54e;">About &amp; credits</h1>
+  </header>
+  <div class="dh-scroll" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; font-size: 17px; line-height: 1.35;">
+    <p style="margin: 0;">An unofficial, offline helper for <em>Dark Heresy</em> (1st ed.) players. It sums attack and reaction modifiers. Every number comes from the core rulebook tables (pages cited in the rules file), capped at ±60.</p>
+    <div class="dh-card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;">
+      <strong style="color: #c9a54e; letter-spacing: .06em; text-transform: uppercase; font-size: 15px;">Icons</strong>
+      <span style="color: #9ba68b; font-size: 16px;">Original silhouette icons drawn for this app in the style of game-icons.net. Any icon later taken from game-icons.net is CC BY 3.0 and gets listed here with its author.</span>
+    </div>
+    <div class="dh-card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;">
+      <strong style="color: #c9a54e; letter-spacing: .06em; text-transform: uppercase; font-size: 15px;">Fonts</strong>
+      <span style="color: #9ba68b; font-size: 16px;">Pirata One, VT323, Share Tech Mono, Barlow Condensed. All are SIL Open Font License.</span>
+    </div>
+    <div class="dh-card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 6px;">
+      <strong style="color: #c9a54e; letter-spacing: .06em; text-transform: uppercase; font-size: 15px;">Legal</strong>
+      <span style="color: #9ba68b; font-size: 16px;">Dark Heresy and Warhammer 40,000 belong to their owners. This fan tool uses no official artwork, logos or scans. The emblems are original drawings.</span>
+    </div>
+    <p class="dh-mono" style="margin: 0; font-size: 12px; color: #5cf08a;">BUILD 0.1 · PROTOTYPE · NO NETWORK CALLS</p>
+  </div>
+</div>
+</sc-if>
+
+<!-- ===== TEMPLATES SHEET ===== -->
+<sc-if value="{{tpl.open}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end;">
+  <button onClick="{{tpl.close}}" aria-label="Close templates" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,.65);"></button>
+  <div role="dialog" aria-label="Templates" style="position: relative; max-height: 78%; display: flex; flex-direction: column; border-top: 2px solid #c9a54e; background: #0f110b; border-radius: 8px 8px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.7);">
+    <span class="dh-rivet" style="top: 6px; left: 8px;"></span><span class="dh-rivet" style="top: 6px; right: 8px;"></span>
+    <div style="display: flex; align-items: center; padding: 12px 14px 8px;">
+      <h2 class="dh-goth" style="flex: 1; margin: 0; font-size: 26px; color: #c9a54e;">Templates · {{tpl.screenTitle}}</h2>
+      <button class="dh-hbtn" onClick="{{tpl.close}}" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg>Close</button>
+    </div>
+    <div class="dh-scroll" style="overflow-y: auto; padding: 0 14px 16px; display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; gap: 8px; align-items: flex-end;">
+        <div style="flex: 1;"><label class="dh-label" for="{{tpl.nameId}}">Save current selection as</label><input id="{{tpl.nameId}}" class="dh-input" type="text" value="{{tpl.name}}" onChange="{{tpl.onName}}" placeholder="e.g. Sniper nest" style="font-family: 'Barlow Condensed', sans-serif; font-size: 18px;"></div>
+        <button class="dh-btn primary" onClick="{{tpl.save}}" style="height: 46px; min-height: 46px;">Save</button>
+      </div>
+      <span class="dh-label" style="margin: 4px 0 0;">Saved</span>
+      <sc-if value="{{tpl.noSaved}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; color: #9ba68b;">Nothing saved for this screen yet.</p></sc-if>
+      <sc-for list="{{tpl.saved}}" as="ts" hint-placeholder-count="1">
+        <div class="dh-card" style="display: flex; align-items: center; gap: 4px; padding: 4px;">
+          <sc-if value="{{ts.notRenaming}}" hint-placeholder-val="{{ true }}">
+            <button onClick="{{ts.apply}}" style="flex: 1; min-width: 0; min-height: 52px; padding: 4px 8px; border: 0; background: transparent; text-align: left; display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 18px; font-weight: 700; color: #e2ebd0;">{{ts.name}}</span>
+              <span style="font-size: 13px; color: #9ba68b;">{{ts.desc}}</span>
+            </button>
+            <button class="dh-hbtn" onClick="{{ts.startRename}}" aria-label="Rename {{ts.name}}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.edit}}"></path></svg>Rename</button>
+            <button class="dh-hbtn" onClick="{{ts.del}}" aria-label="Delete {{ts.name}}" style="color: #ff5d4d;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.trash}}"></path></svg>Delete</button>
+          </sc-if>
+          <sc-if value="{{ts.renaming}}" hint-placeholder-val="{{ false }}">
+            <input class="dh-input" type="text" value="{{ts.renameText}}" onChange="{{ts.onRename}}" aria-label="New name" style="flex: 1; font-family: 'Barlow Condensed', sans-serif; font-size: 18px;">
+            <button class="dh-btn primary" onClick="{{ts.saveRename}}" style="min-height: 46px;">OK</button>
+          </sc-if>
+        </div>
+      </sc-for>
+      <span class="dh-label" style="margin: 4px 0 0;">Shipped presets</span>
+      <sc-for list="{{tpl.presets}}" as="tp" hint-placeholder-count="3">
+        <button class="dh-row" onClick="{{tp.apply}}">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#c9a54e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{tp.iconD}}"></path></svg>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-size: 18px; font-weight: 700; color: #e2ebd0;">{{tp.name}}</span>
+            <span style="font-size: 13px; color: #9ba68b;">{{tp.desc}}</span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ===== CHARACTER SWITCHER SHEET ===== -->
+<sc-if value="{{chs.open}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end;">
+  <button onClick="{{chs.close}}" aria-label="Close acolyte list" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,.65);"></button>
+  <div role="dialog" aria-label="Acolytes" style="position: relative; max-height: 70%; display: flex; flex-direction: column; border-top: 2px solid #c9a54e; background: #0f110b; border-radius: 8px 8px 0 0;">
+    <div style="display: flex; align-items: center; padding: 12px 14px 8px;">
+      <h2 class="dh-goth" style="flex: 1; margin: 0; font-size: 26px; color: #c9a54e;">Acolytes on this device</h2>
+      <button class="dh-hbtn" onClick="{{chs.close}}" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12 M18 6L6 18"></path></svg>Close</button>
+    </div>
+    <div class="dh-scroll" style="overflow-y: auto; padding: 0 14px 16px; display: flex; flex-direction: column; gap: 8px;">
+      <sc-for list="{{chs.list}}" as="cl" hint-placeholder-count="2">
+        <button class="dh-row" onClick="{{cl.pick}}" aria-pressed="{{cl.pressed}}" style="border-color: {{cl.border}};">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c9a54e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{I.user}}"></path></svg>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;">
+            <span style="font-size: 19px; font-weight: 700; color: #e2ebd0;">{{cl.name}}</span>
+            <span class="dh-mono" style="font-size: 12px; color: #9ba68b;">{{cl.line}}</span>
+          </span>
+          <sc-if value="{{cl.current}}" hint-placeholder-val="{{ false }}"><span class="dh-mono" style="font-size: 12px; color: #5cf08a;">ACTIVE</span></sc-if>
+        </button>
+      </sc-for>
+      <sc-if value="{{chs.empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; color: #9ba68b;">No acolytes yet.</p></sc-if>
+      <button class="dh-btn primary" onClick="{{chs.create}}">+ New acolyte</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="dh-toast" role="status">{{toastText}}</div></sc-if>
+</sc-if>
+
+<div class="dh-vig"></div>
+<div class="dh-scan"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"seed":{"editor":"enum","options":["live","demo","empty"],"default":"live","section":"Prototype"},"scenario":{"editor":"enum","options":["none","home","ranged-s1","ranged-s3","ranged-flame","melee-s8","melee-autohit","defense-cant","defense-s10","armory-acolyte","armory-weapons","armory-data-error","catalog","editor","templates","chars","no-weapons","empty","loading"],"default":"none","section":"Prototype"},"emblemUrl":{"editor":"text","default":"","section":"Branding"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  static DH = (function () {
+  var CAP = 60;
+
+  var UPGRADES = [
+    { id: 'reddot', label: 'Red-Dot', short: 'RD', classes: ['pistol', 'basic'] },
+    { id: 'telescopic', label: 'Telescopic', short: 'TS', classes: ['basic', 'heavy'] },
+    { id: 'mono', label: 'Mono', short: 'MO', classes: ['melee', 'thrown'] },
+    { id: 'extraGrip', label: 'Extra Grip', short: 'EG', classes: ['basic'] },
+    { id: 'compact', label: 'Compact', short: 'CP', classes: ['pistol', 'basic'] },
+    { id: 'meleeAttachment', label: 'Melee Attachment', short: 'MA', classes: ['basic'] }
+  ];
+
+  var QUALITIES = ['Accurate', 'Inaccurate', 'Reliable', 'Unreliable', 'Balanced', 'Unbalanced', 'Defensive',
+    'Flexible', 'Unwieldy', 'Flame', 'Scatter', 'Primitive', 'Tearing', 'Power Field', 'Shocking', 'Snare',
+    'Toxic', 'Recharge', 'Overheats', 'Smoke'];
+
+  var TALENTS = [
+    { id: 'marksman', label: 'Marksman', effect: 'Long & Extreme range → ±0' },
+    { id: 'deadeye', label: 'Deadeye Shot', effect: 'Ranged Called Shot → −10' },
+    { id: 'sharpshooter', label: 'Sharpshooter', effect: 'Ranged Called Shot → ±0' },
+    { id: 'preciseBlow', label: 'Precise Blow', effect: 'Melee Called Shot → ±0' },
+    { id: 'ambidextrous', label: 'Ambidextrous', effect: 'Off-hand → ±0 · both weapons −10' },
+    { id: 'twwBallistic', label: 'Two-Weapon Wielder (Ballistic)', effect: 'Unlocks “Both weapons” when shooting' },
+    { id: 'twwMelee', label: 'Two-Weapon Wielder (Melee)', effect: 'Unlocks “Both weapons” in melee' },
+    { id: 'gunslinger', label: 'Gunslinger', effect: 'Two pistols −10; with Ambidextrous ±0' },
+    { id: 'blindFighting', label: 'Blind Fighting', effect: 'Vision penalties halved' },
+    { id: 'berserkCharge', label: 'Berserk Charge', effect: 'Charge → +20' },
+    { id: 'takedown', label: 'Takedown', effect: 'Strike to Stun → ±0' },
+    { id: 'swiftAttack', label: 'Swift Attack', effect: 'Unlocks Swift / Lightning' },
+    { id: 'lightningAttack', label: 'Lightning Attack', effect: 'Unlocks Swift / Lightning' },
+    { id: 'frenzy', label: 'Frenzy', effect: 'Unlocks “Frenzied”' }
+  ];
+
+  var TRAINING = {
+    pistol: ['Las', 'SP', 'Bolt', 'Melta', 'Plasma', 'Flame', 'Primitive', 'Exotic'],
+    basic: ['Las', 'SP', 'Bolt', 'Melta', 'Plasma', 'Flame', 'Primitive', 'Launcher', 'Exotic'],
+    heavy: ['Las', 'SP', 'Bolt', 'Launcher'],
+    thrown: ['Primitive', 'Thrown'],
+    melee: ['Primitive', 'Chain', 'Power', 'Shock', 'Exotic']
+  };
+
+  function t(id, label, value, icon, x, extra) {
+    var o = { id: id, label: label, value: value, icon: icon, x: x || null };
+    if (extra) for (var k in extra) o[k] = extra[k];
+    return o;
+  }
+
+  // Tile groups per screen. `x` = exclusive key, `life` = lifetime.
+  var SCREENS = {
+    ranged: {
+      title: 'Ranged Attack', stat: 'bs', groups: [
+        { id: 'fire', title: 'Fire Mode', life: 'action', tiles: [
+          t('fire.single', 'Single shot', 0, 'single', 'fire'),
+          t('fire.semi', 'Semi-Auto', 10, 'semi', 'fire'),
+          t('fire.full', 'Full Auto', 20, 'full', 'fire'),
+          t('fire.suppress', 'Suppressing', -20, 'suppress', 'fire')] },
+        { id: 'aim', title: 'Aim', life: 'action', tiles: [
+          t('aim.half', 'Aim (Half)', 10, 'aimHalf', 'aim'),
+          t('aim.full', 'Aim (Full)', 20, 'aim', 'aim')] },
+        { id: 'range', title: 'Range', life: 'scene', tiles: [
+          t('range.pointBlank', 'Point Blank', 30, 'pointBlank', 'range'),
+          t('range.short', 'Short', 10, 'short', 'range'),
+          t('range.normal', 'Standard', 0, 'normal', 'range'),
+          t('range.long', 'Long', -10, 'long', 'range'),
+          t('range.extreme', 'Extreme', -30, 'extreme', 'range')] },
+        { id: 'opt', title: 'Shot Options', life: 'action', tiles: [
+          t('opt.called', 'Called Shot', -20, 'called'),
+          t('opt.offHand', 'Off-hand', -20, 'offHand'),
+          t('opt.twoWeapons', 'Both weapons', -20, 'twoWeapons'),
+          t('opt.oneHanded', 'One-handed', 0, 'oneHanded'),
+          t('opt.braced', 'Braced', 0, 'braced', null, { life: 'scene' }),
+          t('opt.pistolInMelee', 'Pistol in melee', 0, 'pistolMelee')] },
+        { id: 'tgt', title: 'Target', life: 'scene', tiles: [
+          t('tgt.inMelee', 'In melee', -20, 'inMelee'),
+          t('tgt.stunned', 'Stunned', 20, 'stunned'),
+          t('tgt.unaware', 'Unaware', 30, 'unaware'),
+          t('size.minuscule', 'Minuscule', -30, 'size1', 'size', { row: 'Size · none = Average ±0' }),
+          t('size.puny', 'Puny', -20, 'size2', 'size', { row: 'Size · none = Average ±0' }),
+          t('size.scrawny', 'Scrawny', -10, 'size3', 'size', { row: 'Size · none = Average ±0' }),
+          t('size.hulking', 'Hulking', 10, 'size4', 'size', { row: 'Size · none = Average ±0' }),
+          t('size.enormous', 'Enormous', 20, 'size5', 'size', { row: 'Size · none = Average ±0' }),
+          t('size.massive', 'Massive', 30, 'size6', 'size', { row: 'Size · none = Average ±0' })] },
+        { id: 'vis', title: 'Vision & Environment', life: 'scene', tiles: [
+          t('vis.shadow', 'Fog · Shadow', -20, 'fog', 'vision'),
+          t('vis.dark', 'Darkness', -30, 'dark', 'vision'),
+          t('vis.concealed', 'Concealed', -30, 'concealed', 'vision'),
+          t('env.weather', 'Harsh weather', -20, 'weather')] },
+        { id: 'me', title: 'Me', life: 'scene', tiles: [
+          t('me.fatigued', 'Fatigued', -10, 'fatigued'),
+          t('me.prone', 'I’m prone', -10, 'prone'),
+          t('me.pinned', 'Pinned', -20, 'pinned')] }
+      ]
+    },
+    melee: {
+      title: 'Melee Attack', stat: 'ws', groups: [
+        { id: 'act', title: 'Attack Action', life: 'action', tiles: [
+          t('act.standard', 'Standard', 0, 'standard', 'act'),
+          t('act.charge', 'Charge', 10, 'charge', 'act'),
+          t('act.allOut', 'All-Out', 20, 'allOut', 'act'),
+          t('act.guarded', 'Guarded', -10, 'guarded', 'act'),
+          t('act.stun', 'Strike to Stun', -20, 'stun', 'act'),
+          t('act.swift', 'Swift · Lightning', 0, 'swift', 'act'),
+          t('act.twoWeapons', 'Both weapons', -20, 'twoWeapons', 'act')] },
+        { id: 'aim', title: 'Aim', life: 'action', tiles: [
+          t('aim.half', 'Aim (Half)', 10, 'aimHalf', 'aim'),
+          t('aim.full', 'Aim (Full)', 20, 'aim', 'aim')] },
+        { id: 'opt', title: 'Options', life: 'action', tiles: [
+          t('opt.called', 'Called Shot', -20, 'called'),
+          t('opt.offHand', 'Off-hand', -20, 'offHand'),
+          t('opt.unarmedVsArmed', 'Unarmed vs armed', -20, 'fist')] },
+        { id: 'pos', title: 'Position', life: 'scene', hint: 'Ganging up: no bonus if the target has Combat Master', tiles: [
+          t('pos.gang2', 'Outnumber 2:1', 10, 'gang2', 'gang'),
+          t('pos.gang3', 'Outnumber 3:1+', 20, 'gang3', 'gang'),
+          t('pos.higher', 'Higher ground', 10, 'higher'),
+          t('ter.difficult', 'Difficult terrain', -10, 'mud', 'terrain'),
+          t('ter.arduous', 'Arduous terrain', -30, 'snow', 'terrain')] },
+        { id: 'tgt', title: 'Target', life: 'scene', tiles: [
+          t('tgt.prone', 'Target prone', 10, 'prone'),
+          t('tgt.stunned', 'Stunned', 20, 'stunned'),
+          t('tgt.unaware', 'Unaware', 30, 'unaware'),
+          t('tgt.grappled', 'Grappling other', 20, 'grapple'),
+          t('tgt.helpless', 'Helpless', null, 'skull')] },
+        { id: 'vis', title: 'Vision & Environment', life: 'scene', tiles: [
+          t('vis.dark', 'Darkness', -20, 'dark'),
+          t('env.weather', 'Harsh weather', -20, 'weather')] },
+        { id: 'me', title: 'Me', life: 'scene', tiles: [
+          t('me.fatigued', 'Fatigued', -10, 'fatigued'),
+          t('me.prone', 'I’m prone', -10, 'prone'),
+          t('me.frenzied', 'Frenzied', -10, 'frenzy')] }
+      ]
+    },
+    defense: {
+      title: 'Defense', stat: null, groups: [
+        { id: 'react', title: 'Reaction', life: 'action', big: true, tiles: [
+          t('def.dodge', 'Dodge', 0, 'dodge', 'react'),
+          t('def.parry', 'Parry', 0, 'parry', 'react')] },
+        { id: 'in', title: 'Incoming Attack', life: 'action', tiles: [
+          t('in.ranged', 'Ranged attack', 0, 'single'),
+          t('in.flexible', 'Flexible weapon', 0, 'flexible'),
+          t('in.feinted', 'Feinted', 0, 'feint')] },
+        { id: 'dmod', title: 'Modifiers', life: 'scene', tiles: [
+          t('dmod.guarded', 'Used Guarded', 10, 'guarded', null, { life: 'action' }),
+          t('me.prone', 'I’m prone', -20, 'prone'),
+          t('ter.difficult', 'Difficult terrain', -10, 'mud', 'terrain'),
+          t('ter.arduous', 'Arduous terrain', -30, 'snow', 'terrain'),
+          t('me.fatigued', 'Fatigued', -10, 'fatigued')] }
+      ]
+    }
+  };
+
+  var TILE_INDEX = {};
+  Object.keys(SCREENS).forEach(function (s) {
+    TILE_INDEX[s] = {};
+    SCREENS[s].groups.forEach(function (g) {
+      g.tiles.forEach(function (tl) { tl.life = tl.life || g.life; tl.group = g.id; TILE_INDEX[s][tl.id] = tl; });
+    });
+  });
+
+  var UNARMED = { id: 'unarmed', name: 'Unarmed', classes: ['melee'], group: 'Primitive', range: null, rof: null,
+    damage: '1d5−3+SB', pen: '0', qualities: ['Primitive'], upgrades: [], craft: 'common', unarmed: true };
+
+  // ---------- helpers ----------
+  function hasQ(w, q) {
+    if (!w) return false;
+    var ql = q.toLowerCase();
+    return (w.qualities || []).some(function (x) { return String(x).toLowerCase().indexOf(ql) === 0; });
+  }
+  function hasU(w, u) { return !!w && (w.upgrades || []).indexOf(u) >= 0; }
+  function rangedClass(w) {
+    if (!w) return null;
+    var c = (w.classes || []).filter(function (x) { return x !== 'melee'; });
+    return c[0] || null;
+  }
+  function meleeCapable(w) { return !!w && ((w.classes || []).indexOf('melee') >= 0 || hasU(w, 'meleeAttachment')); }
+  function rangedCapable(w) { return !!w && !!rangedClass(w); }
+  // Melee view of a weapon: a ranged weapon with Melee Attachment counts as a Spear (core:p142).
+  function asMelee(w) {
+    if (!w) return UNARMED;
+    if ((w.classes || []).indexOf('melee') >= 0) return w;
+    if (hasU(w, 'meleeAttachment')) return { id: w.id, name: w.name + ' (bayonet)', classes: ['melee'], group: 'Primitive', qualities: ['Primitive'], upgrades: [], craft: 'common', bayonet: true };
+    return UNARMED;
+  }
+  function isTrained(profile, cls, group) {
+    if (cls === 'melee' && group === 'Primitive') return true;
+    return ((profile && profile.training) || []).indexOf(cls + '|' + group) >= 0;
+  }
+  function sb(profile) { return profile && isNum(profile.s) ? Math.floor(profile.s / 10) : null; }
+  function isNum(v) { return typeof v === 'number' && isFinite(v); }
+  function fmtM(n) { var r = Math.round(n * 10) / 10; return String(r); }
+  function signed(v) { return v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '±0'; }
+
+  function effectiveRange(w, profile) {
+    if (!w) return null;
+    var R = null;
+    if (typeof w.range === 'number') R = w.range;
+    else if (typeof w.range === 'string' && /SB/.test(w.range)) { var s = sb(profile); R = s === null ? null : 3 * s; if (R === null) return { thrownNoS: true }; }
+    if (R === null) return null;
+    if (hasU(w, 'compact') || hasU(w, 'extraGrip')) R = R / 2;
+    return { R: R };
+  }
+  function rangeBands(w, profile) {
+    var e = effectiveRange(w, profile);
+    if (!e) return { 'range.pointBlank': '≤3 m', 'range.short': '—', 'range.normal': '—', 'range.long': '—', 'range.extreme': '—' };
+    if (e.thrownNoS) return { 'range.pointBlank': '≤3 m', 'range.short': '<½·SB×3', 'range.normal': 'SB×3', 'range.long': '>2×SB×3', 'range.extreme': '≥3×SB×3' };
+    var R = e.R;
+    return {
+      'range.pointBlank': '≤3 m',
+      'range.short': '<' + fmtM(R / 2) + ' m',
+      'range.normal': fmtM(R / 2) + '–' + fmtM(2 * R) + ' m',
+      'range.long': '>' + fmtM(2 * R) + ' m',
+      'range.extreme': '≥' + fmtM(3 * R) + ' m'
+    };
+  }
+
+  function firstFireMode(w) {
+    var rof = w ? (w.rof || { single: true }) : { single: true, semi: 3, full: 10 };
+    if (rof.single) return 'fire.single';
+    if (rof.semi) return 'fire.semi';
+    if (rof.full) return 'fire.full';
+    return null;
+  }
+
+  // ---------- compute ----------
+  function computeModifiers(screen, selection, weapon, profile, ctx) {
+    var sel = selection || {};
+    profile = profile || {};
+    ctx = ctx || {};
+    var T = profile.talents || {};
+    var def = SCREENS[screen];
+    var values = {};   // tileId -> {value, note}
+    var disabled = {}; // tileId -> {reason, soft}
+    var hidden = {};
+    var autos = [];    // {id,label,value,icon}
+    var special = null;
+    var base = null;
+
+    def.groups.forEach(function (g) { g.tiles.forEach(function (tl) { values[tl.id] = { value: tl.value, note: null }; }); });
+    function adj(id, v, note) { values[id] = { value: v, note: note }; }
+    function dis(id, reason, soft) { if (!disabled[id]) disabled[id] = { reason: reason, soft: !!soft }; }
+
+    if (screen === 'ranged') {
+      var w = weapon || null;
+      var wc = rangedClass(w);
+      var rof = w ? (w.rof || { single: true }) : { single: true, semi: 3, full: 10 };
+      var heavy = wc === 'heavy', basic = wc === 'basic', pistol = wc === 'pistol';
+      var unbraced = heavy && !sel['opt.braced'];
+      var pim = pistol && !!sel['opt.pistolInMelee'];
+      var burst = !!(sel['fire.semi'] || sel['fire.full'] || sel['fire.suppress']);
+
+      if (!rof.single) dis('fire.single', heavy && unbraced ? 'No single shot (RoF –) — brace to fire' : 'No single shot (RoF –)');
+      ['semi', 'full'].forEach(function (m) {
+        var ids = m === 'semi' ? ['fire.semi'] : ['fire.full', 'fire.suppress'];
+        ids.forEach(function (id) {
+          if (!rof[m]) dis(id, m === 'semi' ? 'No semi-auto on this weapon' : 'No full auto on this weapon');
+          else if (unbraced) dis(id, 'Brace to fire: heavy weapon unbraced');
+        });
+      });
+      if (hasQ(w, 'Inaccurate')) { dis('aim.half', 'Inaccurate — no Aim bonus'); dis('aim.full', 'Inaccurate — no Aim bonus'); }
+      if (pim) ['range.pointBlank', 'range.short', 'range.normal', 'range.long', 'range.extreme'].forEach(function (id) {
+        dis(id, 'Pistol in close combat: no range/sight bonus');
+      });
+      ['range.long', 'range.extreme'].forEach(function (id) {
+        if (T.marksman) adj(id, 0, 'Marksman');
+        else if (hasU(w, 'telescopic') && sel['aim.full']) adj(id, 0, 'Telescopic');
+      });
+      if (T.sharpshooter) adj('opt.called', 0, 'Sharpshooter');
+      else if (T.deadeye) adj('opt.called', -10, 'Deadeye');
+      if (burst) dis('opt.called', 'Not with bursts');
+      if (T.ambidextrous) adj('opt.offHand', 0, 'Ambidextrous');
+      if (!T.twwBallistic) dis('opt.twoWeapons', 'Needs Two-Weapon Wielder (Ballistic)');
+      else if (pistol && T.gunslinger && T.ambidextrous) adj('opt.twoWeapons', 0, 'Gunslinger+Ambi');
+      else if (pistol && T.gunslinger) adj('opt.twoWeapons', -10, 'Gunslinger');
+      else if (T.ambidextrous) adj('opt.twoWeapons', -10, 'Ambidextrous');
+      if (!basic) hidden['opt.oneHanded'] = true;
+      if (!heavy) hidden['opt.braced'] = true;
+      if (!pistol) hidden['opt.pistolInMelee'] = true;
+      if (T.blindFighting) {
+        adj('vis.shadow', -10, 'Blind Fighting'); adj('vis.dark', -15, 'Blind Fighting'); adj('vis.concealed', -15, 'Blind Fighting');
+      }
+
+      // weapon auto-mods
+      if (w && wc && !isTrained(profile, wc, w.group)) autos.push({ id: 'w.untrained', label: 'Untrained', value: -20, icon: 'untrained' });
+      if (hasU(w, 'reddot') && sel['fire.single'] && !pim) autos.push({ id: 'w.reddot', label: 'Red-Dot', value: 10, icon: 'reddot' });
+      if (hasQ(w, 'Accurate') && (sel['aim.half'] || sel['aim.full']) && !hasQ(w, 'Inaccurate')) autos.push({ id: 'w.accurate', label: 'Accurate', value: 10, icon: 'accurate' });
+      if (basic && sel['opt.oneHanded'] && !hasU(w, 'extraGrip')) autos.push({ id: 'w.basicOneHand', label: 'Basic one-handed', value: -20, icon: 'oneHanded' });
+      if (heavy && unbraced) autos.push({ id: 'w.heavyUnbraced', label: 'Unbraced', value: -30, icon: 'braced' });
+
+      var anyFire = ['fire.single', 'fire.semi', 'fire.full', 'fire.suppress'].some(function (id) { return !disabled[id]; });
+      if (heavy && unbraced && !anyFire) special = { kind: 'brace', text: 'BRACE TO FIRE', sub: 'No legal fire mode while unbraced' };
+      if (hasQ(w, 'Flame')) {
+        special = { kind: 'flame', text: 'NO ROLL', sub: 'Flame weapon — targets test Agility' };
+        def.groups.forEach(function (g) { if (g.id !== 'fire') g.tiles.forEach(function (tl) { dis(tl.id, 'Flame: no BS test', true); }); });
+        autos = [];
+      }
+      if (isNum(profile.bs)) base = { label: 'BS', value: profile.bs };
+    }
+
+    if (screen === 'melee') {
+      var mw = asMelee(weapon);
+      if (!isTrained(profile, 'melee', mw.group)) autos.push({ id: 'w.untrained', label: 'Untrained', value: -20, icon: 'untrained' });
+      if (!mw.bayonet) {
+        if (mw.craft === 'poor') autos.push({ id: 'w.craftPoor', label: 'Poor craft', value: -10, icon: 'craft' });
+        if (mw.craft === 'good') autos.push({ id: 'w.craftGood', label: 'Good craft', value: 5, icon: 'craft' });
+        if (mw.craft === 'best') autos.push({ id: 'w.craftBest', label: 'Best craft', value: 10, icon: 'craft' });
+      }
+      if (hasQ(mw, 'Defensive')) autos.push({ id: 'w.defensive', label: 'Defensive', value: -10, icon: 'shield' });
+      if (T.berserkCharge) adj('act.charge', 20, 'Berserk');
+      if (T.takedown) adj('act.stun', 0, 'Takedown');
+      if (!(T.swiftAttack || T.lightningAttack)) dis('act.swift', 'Needs Swift Attack or Lightning Attack');
+      if (!T.twwMelee) dis('act.twoWeapons', 'Needs Two-Weapon Wielder (Melee)');
+      else if (T.ambidextrous) adj('act.twoWeapons', -10, 'Ambidextrous');
+      if (T.preciseBlow) adj('opt.called', 0, 'Precise Blow');
+      if (T.ambidextrous) adj('opt.offHand', 0, 'Ambidextrous');
+      if (!mw.unarmed) hidden['opt.unarmedVsArmed'] = true;
+      if (T.blindFighting) adj('vis.dark', -10, 'Blind Fighting');
+      if (!T.frenzy) dis('me.frenzied', 'Needs the Frenzy talent');
+      if (sel['tgt.helpless']) special = { kind: 'autohit', text: 'AUTO HIT', sub: 'Helpless target — roll 2 dice for damage' };
+      if (isNum(profile.ws)) base = { label: 'WS', value: profile.ws };
+    }
+
+    if (screen === 'defense') {
+      var msel = ctx.melee || {};
+      var dw = weapon ? asMelee(weapon) : UNARMED;
+      var parryReason = null;
+      if (sel['in.ranged']) parryReason = 'Can’t parry ranged';
+      else if (sel['in.flexible']) parryReason = 'Can’t parry a flexible weapon';
+      else if (msel['me.frenzied']) parryReason = 'Frenzied: no parry';
+      else if (dw.unarmed) parryReason = 'No melee weapon equipped';
+      else if (hasQ(dw, 'Unwieldy')) parryReason = 'Unwieldy weapon: can’t parry';
+      if (parryReason) dis('def.parry', parryReason);
+      var parry = !!sel['def.parry'] && !parryReason;
+      if (parry) dis('me.prone', 'Prone penalty applies to Dodge only', true);
+      if (msel['act.guarded']) adj('dmod.guarded', 10, 'auto');
+      if (parry) {
+        if (hasQ(dw, 'Balanced')) autos.push({ id: 'w.balanced', label: 'Balanced', value: 10, icon: 'parry' });
+        if (hasQ(dw, 'Defensive')) autos.push({ id: 'w.defensive', label: 'Defensive', value: 15, icon: 'shield' });
+        if (hasQ(dw, 'Unbalanced')) autos.push({ id: 'w.unbalanced', label: 'Unbalanced', value: -10, icon: 'parry' });
+      }
+      if (msel['act.allOut']) special = { kind: 'cantdefend', text: 'CAN’T DEFEND', sub: 'All-Out Attack — no reactions until your next turn' };
+      if (sel['in.feinted']) special = { kind: 'cantdefend', text: 'CAN’T DEFEND', sub: 'Feinted — no Parry or Dodge against this attack' };
+      if (parry) { if (isNum(profile.ws)) base = { label: 'WS', value: profile.ws }; }
+      else if (isNum(profile.ag)) {
+        var lvl = profile.dodge || 'untrained';
+        if (lvl === 'untrained') base = { label: '½Ag', value: Math.floor(profile.ag / 2) };
+        else base = { label: lvl === 'trained' ? 'Dodge' : 'Dodge' + lvl, value: profile.ag + (lvl === '+10' ? 10 : lvl === '+20' ? 20 : 0) };
+      }
+    }
+
+    // effective active set: guarded auto-sets on Defense
+    var active = {};
+    Object.keys(sel).forEach(function (id) { if (sel[id]) active[id] = true; });
+    if (screen === 'defense' && (ctx.melee || {})['act.guarded']) active['dmod.guarded'] = true;
+
+    var chips = [];
+    var raw = 0;
+    def.groups.forEach(function (g) {
+      g.tiles.forEach(function (tl) {
+        if (!active[tl.id] || disabled[tl.id] || hidden[tl.id]) return;
+        var v = values[tl.id];
+        if (v.value === null) return;
+        raw += v.value;
+        if (v.value !== 0 || v.note) chips.push({ id: tl.id, tileId: tl.id, label: tl.label, value: v.value, note: v.note, icon: tl.icon, group: g.id });
+      });
+    });
+    autos.forEach(function (a) { raw += a.value; chips.push({ id: a.id, tileId: null, label: a.label, value: a.value, note: null, icon: a.icon, group: 'weapon' }); });
+
+    var total = Math.max(-CAP, Math.min(CAP, raw));
+    var target = base ? base.value + total : null;
+    return {
+      total: total, raw: raw, capped: raw !== total, chips: chips, disabled: disabled, hidden: hidden,
+      values: values, special: special, base: base, target: target, active: active
+    };
+  }
+
+  function groupSubtotal(screen, groupId, res) {
+    var s = 0;
+    res.chips.forEach(function (c) { if (c.group === groupId) s += c.value; });
+    return s;
+  }
+
+  return {
+    CAP: CAP, SCREENS: SCREENS, TILE_INDEX: TILE_INDEX, UPGRADES: UPGRADES, QUALITIES: QUALITIES, TALENTS: TALENTS,
+    TRAINING: TRAINING, UNARMED: UNARMED, computeModifiers: computeModifiers, rangeBands: rangeBands,
+    firstFireMode: firstFireMode, rangedClass: rangedClass, meleeCapable: meleeCapable, rangedCapable: rangedCapable,
+    asMelee: asMelee, hasQ: hasQ, hasU: hasU, signed: signed, groupSubtotal: groupSubtotal, isTrained: isTrained
+  };
+})();
+  static CATALOG = [{"id":"laspistol","name":"Laspistol","classes":["pistol"],"group":"Las","range":30,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10+2 E","pen":"0","qualities":["Reliable"],"twoHanded":false},{"id":"las-carbine","name":"Las Carbine","classes":["basic"],"group":"Las","range":60,"rof":{"single":true,"semi":2,"full":null},"damage":"1d10+2 E","pen":"0","qualities":["Reliable"],"twoHanded":false},{"id":"lasgun","name":"Lasgun","classes":["basic"],"group":"Las","range":100,"rof":{"single":true,"semi":3,"full":null},"damage":"1d10+3 E","pen":"0","qualities":["Reliable"],"twoHanded":false},{"id":"long-las","name":"Long Las","classes":["basic"],"group":"Las","range":150,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10+3 E","pen":"1","qualities":["Accurate","Reliable"],"twoHanded":false},{"id":"mp-lascannon","name":"MP Lascannon","classes":["heavy"],"group":"Las","range":300,"rof":{"single":true,"semi":null,"full":null},"damage":"5d10+10 E","pen":"10","qualities":[],"twoHanded":false},{"id":"autopistol","name":"Autopistol","classes":["pistol"],"group":"SP","range":30,"rof":{"single":true,"semi":null,"full":6},"damage":"1d10+2 I","pen":"0","qualities":[],"twoHanded":false},{"id":"stub-revolver","name":"Stub Revolver","classes":["pistol"],"group":"SP","range":30,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10+3 I","pen":"0","qualities":["Reliable"],"twoHanded":false},{"id":"stub-automatic","name":"Stub Automatic","classes":["pistol"],"group":"SP","range":30,"rof":{"single":true,"semi":3,"full":null},"damage":"1d10+3 I","pen":"0","qualities":[],"twoHanded":false},{"id":"hand-cannon","name":"Hand Cannon","classes":["pistol"],"group":"SP","range":35,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10+4 I","pen":"2","qualities":[],"twoHanded":false},{"id":"autogun","name":"Autogun","classes":["basic"],"group":"SP","range":90,"rof":{"single":true,"semi":3,"full":10},"damage":"1d10+3 I","pen":"0","qualities":[],"twoHanded":false},{"id":"hunting-rifle","name":"Hunting Rifle","classes":["basic"],"group":"SP","range":150,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10+3 I","pen":"0","qualities":["Accurate"],"twoHanded":false},{"id":"shotgun","name":"Shotgun","classes":["basic"],"group":"SP","range":30,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10+4 I","pen":"0","qualities":["Scatter","Reliable"],"twoHanded":false},{"id":"pump-action-shotgun","name":"Pump-Action Shotgun","classes":["basic"],"group":"SP","range":30,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10+4 I","pen":"0","qualities":["Scatter"],"twoHanded":false},{"id":"combat-shotgun","name":"Combat Shotgun","classes":["basic"],"group":"SP","range":30,"rof":{"single":true,"semi":3,"full":null},"damage":"1d10+4 I","pen":"0","qualities":["Scatter"],"twoHanded":false},{"id":"heavy-stubber","name":"Heavy Stubber","classes":["heavy"],"group":"SP","range":120,"rof":{"single":false,"semi":null,"full":10},"damage":"1d10+4 I","pen":"3","qualities":[],"twoHanded":false},{"id":"bolt-pistol","name":"Bolt Pistol","classes":["pistol"],"group":"Bolt","range":30,"rof":{"single":true,"semi":2,"full":null},"damage":"1d10+5 X","pen":"4","qualities":[],"twoHanded":false},{"id":"boltgun","name":"Boltgun","classes":["basic"],"group":"Bolt","range":90,"rof":{"single":true,"semi":2,"full":null},"damage":"1d10+5 X","pen":"4","qualities":[],"twoHanded":false},{"id":"heavy-bolter","name":"Heavy Bolter","classes":["heavy"],"group":"Bolt","range":120,"rof":{"single":false,"semi":null,"full":10},"damage":"2d10 X","pen":"5","qualities":[],"twoHanded":false},{"id":"inferno-pistol","name":"Inferno Pistol","classes":["pistol"],"group":"Melta","range":10,"rof":{"single":true,"semi":null,"full":null},"damage":"2d10+4 E","pen":"12","qualities":[],"twoHanded":false},{"id":"meltagun","name":"Meltagun","classes":["basic"],"group":"Melta","range":20,"rof":{"single":true,"semi":null,"full":null},"damage":"2d10+4 E","pen":"12","qualities":[],"twoHanded":false},{"id":"plasma-pistol","name":"Plasma Pistol","classes":["pistol"],"group":"Plasma","range":30,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10+6 E","pen":"6","qualities":["Recharge","Overheats"],"twoHanded":false},{"id":"plasma-gun","name":"Plasma Gun","classes":["basic"],"group":"Plasma","range":90,"rof":{"single":true,"semi":2,"full":null},"damage":"1d10+6 E","pen":"6","qualities":["Recharge","Overheats"],"twoHanded":false},{"id":"hand-flamer","name":"Hand Flamer","classes":["pistol"],"group":"Flame","range":10,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10+4 E","pen":"2","qualities":["Flame"],"twoHanded":false},{"id":"flamer","name":"Flamer","classes":["basic"],"group":"Flame","range":20,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10+4 E","pen":"3","qualities":["Flame"],"twoHanded":false},{"id":"bolas","name":"Bolas","classes":["thrown"],"group":"Primitive","range":10,"rof":{"single":true,"semi":null,"full":null},"damage":"—","pen":"0","qualities":["Primitive","Snare","Inaccurate"],"twoHanded":false},{"id":"hand-bow","name":"Hand Bow","classes":["pistol"],"group":"Primitive","range":15,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10 R","pen":"0","qualities":["Primitive"],"twoHanded":false},{"id":"flintlock-pistol","name":"Flintlock Pistol","classes":["pistol"],"group":"Primitive","range":15,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10+2 I","pen":"0","qualities":["Primitive","Unreliable","Inaccurate"],"twoHanded":false},{"id":"musket","name":"Musket","classes":["basic"],"group":"Primitive","range":30,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10+2 I","pen":"0","qualities":["Primitive","Unreliable","Inaccurate"],"twoHanded":false},{"id":"bow","name":"Bow","classes":["basic"],"group":"Primitive","range":30,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10 R","pen":"0","qualities":["Primitive","Reliable"],"twoHanded":false},{"id":"sling","name":"Sling","classes":["basic"],"group":"Primitive","range":15,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10-2 I","pen":"0","qualities":["Primitive"],"twoHanded":false},{"id":"crossbow","name":"Crossbow","classes":["basic"],"group":"Primitive","range":30,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10 R","pen":"0","qualities":["Primitive"],"twoHanded":false},{"id":"grenade-launcher","name":"Grenade Launcher","classes":["basic"],"group":"Launcher","range":60,"rof":{"single":true,"semi":null,"full":null},"damage":"*","pen":"*","qualities":[],"twoHanded":false},{"id":"rpg-launcher","name":"RPG Launcher","classes":["heavy"],"group":"Launcher","range":120,"rof":{"single":true,"semi":null,"full":null},"damage":"*","pen":"*","qualities":[],"twoHanded":false},{"id":"frag","name":"Frag","classes":["thrown"],"group":"Thrown","range":"SB×3","rof":null,"damage":"2d10 X","pen":"0","qualities":["Blast (4)"],"twoHanded":false},{"id":"krak","name":"Krak","classes":["thrown"],"group":"Thrown","range":"SB×3","rof":null,"damage":"2d10+4 X","pen":"6","qualities":[],"twoHanded":false},{"id":"blind","name":"Blind","classes":["thrown"],"group":"Thrown","range":"SB×3","rof":null,"damage":"—","pen":"0","qualities":["Smoke"],"twoHanded":false},{"id":"photon-flash","name":"Photon Flash","classes":["thrown"],"group":"Thrown","range":"SB×3","rof":null,"damage":"Special","pen":"0","qualities":[],"twoHanded":false},{"id":"hallucinogen","name":"Hallucinogen","classes":["thrown"],"group":"Thrown","range":"SB×3","rof":null,"damage":"Special","pen":"0","qualities":[],"twoHanded":false},{"id":"fire-bomb","name":"Fire Bomb","classes":["thrown"],"group":"Thrown","range":"SB×3","rof":null,"damage":"1d10+3 E","pen":"6","qualities":["Blast (3)"],"twoHanded":false},{"id":"needle-pistol","name":"Needle Pistol","classes":["pistol"],"group":"Exotic","range":30,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10 R","pen":"0","qualities":["Accurate","Toxic"],"twoHanded":false},{"id":"web-pistol","name":"Web Pistol","classes":["pistol"],"group":"Exotic","range":30,"rof":{"single":true,"semi":null,"full":null},"damage":"—","pen":"0","qualities":["Snare"],"twoHanded":false},{"id":"needle-rifle","name":"Needle Rifle","classes":["basic"],"group":"Exotic","range":180,"rof":{"single":true,"semi":null,"full":null},"damage":"1d10 R","pen":"0","qualities":["Accurate","Toxic"],"twoHanded":false},{"id":"webber","name":"Webber","classes":["basic"],"group":"Exotic","range":50,"rof":{"single":true,"semi":null,"full":null},"damage":"—","pen":"0","qualities":["Blast (5)","Snare"],"twoHanded":false},{"id":"axe","name":"Axe","classes":["melee"],"group":"Primitive","range":null,"rof":null,"damage":"1d10+1 R","pen":"0","qualities":["Primitive","Unbalanced"],"twoHanded":false},{"id":"brass-knuckles","name":"Brass Knuckles","classes":["melee"],"group":"Primitive","range":null,"rof":null,"damage":"1d5–1 I","pen":"0","qualities":["Primitive"],"twoHanded":false},{"id":"club","name":"Club","classes":["melee"],"group":"Primitive","range":null,"rof":null,"damage":"1d10 I","pen":"0","qualities":["Primitive"],"twoHanded":false},{"id":"flail","name":"Flail","classes":["melee"],"group":"Primitive","range":null,"rof":null,"damage":"1d10+2 I","pen":"0","qualities":["Flexible","Primitive"],"twoHanded":true},{"id":"great-weapon","name":"Great Weapon","classes":["melee"],"group":"Primitive","range":null,"rof":null,"damage":"2d10 R","pen":"2","qualities":["Primitive","Unwieldy"],"twoHanded":true},{"id":"hammer","name":"Hammer","classes":["melee"],"group":"Primitive","range":null,"rof":null,"damage":"1d10+1 I","pen":"0","qualities":["Primitive","Unbalanced"],"twoHanded":false},{"id":"improvised","name":"Improvised","classes":["melee"],"group":"Primitive","range":null,"rof":null,"damage":"1d10–2 I","pen":"0","qualities":["Primitive","Unbalanced"],"twoHanded":false},{"id":"knife","name":"Knife","classes":["melee","thrown"],"group":"Primitive","range":3,"rof":null,"damage":"1d5 R","pen":"0","qualities":["Primitive"],"twoHanded":false},{"id":"throwing-star-knife","name":"Throwing Star/Knife","classes":["thrown"],"group":"Primitive","range":5,"rof":null,"damage":"1d5 R","pen":"0","qualities":["Primitive"],"twoHanded":false},{"id":"shield","name":"Shield","classes":["melee"],"group":"Primitive","range":null,"rof":null,"damage":"1d5 I","pen":"0","qualities":["Defensive","Primitive"],"twoHanded":false},{"id":"spear","name":"Spear","classes":["melee","thrown"],"group":"Primitive","range":10,"rof":null,"damage":"1d10 R","pen":"0","qualities":["Primitive"],"twoHanded":true},{"id":"sword","name":"Sword","classes":["melee"],"group":"Primitive","range":null,"rof":null,"damage":"1d10 R","pen":"0","qualities":["Balanced","Primitive"],"twoHanded":false},{"id":"staff","name":"Staff","classes":["melee"],"group":"Primitive","range":null,"rof":null,"damage":"1d10 I","pen":"0","qualities":["Balanced","Primitive"],"twoHanded":true},{"id":"chainsword","name":"Chainsword","classes":["melee"],"group":"Chain","range":null,"rof":null,"damage":"1d10+2 R","pen":"2","qualities":["Balanced","Tearing"],"twoHanded":false},{"id":"chain-axe","name":"Chain Axe","classes":["melee"],"group":"Chain","range":null,"rof":null,"damage":"1d10+4 R","pen":"2","qualities":["Tearing"],"twoHanded":false},{"id":"power-blade","name":"Power Blade","classes":["melee"],"group":"Power","range":null,"rof":null,"damage":"1d10+3 E","pen":"6","qualities":["Power Field"],"twoHanded":false},{"id":"power-sword","name":"Power Sword","classes":["melee"],"group":"Power","range":null,"rof":null,"damage":"1d10+5 E","pen":"6","qualities":["Balanced","Power Field"],"twoHanded":false},{"id":"shock-maul","name":"Shock Maul","classes":["melee"],"group":"Shock","range":null,"rof":null,"damage":"1d10 I","pen":"0","qualities":["Shocking"],"twoHanded":false},{"id":"electro-flail","name":"Electro-Flail","classes":["melee"],"group":"Shock","range":null,"rof":null,"damage":"1d10+2 I","pen":"0","qualities":["Flexible","Shocking"],"twoHanded":true}];
+  static KEY = 'dh-combat-helper.v1';
+  static ICONS = {
+    single: 'M12 3c-1.7 0-3 1.8-3 4v13h6V7c0-2.2-1.3-4-3-4z M9 16h6',
+    semi: 'M6 6c-1.1 0-2 1.1-2 2.5V20h4V8.5C8 7.1 7.1 6 6 6z M12 4c-1.1 0-2 1.1-2 2.5V20h4V6.5C14 5.1 13.1 4 12 4z M18 6c-1.1 0-2 1.1-2 2.5V20h4V8.5C20 7.1 19.1 6 18 6z',
+    full: 'M2 9h5 M3 13h4 M2 17h5 M11 5c-1 0-1.8 1-1.8 2.3V20h3.6V7.3C12.8 6 12 5 11 5z M16 5c-1 0-1.8 1-1.8 2.3V20h3.6V7.3C17.8 6 17 5 16 5z M21 7c-.8 0-1.4.8-1.4 1.8V20H22',
+    suppress: 'M3 7c2-2 4 2 6 0s4 2 6 0 4 2 6 0 M3 13c2-2 4 2 6 0s4 2 6 0 4 2 6 0 M3 19h18',
+    aim: 'M12 2v5 M12 17v5 M2 12h5 M17 12h5 M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0 M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
+    aimHalf: 'M12 3v4 M12 17v4 M3 12h4 M17 12h4 M7 12a5 5 0 0 1 10 0',
+    pointBlank: 'M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0 M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M12 12h.01',
+    short: 'M3 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0 M8 8a6 6 0 0 1 0 8',
+    normal: 'M3 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0 M8 8a6 6 0 0 1 0 8 M12 5a10 10 0 0 1 0 14',
+    long: 'M3 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0 M8 8a6 6 0 0 1 0 8 M12 5a10 10 0 0 1 0 14 M16 3a13 13 0 0 1 0 18',
+    extreme: 'M3 12a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0 M8 8a6 6 0 0 1 0 8 M12 5a10 10 0 0 1 0 14 M16 3a13 13 0 0 1 0 18 M20 2a15 15 0 0 1 0 20',
+    called: 'M9.5 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0 M8 21v-5a4 4 0 0 1 8 0v5 M12 1.5v2 M12 10.5v1 M5.5 7h2 M16.5 7h2',
+    offHand: 'M8 21v-6l-3-4 1.2-1.2L9 12V5a1.2 1.2 0 0 1 2.4 0v6 M11.4 4a1.2 1.2 0 0 1 2.4 0v7 M13.8 5a1.2 1.2 0 0 1 2.4 0v6 M16.2 7.5a1.2 1.2 0 0 1 2.4 0V14c0 4-2.5 7-6 7H8',
+    twoWeapons: 'M4 20L20 4 M4 4l16 16 M15 4h5v5 M4 15v5h5',
+    oneHanded: 'M2 10h15l2-2h3v4H2z M7 12v5 M7 12h4 M15 12v2',
+    braced: 'M3 7h13l2-2h3 M10 7l-6 14 M10 7l6 14 M10 7v14',
+    pistolMelee: 'M3 9h12v3H9l-1 6H5l1-6H3z M18 5l3-2 M18 9h4 M18 13l3 2',
+    inMelee: 'M3 3l11 11 M21 3L10 14 M5 13l6 6 M19 13l-6 6 M6 18l-3 3 M18 18l3 3',
+    stunned: 'M12 3l1.4 2.8 3.1.5-2.2 2.2.5 3.1L12 10.2 9.2 11.6l.5-3.1-2.2-2.2 3.1-.5z M5 15c2 1.5 4 2 7 2s5-.5 7-2 M4 20c3 1 5 1.5 8 1.5s5-.5 8-1.5',
+    unaware: 'M3 11c3-4 15-4 18 0 M6 13l-1.5 2.5 M10 14l-.5 3 M14 14l.5 3 M18 13l1.5 2.5',
+    size1: 'M3 21h18 M11 18h2v3h-2z',
+    size2: 'M3 21h18 M10 16h4v5h-4z',
+    size3: 'M3 21h18 M9 14h6v7H9z',
+    size4: 'M3 21h18 M7.5 11h9v10h-9z',
+    size5: 'M3 21h18 M6 7h12v14H6z',
+    size6: 'M3 21h18 M4 3h16v18H4z',
+    fog: 'M7 15h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6-1.5A3.5 3.5 0 0 0 7 15z M3 18h14 M7 21h14',
+    dark: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M3 3l18 18',
+    concealed: 'M3 5h18v14H3z M3 10h18 M3 15h18 M9 5v5 M15 10v5 M9 15v4',
+    weather: 'M7 14h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6-1.5A3.5 3.5 0 0 0 7 14z M8 17l-1 3 M12 17l-1 3 M16 17l-1 3',
+    fatigued: 'M6 3h12 M6 21h12 M7 3c0 5 10 5 10 9s-10 4-10 9 M17 3c0 5-10 5-10 9s10 4 10 9',
+    prone: 'M2 18h20 M4 13.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M9 14h9l3 4',
+    pinned: 'M12 3v10 M8 9l4 4 4-4 M4 17h16 M6 21h12',
+    standard: 'M12 2l2 3v11h-4V5z M7 16h10 M12 16v5',
+    charge: 'M2 8h6 M1 12h8 M2 16h6 M12 5l9 7-9 7z',
+    allOut: 'M3 5l7 7-7 7 M11 5l7 7-7 7 M19 5v14',
+    guarded: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',
+    stun: 'M7 12V9a1.5 1.5 0 0 1 3 0v2 M10 10V7.5a1.5 1.5 0 0 1 3 0V10 M13 10V8.5a1.5 1.5 0 0 1 3 0V13c0 4-2 7-5 7s-5-2-5-5v-2.5 M19 3l1 1 M21 7h-1.5 M17 1.5l.3 1.5',
+    swift: 'M13 2L4 14h7l-1 8 9-12h-7z',
+    fist: 'M6 12V9a1.5 1.5 0 0 1 3 0v2 M9 10V7.5a1.5 1.5 0 0 1 3 0V10 M12 10V7.5a1.5 1.5 0 0 1 3 0V10 M15 10V8.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6 7s-6-2-6-6v-2.5',
+    gang2: 'M5 8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0 M2.5 19a5 5 0 0 1 10 0 M14 8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0 M11.5 19a5 5 0 0 1 10 0',
+    gang3: 'M2 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M0.5 18a3.5 3.5 0 0 1 7 0 M10 7a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M8.5 16a3.5 3.5 0 0 1 7 0 M18 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M16.5 18a3.5 3.5 0 0 1 7 0',
+    higher: 'M2 21h5v-5h5v-5h5V6h5 M17 2v4',
+    mud: 'M3 9c2-2 4 2 6 0s4 2 6 0 4 2 6 0 M3 14c2-2 4 2 6 0s4 2 6 0 4 2 6 0 M3 19h18',
+    snow: 'M12 2v20 M3.5 7l17 10 M3.5 17l17-10 M9.5 3.5L12 6l2.5-2.5 M9.5 20.5L12 18l2.5 2.5',
+    skull: 'M12 3a8 8 0 0 0-8 8c0 3 1.5 4.5 3 5.5V20h10v-3.5c1.5-1 3-2.5 3-5.5a8 8 0 0 0-8-8z M7.5 11a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0 M12.9 11a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0 M10 20v-2.5 M14 20v-2.5',
+    grapple: 'M9 15l-2 2a3 3 0 0 1-4-4l3-3a3 3 0 0 1 4 0 M15 9l2-2a3 3 0 0 1 4 4l-3 3a3 3 0 0 1-4 0 M9 15l6-6',
+    frenzy: 'M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z',
+    dodge: 'M4 19c0-8 5-13 14-13 M14 2l4 4-4 4 M4 19h4',
+    parry: 'M4 20L15 9 M13 7l4 4 M17 7l3-3 M20 20L9 9 M11 7L7 11 M7 7L4 4',
+    flexible: 'M3 21c4-4 2-8 6-10s8 2 12-8 M19 3h2v2',
+    feint: 'M2 12l4-6 4 12 4-12 4 12 4-6',
+    untrained: 'M4 5h7v14H4z M13 5h7v14h-7z M15 9l3 3 M18 9l-3 3',
+    reddot: 'M2 12h13 M16 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0',
+    accurate: 'M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0 M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0',
+    craft: 'M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9L7 7 M17 17l2.1 2.1 M4.9 19.1L7 17 M17 7l2.1-2.1 M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0',
+    shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M12 3v18',
+    armory: 'M3 21V9l9-6 9 6v12 M7 21v-8h10v8 M7 17h10',
+    user: 'M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M4 21a8 8 0 0 1 16 0',
+    list: 'M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01',
+    reset: 'M3 12a9 9 0 1 0 3-6.7 M3 3v5h5',
+    next: 'M5 4l10 8-10 8z M19 5v14',
+    lock: 'M6 11h12v10H6z M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11',
+    star: 'M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z',
+    edit: 'M4 20h4L20 8l-4-4L4 16z M14 6l4 4',
+    trash: 'M4 7h16 M9 7V4h6v3 M6 7l1 14h10l1-14',
+    keepSmart: 'M12 2l2.5 5.5L20 10l-5.5 2.5L12 18l-2.5-5.5L4 10l5.5-2.5z M19 17l1 2 2 1-2 1-1 2-1-2-2-1 2-1z',
+    keepAll: 'M6 11h12v10H6z M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11',
+    clearAll: 'M4 20h16 M7 16l9-12 4 3-9 12H7z',
+    weapon: 'M2 10h15l2-2h3v4h-8l-1 4H9l1-4H2z'
+  };
+  static PRESETS = {
+    ranged: [
+      { name: 'Aimed shot', sel: ['fire.single', 'aim.full'], icon: 'aim' },
+      { name: 'Called head-shot', sel: ['fire.single', 'aim.full', 'opt.called'], icon: 'called' },
+      { name: 'Snap burst', sel: ['fire.semi'], icon: 'semi' },
+      { name: 'Spray (full auto)', sel: ['fire.full'], icon: 'full' },
+      { name: 'Suppress', sel: ['fire.suppress'], icon: 'suppress' }
+    ],
+    melee: [
+      { name: 'Charge in', sel: ['act.charge'], icon: 'charge' },
+      { name: 'All-out swing', sel: ['act.allOut'], icon: 'allOut' },
+      { name: 'Careful guard', sel: ['act.guarded', 'aim.half'], icon: 'guarded' },
+      { name: 'Knock out', sel: ['act.stun'], icon: 'stun' }
+    ],
+    defense: [
+      { name: 'Dodge gunfire', sel: ['def.dodge', 'in.ranged'], icon: 'dodge' },
+      { name: 'Parry the blade', sel: ['def.parry'], icon: 'parry' }
+    ]
+  };
+
+  // ---------- data ----------
+  static uid(p) { return (p || 'id') + '-' + Math.random().toString(36).slice(2, 9); }
+  static clone(o) { return JSON.parse(JSON.stringify(o)); }
+  static emptyData() {
+    return { v: 1, characters: [], activeId: null, templates: [], sessions: {}, settings: { keepMode: 'smart', collapsed: {} } };
+  }
+  static fromCatalog(cid, extra) {
+    const c = Component.CATALOG.find(w => w.id === cid);
+    const w = Component.clone(c);
+    w.catalogId = c.id; w.id = Component.uid('w'); w.upgrades = []; w.craft = 'common';
+    return Object.assign(w, extra || {});
+  }
+  static demoData() {
+    const d = Component.emptyData();
+    const longlas = Component.fromCatalog('long-las', { id: 'w-longlas' });
+    const lasgun = Component.fromCatalog('lasgun', { id: 'w-lasgun', upgrades: ['reddot'] });
+    const pistol = Component.fromCatalog('laspistol', { id: 'w-laspistol', upgrades: ['reddot'] });
+    const chain = Component.fromCatalog('chainsword', { id: 'w-chain', craft: 'good' });
+    const stubber = Component.fromCatalog('heavy-stubber', { id: 'w-stubber' });
+    const flamer = Component.fromCatalog('flamer', { id: 'w-flamer' });
+    const sword = Component.fromCatalog('sword', { id: 'w-sword' });
+    d.characters.push({
+      id: 'c-kessra', name: 'Kessra Vane', ws: 38, bs: 42, ag: 34, s: 33, dodge: 'untrained',
+      training: ['pistol|Las', 'basic|Las', 'basic|SP', 'heavy|SP', 'basic|Flame', 'melee|Chain'],
+      talents: { deadeye: true }, weapons: [longlas, lasgun, pistol, chain, sword, stubber, flamer], defaultWeaponId: 'w-longlas'
+    });
+    d.characters.push({
+      id: 'c-ostrin', name: 'Brother Ostrin Hale', ws: 45, bs: 30, ag: 31, s: 40, dodge: 'trained',
+      training: ['melee|Chain', 'pistol|SP'], talents: { frenzy: true, berserkCharge: true },
+      weapons: [Component.fromCatalog('chain-axe', { id: 'w-axe' }), Component.fromCatalog('autopistol', { id: 'w-auto' })], defaultWeaponId: 'w-axe'
+    });
+    d.activeId = 'c-kessra';
+    d.templates.push({ id: 't-nest', screen: 'ranged', name: 'Sniper nest', sel: ['fire.single', 'aim.full', 'range.long', 'me.prone'] });
+    return d;
+  }
+  static migrate(d) {
+    const out = Object.assign(Component.emptyData(), d || {});
+    out.settings = Object.assign(Component.emptyData().settings, (d && d.settings) || {});
+    if (!out.settings.collapsed) out.settings.collapsed = {};
+    if (!Array.isArray(out.characters)) out.characters = [];
+    if (!Array.isArray(out.templates)) out.templates = [];
+    if (!out.sessions || typeof out.sessions !== 'object') out.sessions = {};
+    out.characters.forEach(c => {
+      c.training = Array.isArray(c.training) ? c.training : [];
+      c.talents = c.talents && typeof c.talents === 'object' ? c.talents : {};
+      c.weapons = Array.isArray(c.weapons) ? c.weapons : [];
+      c.dodge = c.dodge || 'untrained';
+      c.weapons.forEach(w => { w.upgrades = w.upgrades || []; w.qualities = w.qualities || []; w.craft = w.craft || 'common'; w.classes = w.classes || ['basic']; });
+    });
+    if (!out.characters.find(c => c.id === out.activeId)) out.activeId = out.characters[0] ? out.characters[0].id : null;
+    return out;
+  }
+  static load() {
+    try { const raw = window.localStorage.getItem(Component.KEY); return raw ? Component.migrate(JSON.parse(raw)) : Component.emptyData(); }
+    catch (e) { return Component.emptyData(); }
+  }
+  static charOf(d) { return d.characters.find(c => c.id === d.activeId) || null; }
+  static profileOf(d) { return Component.charOf(d) || { id: null, name: 'Nameless acolyte', training: [], talents: {}, weapons: [], defaultWeaponId: null, dodge: 'untrained' }; }
+  static blankSess() { return { sel: { ranged: {}, melee: {}, defense: {} }, pins: { ranged: {}, melee: {}, defense: {} }, weapon: {}, init: {} }; }
+  static sessRead(d) { return d.sessions[d.activeId || '_none'] || Component.blankSess(); }
+  static sessOf(d) {
+    const k = d.activeId || '_none';
+    if (!d.sessions[k]) d.sessions[k] = Component.blankSess();
+    const s = d.sessions[k];
+    ['sel', 'pins'].forEach(f => { s[f] = s[f] || {}; ['ranged', 'melee', 'defense'].forEach(x => { s[f][x] = s[f][x] || {}; }); });
+    s.weapon = s.weapon || {}; s.init = s.init || {};
+    return s;
+  }
+  static options(screen, prof) {
+    const DH = Component.DH; const ws = prof.weapons || [];
+    if (screen === 'ranged') return ws.filter(DH.rangedCapable);
+    return ws.filter(DH.meleeCapable).concat([DH.UNARMED]);
+  }
+  static weaponOf(screen, prof, sess) {
+    const opts = Component.options(screen, prof);
+    const id = sess.weapon && sess.weapon[screen];
+    let w = opts.find(o => o.id === id);
+    if (!w) w = opts.find(o => o.id === prof.defaultWeaponId);
+    if (!w) w = opts[0] || null;
+    return w;
+  }
+  static computeFor(d, screen, sel) {
+    const p = Component.profileOf(d), s = Component.sessRead(d);
+    const w = Component.weaponOf(screen, p, s);
+    return Component.DH.computeModifiers(screen, sel || s.sel[screen] || {}, w, p, { melee: s.sel.melee || {} });
+  }
+  static label(screen, id) { const t = Component.DH.TILE_INDEX[screen][id]; return t ? t.label : id; }
+  static normalize(d, screen) {
+    const s = Component.sessOf(d); const sel = s.sel[screen]; let msg = null;
+    for (let i = 0; i < 4; i++) {
+      const r = Component.computeFor(d, screen, sel); let changed = false;
+      Object.keys(sel).forEach(id => {
+        if (!sel[id] || !Component.DH.TILE_INDEX[screen][id]) { delete sel[id]; return; }
+        if (r.hidden[id]) { delete sel[id]; changed = true; }
+        else if (r.disabled[id] && !r.disabled[id].soft) { delete sel[id]; changed = true; if (!msg) msg = Component.label(screen, id) + ' off — ' + r.disabled[id].reason; }
+      });
+      if (!changed) break;
+    }
+    if (screen === 'defense' && !sel['def.dodge'] && !sel['def.parry']) sel['def.dodge'] = true;
+    return msg;
+  }
+  static applyDefaults(d, screen, fresh) {
+    const DH = Component.DH; const s = Component.sessOf(d); const sel = s.sel[screen];
+    const p = Component.profileOf(d); const w = Component.weaponOf(screen, p, s);
+    if (screen === 'ranged') {
+      if (fresh && DH.rangedClass(w) === 'heavy') sel['opt.braced'] = true;
+      const hasFire = ['fire.single', 'fire.semi', 'fire.full', 'fire.suppress'].some(id => sel[id]);
+      if (!hasFire) { const r = Component.computeFor(d, 'ranged', sel); const f = DH.firstFireMode(w); if (f && !r.disabled[f]) sel[f] = true; }
+    }
+    if (screen === 'melee' && !Object.keys(sel).some(id => id.indexOf('act.') === 0 && sel[id])) sel['act.standard'] = true;
+    if (screen === 'defense' && !sel['def.dodge'] && !sel['def.parry']) sel['def.dodge'] = true;
+  }
+  static enter(d, screen) {
+    const s = Component.sessOf(d);
+    Component.applyDefaults(d, screen, !s.init[screen]);
+    s.init[screen] = true;
+    Component.normalize(d, screen);
+  }
+  static setSel(d, screen, ids, keepScene) {
+    const s = Component.sessOf(d); const sel = {};
+    Object.keys(s.sel[screen] || {}).forEach(id => {
+      const t = Component.DH.TILE_INDEX[screen][id];
+      if (s.sel[screen][id] && t && ((s.pins[screen] || {})[id] || (keepScene && t.life === 'scene'))) sel[id] = true;
+    });
+    ids.forEach(id => {
+      const t = Component.DH.TILE_INDEX[screen][id]; if (!t) return;
+      if (t.x) Object.keys(sel).forEach(k => { const o = Component.DH.TILE_INDEX[screen][k]; if (o && o.x === t.x) delete sel[k]; });
+      sel[id] = true;
+    });
+    s.sel[screen] = sel;
+  }
+  static scenario(name, d) {
+    const st = {};
+    const s = Component.sessOf(d);
+    const go = (screen, wid, ids) => { st.screen = screen; if (wid) s.weapon[screen] = wid; Component.setSel(d, screen, ids); s.init[screen] = true; };
+    switch (name) {
+      case 'home': st.screen = 'home'; break;
+      case 'empty': st.screen = 'home'; break;
+      case 'ranged-s1': go('ranged', 'w-longlas', ['fire.single', 'aim.full', 'range.short', 'tgt.inMelee']); break;
+      case 'ranged-s3': go('ranged', 'w-lasgun', ['fire.semi', 'range.short']); st.toast = 'Called Shot — Not with bursts'; break;
+      case 'ranged-flame': go('ranged', 'w-flamer', ['fire.single']); break;
+      case 'melee-s8': go('melee', 'w-chain', ['act.charge', 'pos.gang3', 'tgt.stunned', 'aim.half']); s.pins.melee['pos.gang3'] = true; break;
+      case 'melee-autohit': go('melee', 'w-sword', ['act.standard', 'tgt.helpless']); break;
+      case 'defense-cant': Component.setSel(d, 'melee', ['act.allOut', 'vis.dark', 'pos.higher']); go('defense', 'w-sword', ['def.dodge']); break;
+      case 'defense-s10': go('defense', 'w-chain', ['def.dodge', 'me.prone', 'me.fatigued', 'in.ranged']); break;
+      case 'armory-acolyte': st.screen = 'armory'; st.tab = 'acolyte'; break;
+      case 'armory-weapons': st.screen = 'armory'; st.tab = 'weapons'; break;
+      case 'armory-data-error': st.screen = 'armory'; st.tab = 'data'; st.importText = '{ "characters": [ { "name": "Kessra" ,, ] }'; st.importError = 'Unexpected token , in JSON at position 39'; break;
+      case 'catalog': st.screen = 'catalog'; st.catQ = 'las'; break;
+      case 'editor': st.screen = 'editor'; st.editorId = 'w-lasgun'; break;
+      case 'templates': go('ranged', 'w-longlas', ['fire.single', 'aim.full', 'range.long']); st.sheet = 'tpl'; break;
+      case 'chars': st.screen = 'home'; st.sheet = 'chars'; break;
+      case 'no-weapons': d.characters[0].weapons = []; d.characters[0].defaultWeaponId = null; go('ranged', null, ['fire.single', 'range.normal']); st.toast = 'No weapons yet — using a generic profile'; break;
+      default: break;
+    }
+    ['ranged', 'melee', 'defense'].forEach(x => Component.normalize(d, x));
+    return st;
+  }
+
+  // ---------- lifecycle ----------
+  constructor(...args) {
+    super(...args);
+    const p = this.props || {};
+    const seed = p.seed ?? 'live';
+    const scen = p.scenario ?? 'none';
+    this._uid = 'dh' + Math.random().toString(36).slice(2, 7);
+    const useDemo = seed === 'demo' || (scen !== 'none' && scen !== 'loading' && scen !== 'empty');
+    let data = useDemo ? Component.demoData() : Component.emptyData();
+    const st = { loading: seed === 'live' || scen === 'loading', data: data, screen: 'home', tab: 'acolyte', editorId: null, catQ: '', sheet: null, toast: null, purge: false, flash: null, importText: '', importError: null, exportOpen: false, confirm: null, tplName: '', renameId: null, renameText: '' };
+    if (scen !== 'none' && scen !== 'loading') Object.assign(st, Component.scenario(scen, data));
+    this.state = Object.assign({}, this.state || {}, st);
+  }
+  componentDidMount() {
+    const p = this.props || {};
+    if ((p.seed ?? 'live') === 'live' && (p.scenario ?? 'none') !== 'loading') {
+      this._boot = setTimeout(() => this.setState({ loading: false, data: Component.load() }), 750);
+    }
+  }
+  componentWillUnmount() { [this._boot, this._tt, this._pt, this._lp, this._ft].forEach(t => clearTimeout(t)); clearInterval(this._fi); }
+  componentDidUpdate() {
+    if (this._curKey !== this._lastKey) {
+      const animate = this._lastKey !== undefined && this._curKey && this._lastKey && this._curKey.split('|')[0] === this._lastKey.split('|')[0];
+      this._lastKey = this._curKey;
+      if (animate) {
+        this._flickEnd = Date.now() + 300; clearInterval(this._fi);
+        this._fi = setInterval(() => { if (Date.now() > this._flickEnd) { clearInterval(this._fi); this._fi = null; } this.forceUpdate(); }, 45);
+      }
+    }
+  }
+
+  // ---------- actions ----------
+  live() { return ((this.props || {}).seed ?? 'live') === 'live'; }
+  persist(d) { if (!this.live()) return; try { window.localStorage.setItem(Component.KEY, JSON.stringify(d)); } catch (e) { /* storage unavailable: keep in memory */ } }
+  buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) { /* no haptics */ } }
+  showToast(text) { clearTimeout(this._tt); this.setState({ toast: text }); this._tt = setTimeout(() => this.setState({ toast: null }), 2400); }
+  mutate(fn, extra) {
+    const d = Component.clone(this.state.data);
+    const r = fn(d) || {};
+    const toast = r.toast; delete r.toast;
+    this.setState(Object.assign({ data: d }, extra || {}, r));
+    this.persist(d);
+    if (toast) this.showToast(toast);
+  }
+  go(screen, extra) {
+    if (screen === 'ranged' || screen === 'melee' || screen === 'defense') {
+      this.mutate(d => { Component.enter(d, screen); }, Object.assign({ screen: screen, sheet: null, confirm: null }, extra || {}));
+    } else this.setState(Object.assign({ screen: screen, sheet: null, confirm: null }, extra || {}));
+  }
+  toggle(screen, id) {
+    const DH = Component.DH; const d0 = this.state.data;
+    const r = Component.computeFor(d0, screen);
+    const tl = DH.TILE_INDEX[screen][id];
+    if (r.disabled[id]) { this.showToast(tl.label + ' — ' + r.disabled[id].reason); this.buzz(20); return; }
+    if (screen === 'defense' && id === 'dmod.guarded' && (Component.sessRead(d0).sel.melee || {})['act.guarded']) { this.showToast('Used Guarded is set by your Guarded Attack'); return; }
+    this.buzz();
+    this.mutate(d => {
+      const s = Component.sessOf(d); const sel = s.sel[screen];
+      if (sel[id]) delete sel[id];
+      else {
+        if (tl.x) Object.keys(DH.TILE_INDEX[screen]).forEach(k => { if (DH.TILE_INDEX[screen][k].x === tl.x) delete sel[k]; });
+        sel[id] = true;
+        if (screen === 'melee' && id === 'me.frenzied') { Object.keys(sel).forEach(k => { if (k.indexOf('act.') === 0) delete sel[k]; }); sel['act.allOut'] = true; }
+      }
+      const msg = Component.normalize(d, screen);
+      if (screen === 'ranged' && id === 'opt.braced') Component.applyDefaults(d, 'ranged', false);
+      if (screen === 'melee') Component.normalize(d, 'defense');
+      return msg ? { toast: msg } : null;
+    });
+  }
+  pin(screen, id) {
+    const DH = Component.DH; const r = Component.computeFor(this.state.data, screen);
+    if (r.disabled[id]) { this.showToast(DH.TILE_INDEX[screen][id].label + ' — ' + r.disabled[id].reason); return; }
+    this.buzz(25);
+    this.mutate(d => {
+      const s = Component.sessOf(d); const pins = s.pins[screen]; const sel = s.sel[screen]; const tl = DH.TILE_INDEX[screen][id];
+      if (pins[id]) { delete pins[id]; return { toast: tl.label + ' unpinned' }; }
+      pins[id] = true;
+      if (!sel[id]) {
+        if (tl.x) Object.keys(DH.TILE_INDEX[screen]).forEach(k => { if (DH.TILE_INDEX[screen][k].x === tl.x) { delete sel[k]; delete pins[k]; } });
+        sel[id] = true; pins[id] = true;
+        Component.normalize(d, screen);
+      }
+      return { toast: tl.label + ' pinned — survives Next attack' };
+    });
+  }
+  nextAttack(screen) {
+    const DH = Component.DH;
+    this.buzz(15);
+    this.mutate(d => {
+      const s = Component.sessOf(d); const mode = d.settings.keepMode || 'smart'; const sel = s.sel[screen]; const pins = s.pins[screen];
+      Object.keys(sel).forEach(id => {
+        if (pins[id]) return;
+        const tl = DH.TILE_INDEX[screen][id];
+        if (!tl) { delete sel[id]; return; }
+        if (mode === 'keep') return;
+        if (mode === 'clear' || tl.life === 'action') delete sel[id];
+      });
+      Component.applyDefaults(d, screen, mode === 'clear');
+      Component.normalize(d, screen);
+      if (screen === 'melee') Component.normalize(d, 'defense');
+    }, { purge: true });
+    clearTimeout(this._pt); this._pt = setTimeout(() => this.setState({ purge: false }), 520);
+  }
+  reset(screen) {
+    this.buzz(15);
+    this.mutate(d => {
+      const s = Component.sessOf(d); s.sel[screen] = {}; s.pins[screen] = {}; s.init[screen] = false;
+      Component.enter(d, screen);
+      if (screen === 'melee') Component.normalize(d, 'defense');
+      return { toast: 'Reset — all tiles and pins cleared' };
+    }, { purge: true });
+    clearTimeout(this._pt); this._pt = setTimeout(() => this.setState({ purge: false }), 520);
+  }
+  cycleKeep() {
+    const order = ['smart', 'keep', 'clear'];
+    const msgs = { smart: 'Smart: Next attack clears action tiles, keeps the scene', keep: 'Keep all: Next attack keeps every tile', clear: 'Clear all: Next attack clears everything but pins' };
+    this.mutate(d => { const m = order[(order.indexOf(d.settings.keepMode || 'smart') + 1) % 3]; d.settings.keepMode = m; return { toast: msgs[m] }; });
+  }
+  pickWeapon(screen, id) {
+    this.buzz();
+    this.mutate(d => {
+      const s = Component.sessOf(d); s.weapon[screen] = id;
+      const msg = Component.normalize(d, screen);
+      Component.applyDefaults(d, screen, true);
+      Component.normalize(d, screen);
+      if (screen === 'melee') Component.normalize(d, 'defense');
+      return msg ? { toast: msg } : null;
+    });
+  }
+  chipGo(screen, groupId, tileId) {
+    if (!tileId) return;
+    const key = screen + ':' + groupId;
+    const reveal = () => {
+      this.setState({ flash: tileId });
+      clearTimeout(this._ft); this._ft = setTimeout(() => this.setState({ flash: null }), 900);
+      setTimeout(() => { try { const el = document.getElementById(this._uid + '-' + tileId); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { /* no scroll */ } }, 40);
+    };
+    if (this.state.data.settings.collapsed[key]) this.mutate(d => { delete d.settings.collapsed[key]; });
+    reveal();
+  }
+  applyTemplate(screen, ids, name) {
+    this.mutate(d => {
+      Component.setSel(d, screen, ids, true);
+      const msg = Component.normalize(d, screen);
+      Component.applyDefaults(d, screen, false);
+      if (screen === 'melee') Component.normalize(d, 'defense');
+      return { toast: msg ? name + ' applied · ' + msg : name + ' applied' };
+    }, { sheet: null });
+  }
+  saveTemplate(screen) {
+    const name = (this.state.tplName || '').trim();
+    this.mutate(d => {
+      const s = Component.sessOf(d);
+      const ids = Object.keys(s.sel[screen]).filter(k => s.sel[screen][k]);
+      const n = name || ('My preset ' + (d.templates.filter(t => t.screen === screen).length + 1));
+      d.templates.push({ id: Component.uid('t'), screen: screen, name: n, sel: ids });
+      return { toast: 'Saved template “' + n + '”' };
+    }, { tplName: '' });
+  }
+
+  // characters
+  newChar() {
+    this.mutate(d => {
+      const c = { id: Component.uid('c'), name: 'New Acolyte', ws: null, bs: null, ag: null, s: null, dodge: 'untrained', training: [], talents: {}, weapons: [], defaultWeaponId: null };
+      d.characters.push(c); d.activeId = c.id;
+      return { toast: 'Acolyte created — name them below' };
+    }, { screen: 'armory', tab: 'acolyte', sheet: null, confirm: null });
+  }
+  updChar(fn) { this.mutate(d => { const c = Component.charOf(d); if (c) fn(c, d); }); }
+  delChar() {
+    if (this.state.confirm !== 'char') { this.setState({ confirm: 'char' }); return; }
+    this.mutate(d => {
+      const c = Component.charOf(d); if (!c) return;
+      d.characters = d.characters.filter(x => x.id !== c.id); delete d.sessions[c.id];
+      d.activeId = d.characters[0] ? d.characters[0].id : null;
+      return { toast: c.name + ' deleted' };
+    }, { confirm: null });
+  }
+  // weapons
+  addWeapon(w) {
+    this.mutate(d => {
+      const c = Component.charOf(d); if (!c) return;
+      c.weapons.push(w); if (!c.defaultWeaponId) c.defaultWeaponId = w.id;
+      return { toast: w.name + ' added to the armory' };
+    }, { screen: 'editor', editorId: w.id, catQ: '' });
+  }
+  updW(fn) { this.mutate(d => { const c = Component.charOf(d); const w = c && c.weapons.find(x => x.id === this.state.editorId); if (w) fn(w, c); }); }
+  delWeapon() {
+    if (this.state.confirm !== 'weapon') { this.setState({ confirm: 'weapon' }); return; }
+    const id = this.state.editorId;
+    this.mutate(d => {
+      const c = Component.charOf(d); if (!c) return;
+      c.weapons = c.weapons.filter(w => w.id !== id);
+      if (c.defaultWeaponId === id) c.defaultWeaponId = c.weapons[0] ? c.weapons[0].id : null;
+      return { toast: 'Weapon removed' };
+    }, { screen: 'armory', tab: 'weapons', editorId: null, confirm: null });
+  }
+  // data
+  exportText() {
+    const d = this.state.data;
+    return JSON.stringify({ app: 'dh-combat-helper', v: 1, exportedAt: new Date().toISOString(), characters: d.characters, activeId: d.activeId, templates: d.templates, settings: d.settings }, null, 2);
+  }
+  doImport(text) {
+    let obj;
+    try { obj = JSON.parse(text); }
+    catch (e) { this.setState({ importError: 'Invalid JSON — ' + (e && e.message ? e.message : 'could not parse') }); return; }
+    if (!obj || typeof obj !== 'object' || !Array.isArray(obj.characters)) { this.setState({ importError: 'Not a DH Combat Helper backup: missing "characters" list' }); return; }
+    const bad = obj.characters.findIndex(c => !c || typeof c.name !== 'string' || (c.weapons && !Array.isArray(c.weapons)));
+    if (bad >= 0) { this.setState({ importError: 'Acolyte #' + (bad + 1) + ' has no name or a broken weapon list' }); return; }
+    const d = Component.migrate({ characters: obj.characters, activeId: obj.activeId, templates: obj.templates || [], settings: obj.settings || {}, sessions: {} });
+    d.characters.forEach(c => { if (!c.id) c.id = Component.uid('c'); c.weapons.forEach(w => { if (!w.id) w.id = Component.uid('w'); }); });
+    if (!d.characters.find(c => c.id === d.activeId)) d.activeId = d.characters[0] ? d.characters[0].id : null;
+    this.setState({ data: d, importError: null, importText: '' });
+    this.persist(d);
+    this.showToast('Imported ' + d.characters.length + ' acolyte' + (d.characters.length === 1 ? '' : 's') + ' and ' + d.templates.length + ' template' + (d.templates.length === 1 ? '' : 's'));
+  }
+  onFile(e) {
+    const f = e && e.target && e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      const rd = new FileReader();
+      rd.onload = () => this.doImport(String(rd.result || ''));
+      rd.onerror = () => this.setState({ importError: 'Could not read the file' });
+      rd.readAsText(f);
+    } catch (err) { this.setState({ importError: 'Could not read the file' }); }
+    try { e.target.value = ''; } catch (err) { /* ignore */ }
+  }
+  resetAll() {
+    if (this.state.confirm !== 'all') { this.setState({ confirm: 'all' }); return; }
+    const d = Component.emptyData();
+    this.setState({ data: d, confirm: null, screen: 'home', exportOpen: false });
+    this.persist(d);
+    this.showToast('Vault purged — all data deleted');
+  }
+
+  // ---------- views ----------
+  static rofText(w) {
+    if (!w.rof) return null;
+    return (w.rof.single ? 'S' : '–') + '/' + (w.rof.semi || '–') + '/' + (w.rof.full || '–');
+  }
+  static cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  static weaponLine(w, mode) {
+    const DH = Component.DH; const parts = [];
+    const ranged = mode === 'ranged' || (mode !== 'melee' && DH.rangedCapable(w));
+    if (w.unarmed) return '1d5−3+SB I · Primitive';
+    if (ranged && w.range !== null && w.range !== undefined) parts.push(typeof w.range === 'number' ? w.range + ' m' : w.range);
+    const rof = ranged ? Component.rofText(w) : null; if (rof) parts.push(rof);
+    if (!ranged || mode === 'list') { if (w.damage) parts.push(w.damage); if (w.pen !== undefined && w.pen !== null) parts.push('Pen ' + w.pen); }
+    const q = (w.qualities || []).filter(x => x !== 'Primitive' || !ranged);
+    if (q.length) parts.push(q.join(', '));
+    return parts.join(' · ');
+  }
+  static glyphs(w) {
+    const DH = Component.DH; const g = [];
+    (w.upgrades || []).forEach(u => { const o = DH.UPGRADES.find(x => x.id === u); if (o) g.push(o.label); });
+    if (w.craft && w.craft !== 'common') g.push(Component.cap(w.craft));
+    if (w.classes) g.push(w.classes.map(Component.cap).join('/') + (w.group ? ' (' + w.group + ')' : ''));
+    return g;
+  }
+  static charLine(c) {
+    if (!c) return 'No acolyte yet — tap to create';
+    const st = ['WS', 'BS', 'Ag', 'S'].map(k => k + ' ' + (typeof c[k.toLowerCase()] === 'number' ? c[k.toLowerCase()] : '—')).join(' · ');
+    return st + ' · ' + c.weapons.length + ' wpn';
+  }
+
+  homeView(d) {
+    const c = Component.charOf(d); const I = Component.ICONS;
+    const stat = k => (c && typeof c[k] === 'number') ? c[k] : '—';
+    return {
+      charName: c ? c.name : 'No acolyte',
+      charLine: Component.charLine(c),
+      noChar: !c,
+      openChars: () => this.setState({ sheet: 'chars' }),
+      createChar: () => this.newChar(),
+      about: () => this.go('about', { aboutBack: 'home' }),
+      data: () => this.go('armory', { tab: 'data' }),
+      tiles: [
+        { label: 'Ranged', sub: 'BS ' + stat('bs'), iconD: I.aim, go: () => this.go('ranged') },
+        { label: 'Melee', sub: 'WS ' + stat('ws'), iconD: I.standard, go: () => this.go('melee') },
+        { label: 'Defense', sub: 'Ag ' + stat('ag') + ' · WS ' + stat('ws'), iconD: I.guarded, go: () => this.go('defense') },
+        { label: 'Armory', sub: c ? c.weapons.length + ' weapons' : 'Create acolyte', iconD: I.armory, go: () => this.go('armory', { tab: 'acolyte' }) }
+      ]
+    };
+  }
+
+  attackView(d, screen) {
+    const DH = Component.DH, I = Component.ICONS, st = this.state;
+    const p = Component.profileOf(d), s = Component.sessRead(d);
+    const sel = s.sel[screen] || {}, pins = s.pins[screen] || {};
+    const w = Component.weaponOf(screen, p, s);
+    const r = DH.computeModifiers(screen, sel, w, p, { melee: s.sel.melee || {} });
+    const bands = screen === 'ranged' ? DH.rangeBands(w, p) : {};
+    const collapsed = d.settings.collapsed || {};
+    const defenseBase = {};
+    if (screen === 'defense') {
+      const lvl = p.dodge || 'untrained';
+      defenseBase['def.dodge'] = typeof p.ag === 'number' ? (lvl === 'untrained' ? 'Untrained · ½Ag ' + Math.floor(p.ag / 2) : 'Ag ' + p.ag + (lvl === '+10' ? ' +10' : lvl === '+20' ? ' +20' : '')) : (lvl === 'untrained' ? 'Untrained · ½Ag' : 'Trained · Ag');
+      defenseBase['def.parry'] = typeof p.ws === 'number' ? 'WS ' + p.ws : 'WS';
+    }
+    const signed = DH.signed;
+    const cls = v => v > 0 ? 'gain' : v < 0 ? 'loss' : 'zero';
+    const groups = DH.SCREENS[screen].groups.map(g => {
+      const key = screen + ':' + g.id; const open = !collapsed[key];
+      const tiles = g.tiles.filter(tl => !r.hidden[tl.id]).map(tl => {
+        const v = r.values[tl.id]; const on = !!r.active[tl.id]; const off = !!r.disabled[tl.id];
+        const isReact = g.big;
+        const valueText = isReact ? '' : v.value === null ? 'AUTO' : signed(v.value);
+        const band = isReact ? defenseBase[tl.id] : (bands[tl.id] || '');
+        const note = v.note ? '✦ ' + v.note : '';
+        const id = tl.id;
+        return {
+          domId: this._uid + '-' + id,
+          label: tl.label, iconD: I[tl.icon] || I.aim, iconSize: isReact ? 40 : 28, labelSize: isReact ? '24px' : '16px',
+          hasValue: !!valueText, valueText: valueText, valueCls: v.value === null ? 'gain' : cls(v.value),
+          hasBand: !!band, band: band, hasNote: !!note, note: note, pinned: !!pins[id],
+          cls: [on ? 'on' : '', on && v.value !== null && v.value < 0 ? 'neg' : '', off ? 'off' : '', isReact ? 'big' : '', st.flash === id ? 'flash' : ''].join(' '),
+          pressed: on ? 'true' : 'false',
+          aria: tl.label + ' ' + (valueText || band) + (off ? ', unavailable: ' + r.disabled[id].reason : '') + (pins[id] ? ', pinned' : ''),
+          click: () => { if (this._lpId === id) { this._lpId = null; return; } this.toggle(screen, id); },
+          down: () => { this._lpId = null; clearTimeout(this._lp); this._lp = setTimeout(() => { this._lpId = id; this.pin(screen, id); }, 480); },
+          up: () => { clearTimeout(this._lp); },
+          ctx: e => { try { e.preventDefault(); } catch (err) { /* ignore */ } },
+          row: tl.row || null
+        };
+      });
+      const rows = [];
+      const plain = tiles.filter(t => !t.row); const sized = tiles.filter(t => t.row);
+      if (plain.length) rows.push({ hasLabel: false, label: '', cols: g.big ? 2 : 3, tiles: plain });
+      if (sized.length) rows.push({ hasLabel: true, label: sized[0].row, cols: 3, tiles: sized });
+      const sub = DH.groupSubtotal(screen, g.id, r);
+      const anyOn = g.tiles.some(tl => r.active[tl.id] && !r.disabled[tl.id]);
+      return {
+        title: g.title, open: open, expanded: open ? 'true' : 'false', chevCls: open ? '' : 'shut',
+        subText: anyOn ? signed(sub) : '·', subCls: anyOn ? cls(sub) : 'zero',
+        hasHint: !!g.hint, hint: g.hint || '', rows: rows,
+        toggle: () => this.mutate(dd => { if (dd.settings.collapsed[key]) delete dd.settings.collapsed[key]; else dd.settings.collapsed[key] = true; })
+      };
+    });
+
+    // weapon strip
+    const opts = Component.options(screen, p);
+    const weapons = opts.map(o => ({
+      name: o.name, line: Component.weaponLine(o, screen === 'ranged' ? 'ranged' : 'melee'),
+      glyphs: Component.glyphs(o).slice(0, 3), isDefault: o.id === p.defaultWeaponId,
+      cls: w && o.id === w.id ? 'on' : '', pressed: w && o.id === w.id ? 'true' : 'false',
+      pick: () => this.pickWeapon(screen, o.id)
+    }));
+    if (screen === 'ranged' && !weapons.length) weapons.push({ name: 'Unarmed · generic', line: 'No ranged weapon — all fire modes, no weapon mods', glyphs: [], isDefault: false, cls: 'on', pressed: 'true', pick: () => {} });
+    const wChips = r.chips.filter(c => c.group === 'weapon'); const wSum = wChips.reduce((a, c) => a + c.value, 0);
+
+    // result bar
+    const flicking = this._fi && Date.now() < (this._flickEnd || 0);
+    let totalText = signed(r.total);
+    if (flicking) { const n = Math.floor(Math.random() * 60); totalText = (Math.random() < .5 ? '+' : '−') + n; }
+    this._curKey = screen + '|' + r.total + '|' + (r.special ? r.special.kind : '');
+    const statLabel = screen === 'ranged' ? 'BS' : screen === 'melee' ? 'WS' : (sel['def.parry'] ? 'WS' : 'Ag');
+    let targetMain = '', targetText = '', targetCls = 'gain';
+    if (r.base) {
+      const tn = r.target;
+      targetMain = tn <= 0 ? '0' : '≤ ' + tn;
+      targetCls = tn <= 0 ? 'loss' : 'gain';
+      targetText = r.base.label + ' ' + r.base.value + ' ' + signed(r.total) + (tn <= 0 ? ' → auto-fail' : ' → roll ≤ ' + tn);
+    }
+    const specialCls = r.special ? (r.special.kind === 'autohit' ? 'gain' : r.special.kind === 'flame' ? 'zero' : 'loss') : '';
+    const keep = d.settings.keepMode || 'smart';
+    const tileGroup = {}; DH.SCREENS[screen].groups.forEach(g => g.tiles.forEach(tl => { tileGroup[tl.id] = g.id; }));
+    const rb = {
+      isNormal: !r.special, isSpecial: !!r.special,
+      specialText: r.special ? r.special.text : '', specialSub: r.special ? r.special.sub : '', specialCls: specialCls,
+      totalText: totalText, totalCls: cls(r.total) + (flicking ? ' flick' : ''),
+      hasCapped: r.capped, cappedNote: r.capped ? 'capped at ±60 (raw ' + signed(r.raw) + ')' : '',
+      hasTarget: !!r.base, noTarget: !r.base, targetMain: targetMain, targetText: targetText, targetCls: targetCls,
+      noTargetText: 'Enter ' + statLabel + ' in the Armory to see your target number',
+      chips: r.chips.map(c => ({
+        label: c.label + (c.note ? ' (' + c.note + ')' : ''), valueText: signed(c.value), cls: cls(c.value), iconD: I[c.icon] || I.weapon,
+        aria: c.label + ' ' + signed(c.value) + (c.tileId ? ', show tile' : ''),
+        go: () => this.chipGo(screen, tileGroup[c.tileId], c.tileId)
+      })),
+      noChips: !r.chips.length,
+      keepHint: keep === 'smart' ? 'keeps scene' : keep === 'keep' ? 'keeps all' : 'clears all',
+      next: () => this.nextAttack(screen)
+    };
+    const noWeapons = !(p.weapons || []).length;
+    return {
+      att: {
+        title: DH.SCREENS[screen].title, charName: p.name + (w && !w.unarmed ? ' · ' + w.name : ''),
+        back: () => this.go('home'), openTpl: () => this.setState({ sheet: 'tpl', tplName: '', renameId: null }),
+        reset: () => this.reset(screen), cycleKeep: () => this.cycleKeep(),
+        keepLabel: keep === 'smart' ? 'Smart' : keep === 'keep' ? 'Keep' : 'Clear',
+        keepIcon: keep === 'smart' ? I.keepSmart : keep === 'keep' ? I.keepAll : I.clearAll,
+        weaponHead: screen === 'defense' ? 'Parry weapon' : 'Weapon',
+        wSubText: wChips.length ? 'weapon mods ' + signed(wSum) : '', wSubCls: cls(wSum),
+        weapons: weapons, showCta: noWeapons, cta: () => (Component.charOf(d) ? this.go('catalog') : this.newChar()),
+        groups: groups
+      },
+      rb: rb
+    };
+  }
+
+  armoryView(d) {
+    const DH = Component.DH, st = this.state; const c = Component.charOf(d); const u = this._uid;
+    const tabs = [['acolyte', 'Acolyte'], ['weapons', 'Weapons'], ['data', 'Data']].map(([k, l]) => ({ label: l, cls: st.tab === k ? 'on' : '', pressed: st.tab === k ? 'true' : 'false', pick: () => this.setState({ tab: k, confirm: null }) }));
+    const numIn = k => e => { const v = e.target.value; const n = v === '' ? null : Math.max(0, Math.min(99, parseInt(v, 10))); this.updChar(ch => { ch[k] = isNaN(n) ? null : n; }); };
+    const lvls = [['untrained', 'Untrained'], ['trained', 'Trained'], ['+10', '+10'], ['+20', '+20']];
+    const ac = c ? {
+      hasChar: true, noChar: false, nameId: u + '-name', name: c.name,
+      onName: e => { const v = e.target.value; this.updChar(ch => { ch.name = v; }); },
+      stats: [['ws', 'WS'], ['bs', 'BS'], ['ag', 'Ag'], ['s', 'S']].map(([k, l]) => ({ id: u + '-st-' + k, label: l, value: typeof c[k] === 'number' ? String(c[k]) : '', onChange: numIn(k) })),
+      dodge: lvls.map(([k, l]) => ({ label: l, cls: c.dodge === k ? 'on' : '', pressed: c.dodge === k ? 'true' : 'false', pick: () => this.updChar(ch => { ch.dodge = k; }) })),
+      dodgeHelp: typeof c.ag === 'number' ? 'Dodge base: ' + (c.dodge === 'untrained' ? '½Ag = ' + Math.floor(c.ag / 2) : 'Ag ' + c.ag + (c.dodge === '+10' ? ' + 10 = ' + (c.ag + 10) : c.dodge === '+20' ? ' + 20 = ' + (c.ag + 20) : '')) : 'Untrained Dodge uses ½Ag (core p96)',
+      training: Object.keys(DH.TRAINING).map(cl => ({
+        label: Component.cap(cl),
+        chips: DH.TRAINING[cl].map(gp => {
+          const key = cl + '|' + gp; const on = (cl === 'melee' && gp === 'Primitive') || c.training.indexOf(key) >= 0;
+          return { label: gp, cls: on ? 'on' : '', pressed: on ? 'true' : 'false', toggle: () => { if (cl === 'melee' && gp === 'Primitive') { this.showToast('Melee (Primitive) is universal'); return; } this.updChar(ch => { const i = ch.training.indexOf(key); if (i >= 0) ch.training.splice(i, 1); else ch.training.push(key); }); } };
+        })
+      })),
+      talents: DH.TALENTS.map(t => {
+        const on = !!c.talents[t.id];
+        return { label: t.label, effect: t.effect, cls: on ? 'on' : '', pressed: on ? 'true' : 'false', toggle: () => this.updChar(ch => { ch.talents[t.id] = !ch.talents[t.id]; if (t.id === 'sharpshooter' && ch.talents.sharpshooter) ch.talents.deadeye = true; }) };
+      }),
+      create: () => this.newChar(), del: () => this.delChar(),
+      delLabel: st.confirm === 'char' ? 'Tap again to delete' : 'Delete acolyte'
+    } : { hasChar: false, noChar: true, nameId: '', name: '', onName: () => {}, stats: [], dodge: [], dodgeHelp: '', training: [], talents: [], create: () => this.newChar(), del: () => {}, delLabel: '' };
+    const wl = {
+      hasChar: !!c, noChar: !c, empty: !!c && !c.weapons.length,
+      fromCatalog: () => this.go('catalog'),
+      custom: () => this.addWeapon({ id: Component.uid('w'), name: 'Custom weapon', classes: ['basic'], group: 'SP', range: 50, rof: { single: true, semi: null, full: null }, damage: '1d10+3 I', pen: '0', qualities: [], upgrades: [], craft: 'common', twoHanded: false }),
+      list: c ? c.weapons.map(w => ({
+        name: w.name, line: Component.weaponLine(w, 'list'), glyphs: Component.glyphs(w),
+        starFill: w.id === c.defaultWeaponId ? '#c9a54e' : 'none', starPressed: w.id === c.defaultWeaponId ? 'true' : 'false',
+        starLabel: w.id === c.defaultWeaponId ? 'Default weapon' : 'Make ' + w.name + ' the default',
+        star: () => this.updChar(ch => { ch.defaultWeaponId = w.id; }),
+        edit: () => this.setState({ screen: 'editor', editorId: w.id, confirm: null })
+      })) : []
+    };
+    const dt = {
+      exportOpen: !!st.exportOpen, exportLabel: st.exportOpen ? 'Hide JSON' : 'Show export JSON',
+      exportText: st.exportOpen ? this.exportText() : '',
+      toggleExport: () => this.setState({ exportOpen: !st.exportOpen }),
+      copy: () => { try { navigator.clipboard.writeText(this.exportText()).then(() => this.showToast('Backup copied — paste it somewhere safe'), () => this.showToast('Copy blocked — select the text and copy it')); } catch (e) { this.showToast('Copy blocked — select the text and copy it'); } },
+      fileId: u + '-file', pasteId: u + '-paste',
+      onFile: e => this.onFile(e),
+      importText: st.importText || '', onImportText: e => this.setState({ importText: e.target.value, importError: null }),
+      doImport: () => this.doImport(st.importText || ''),
+      hasError: !!st.importError, errorText: st.importError || '',
+      reset: () => this.resetAll(), resetLabel: st.confirm === 'all' ? 'Tap again — this cannot be undone' : 'Reset all data',
+      about: () => this.go('about', { aboutBack: 'armory' })
+    };
+    return {
+      arm: {
+        back: () => this.go('home'), charName: c ? c.name : 'No acolyte', openChars: () => this.setState({ sheet: 'chars' }),
+        tabs: tabs, isAcolyte: st.tab === 'acolyte', isWeapons: st.tab === 'weapons', isData: st.tab === 'data'
+      }, ac: ac, wl: wl, dt: dt
+    };
+  }
+
+  catalogView() {
+    const q = (this.state.catQ || '').trim().toLowerCase();
+    const order = ['pistol', 'basic', 'heavy', 'thrown', 'melee'];
+    const label = { pistol: 'Pistol', basic: 'Basic', heavy: 'Heavy', thrown: 'Thrown', melee: 'Melee' };
+    const items = Component.CATALOG.filter(w => !q || w.name.toLowerCase().indexOf(q) >= 0 || (w.group || '').toLowerCase().indexOf(q) >= 0);
+    const sections = order.map(cl => {
+      const list = items.filter(w => w.classes[0] === cl);
+      return { label: label[cl], count: list.length + '', items: list.map(w => ({ name: w.name, line: Component.weaponLine(w, 'list'), add: () => this.addWeapon(Component.fromCatalog(w.id)) })) };
+    }).filter(s => s.items.length);
+    return { q: this.state.catQ || '', qId: this._uid + '-q', onQ: e => this.setState({ catQ: e.target.value }), sections: sections, noResults: !sections.length, back: () => this.setState({ screen: 'armory', tab: 'weapons' }) };
+  }
+
+  editorView(d) {
+    const DH = Component.DH, st = this.state, u = this._uid;
+    const c = Component.charOf(d); const w = c && c.weapons.find(x => x.id === st.editorId);
+    const blank = { title: '', isRanged: false, classes: [], groups: [], crafts: [], ups: [], quals: [], hasUps: false, noUps: true };
+    if (!w) return Object.assign(blank, { back: () => this.setState({ screen: 'armory', tab: 'weapons' }) });
+    const cl = w.classes[0];
+    const ranged = cl !== 'melee';
+    const legalUps = DH.UPGRADES.filter(x => x.classes.some(k => w.classes.indexOf(k) >= 0));
+    const qset = DH.QUALITIES.slice(); (w.qualities || []).forEach(q => { if (qset.indexOf(q) < 0) qset.push(q); });
+    const numOrNull = v => { const n = parseInt(v, 10); return isNaN(n) || n <= 0 ? null : n; };
+    const isDef = c.defaultWeaponId === w.id;
+    return {
+      title: w.name || 'Weapon', back: () => this.setState({ screen: 'armory', tab: 'weapons', confirm: null }),
+      nameId: u + '-wn', name: w.name, onName: e => { const v = e.target.value; this.updW(x => { x.name = v; }); },
+      classes: ['pistol', 'basic', 'heavy', 'thrown', 'melee'].map(k => ({ label: Component.cap(k), cls: cl === k ? 'on' : '', pressed: cl === k ? 'true' : 'false', pick: () => this.updW(x => {
+        x.classes = [k];
+        if (k === 'melee') { x.range = null; x.rof = null; }
+        else { if (x.range === null || x.range === undefined) x.range = k === 'thrown' ? 'SB×3' : 30; if (!x.rof) x.rof = { single: true, semi: null, full: null }; }
+        if (DH.TRAINING[k].indexOf(x.group) < 0) x.group = DH.TRAINING[k][0];
+        x.upgrades = (x.upgrades || []).filter(uid => { const o = DH.UPGRADES.find(y => y.id === uid); return o && o.classes.indexOf(k) >= 0; });
+      }) })),
+      groups: (DH.TRAINING[cl] || []).map(gp => ({ label: gp, cls: w.group === gp ? 'on' : '', pressed: w.group === gp ? 'true' : 'false', pick: () => this.updW(x => { x.group = gp; }) })),
+      isRanged: ranged,
+      rangeId: u + '-wr', range: w.range === null || w.range === undefined ? '' : String(w.range),
+      onRange: e => { const v = e.target.value.trim(); this.updW(x => { x.range = /^\d+(\.\d+)?$/.test(v) ? parseFloat(v) : (v || null); }); },
+      singleCls: w.rof && w.rof.single ? 'on' : '', singlePressed: w.rof && w.rof.single ? 'true' : 'false',
+      toggleSingle: () => this.updW(x => { x.rof = x.rof || {}; x.rof.single = !x.rof.single; }),
+      semiId: u + '-ws', semi: w.rof && w.rof.semi ? String(w.rof.semi) : '', onSemi: e => { const v = numOrNull(e.target.value); this.updW(x => { x.rof = x.rof || {}; x.rof.semi = v; }); },
+      fullId: u + '-wf', full: w.rof && w.rof.full ? String(w.rof.full) : '', onFull: e => { const v = numOrNull(e.target.value); this.updW(x => { x.rof = x.rof || {}; x.rof.full = v; }); },
+      dmgId: u + '-wd', damage: w.damage || '', onDamage: e => { const v = e.target.value; this.updW(x => { x.damage = v; }); },
+      penId: u + '-wp', pen: w.pen === null || w.pen === undefined ? '' : String(w.pen), onPen: e => { const v = e.target.value; this.updW(x => { x.pen = v; }); },
+      crafts: ['poor', 'common', 'good', 'best'].map(k => ({ label: Component.cap(k), cls: w.craft === k ? 'on' : '', pressed: w.craft === k ? 'true' : 'false', pick: () => this.updW(x => { x.craft = k; }) })),
+      hasUps: legalUps.length > 0, noUps: !legalUps.length,
+      ups: legalUps.map(o => { const on = (w.upgrades || []).indexOf(o.id) >= 0; return { label: o.label, cls: on ? 'on' : '', pressed: on ? 'true' : 'false', toggle: () => this.updW(x => { const i = x.upgrades.indexOf(o.id); if (i >= 0) x.upgrades.splice(i, 1); else x.upgrades.push(o.id); }) }; }),
+      quals: qset.map(q => { const on = (w.qualities || []).indexOf(q) >= 0; return { label: q, cls: on ? 'on' : '', pressed: on ? 'true' : 'false', toggle: () => this.updW(x => { const i = x.qualities.indexOf(q); if (i >= 0) x.qualities.splice(i, 1); else x.qualities.push(q); }) }; }),
+      starFill: isDef ? '#c9a54e' : 'none', starPressed: isDef ? 'true' : 'false', starLabel: isDef ? 'Default weapon' : 'Make default weapon',
+      star: () => this.updChar(ch => { ch.defaultWeaponId = w.id; }),
+      del: () => this.delWeapon(), delLabel: st.confirm === 'weapon' ? 'Tap again to remove' : 'Remove weapon'
+    };
+  }
+
+  tplView(d, screen) {
+    const DH = Component.DH, I = Component.ICONS, st = this.state;
+    const names = ids => ids.map(id => Component.label(screen, id)).join(' · ') || 'empty';
+    const saved = d.templates.filter(t => t.screen === screen).map(t => ({
+      name: t.name, desc: names(t.sel), apply: () => this.applyTemplate(screen, t.sel, t.name),
+      renaming: st.renameId === t.id, notRenaming: st.renameId !== t.id, renameText: st.renameText,
+      startRename: () => this.setState({ renameId: t.id, renameText: t.name }),
+      onRename: e => this.setState({ renameText: e.target.value }),
+      saveRename: () => this.mutate(dd => { const x = dd.templates.find(y => y.id === t.id); if (x) x.name = (st.renameText || '').trim() || x.name; }, { renameId: null }),
+      del: () => this.mutate(dd => { dd.templates = dd.templates.filter(y => y.id !== t.id); return { toast: 'Deleted “' + t.name + '”' }; })
+    }));
+    return {
+      open: st.sheet === 'tpl', screenTitle: DH.SCREENS[screen] ? DH.SCREENS[screen].title : '',
+      close: () => this.setState({ sheet: null, renameId: null }),
+      nameId: this._uid + '-tn', name: st.tplName || '', onName: e => this.setState({ tplName: e.target.value }),
+      save: () => this.saveTemplate(screen),
+      saved: saved, noSaved: !saved.length,
+      presets: (Component.PRESETS[screen] || []).map(pr => ({ name: pr.name, desc: names(pr.sel), iconD: I[pr.icon] || I.list, apply: () => this.applyTemplate(screen, pr.sel, pr.name) }))
+    };
+  }
+
+  charsView(d) {
+    return {
+      open: this.state.sheet === 'chars', close: () => this.setState({ sheet: null }),
+      empty: !d.characters.length,
+      list: d.characters.map(c => ({
+        name: c.name, line: Component.charLine(c), current: c.id === d.activeId, pressed: c.id === d.activeId ? 'true' : 'false',
+        border: c.id === d.activeId ? '#c9a54e' : '#3d3622',
+        pick: () => this.mutate(dd => { dd.activeId = c.id; return { toast: 'Active: ' + c.name }; }, { sheet: null })
+      })),
+      create: () => this.newChar()
+    };
+  }
+
+  renderVals() {
+    const st = this.state, d = st.data;
+    const scr = st.screen;
+    const isAttack = scr === 'ranged' || scr === 'melee' || scr === 'defense';
+    const attScreen = isAttack ? scr : 'ranged';
+    if (!isAttack) this._curKey = 'none';
+    const av = this.attackView(d, attScreen);
+    if (!isAttack) this._curKey = 'none';
+    const armory = this.armoryView(d);
+    return Object.assign({
+      I: Component.ICONS,
+      emblemUrl: ((this.props || {}).emblemUrl || '').trim(), hasEmblem: !!((this.props || {}).emblemUrl || '').trim(), noEmblem: !((this.props || {}).emblemUrl || '').trim(),
+      isLoading: !!st.loading, isReady: !st.loading,
+      isHome: scr === 'home', isAttack: isAttack, isArmory: scr === 'armory', isCatalog: scr === 'catalog', isEditor: scr === 'editor', isAbout: scr === 'about',
+      hasToast: !!st.toast, toastText: st.toast || '', purge: !!st.purge,
+      home: this.homeView(d),
+      cat: this.catalogView(),
+      ed: this.editorView(d),
+      tpl: this.tplView(d, attScreen),
+      chs: this.charsView(d),
+      about: { back: () => this.go(st.aboutBack || 'home') }
+    }, av, armory);
+  }
+}
+</script>
+</body>
+</html>

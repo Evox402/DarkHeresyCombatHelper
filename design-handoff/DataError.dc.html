@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data: import failed</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Pirata+One&amp;family=Share+Tech+Mono&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050604}
+a{color:#c9a54e}a:hover{color:#e6c873}
+.dh{--bg:#0a0b08;--surface:#12150f;--surface-2:#1b2016;--border:#3d3622;--text-primary:#e2ebd0;--text-muted:#9ba68b;--accent:#c9a54e;--accent-subtle:#2a2211;--gain:#5cf08a;--loss:#ff5d4d}
+.dh *{box-sizing:border-box}
+.dh button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;margin:0}
+.dh button:focus-visible,.dh input:focus-visible,.dh textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dh-mono{font-family:'Share Tech Mono',ui-monospace,monospace}
+.dh-goth{font-family:'Pirata One',Georgia,serif;font-weight:400}
+.dh-scroll{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dh-scroll::-webkit-scrollbar{display:none}
+.dh-scan{position:absolute;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.18) 2px,rgba(0,0,0,.18) 3px)}
+.dh-vig{position:absolute;inset:0;pointer-events:none;z-index:59;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 58%,rgba(0,0,0,.5) 100%)}
+.dh-tile{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:3px;min-height:78px;padding:8px 8px 7px;border:1px solid var(--border);border-radius:3px;background:linear-gradient(180deg,#161b12,#0f120c);text-align:left;color:var(--text-primary);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:border-color .12s,background .12s,transform .06s}
+.dh-tile:active{transform:scale(.97)}
+.dh-tile .ic{color:var(--accent)}
+.dh-tile.on{background:linear-gradient(180deg,#183420,#0e1d11);border-color:var(--gain);box-shadow:inset 0 0 0 1px var(--gain),0 0 14px rgba(92,240,138,.2)}
+.dh-tile.on .ic{color:var(--gain)}
+.dh-tile.on.neg{background:linear-gradient(180deg,#331613,#1d0c0a);border-color:var(--loss);box-shadow:inset 0 0 0 1px var(--loss),0 0 14px rgba(255,93,77,.2)}
+.dh-tile.on.neg .ic{color:var(--loss)}
+.dh-tile.off{opacity:.48;color:var(--text-muted)}
+.dh-tile.off .ic{color:var(--text-muted)}
+.dh-tile.off::after{content:'';position:absolute;inset:0;border-radius:3px;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(160,165,150,.28) 0,rgba(160,165,150,.28) 2px,rgba(0,0,0,0) 2px,rgba(0,0,0,0) 8px)}
+.dh-tile.big{min-height:104px;padding:12px}
+.dh-tile.flash{animation:dhFlash .9s ease-out}
+.dh-badge{font-family:'Share Tech Mono',monospace;font-size:17px;line-height:1;padding:3px 5px 2px;border-radius:2px;border:1px solid currentColor;white-space:nowrap}
+.gain{color:var(--gain)}.loss{color:var(--loss)}.zero{color:var(--text-muted)}
+.dh-ghead{width:100%;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:0;border-top:1px solid #4a3d1f;background:linear-gradient(90deg,#2b2312 0%,#1a160c 55%,rgba(10,11,8,0) 100%);color:var(--accent);text-align:left}
+.dh-chev{transition:transform .15s}
+.dh-chev.shut{transform:rotate(-90deg)}
+.dh-chip{flex:none;display:flex;align-items:center;gap:5px;height:34px;padding:0 10px;border:1px solid var(--border);border-radius:17px;background:var(--surface);font-size:15px;font-weight:600;white-space:nowrap}
+.dh-chip.gain{border-color:rgba(92,240,138,.5)}.dh-chip.loss{border-color:rgba(255,93,77,.5)}.dh-chip.zero{border-color:#5a5232}
+.dh-hbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:48px;height:48px;padding:0 4px;border:1px solid transparent;border-radius:3px;background:transparent;color:var(--accent);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.dh-hbtn:active{background:var(--accent-subtle)}
+.dh-bar{animation:dhCandle 3.4s infinite}
+@keyframes dhCandle{0%,100%{box-shadow:0 -10px 28px rgba(201,165,78,.14)}40%{box-shadow:0 -10px 36px rgba(214,170,80,.24)}55%{box-shadow:0 -10px 22px rgba(201,165,78,.1)}70%{box-shadow:0 -10px 32px rgba(214,170,80,.2)}}
+.dh-total{font-family:'VT323',monospace;font-size:88px;line-height:.78;text-shadow:0 0 14px currentColor;letter-spacing:-1px}
+.dh-total.flick{opacity:.8;text-shadow:0 0 22px currentColor,2px 0 rgba(92,240,138,.4)}
+.dh-special{font-family:'VT323',monospace;font-size:54px;line-height:.9;letter-spacing:1px;text-shadow:0 0 14px currentColor}
+.dh-purge{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;z-index:45;background:linear-gradient(180deg,rgba(92,240,138,0) 0%,rgba(92,240,138,0) 44%,rgba(92,240,138,.3) 49%,rgba(220,255,225,.55) 50%,rgba(92,240,138,0) 53%);animation:dhPurge .5s linear forwards}
+@keyframes dhPurge{from{transform:translateY(-55%)}to{transform:translateY(55%)}}
+@keyframes dhFlash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 rgba(0,0,0,0)}}
+.dh-rivet{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1d78c,#8a6a26 60%,#3b2c10);box-shadow:0 0 0 1px #000}
+.dh-input{width:100%;height:46px;padding:0 12px;background:#0c0f09;border:1px solid var(--border);border-radius:3px;color:var(--text-primary);font-family:'Share Tech Mono',monospace;font-size:18px}
+.dh-textarea{width:100%;min-height:120px;padding:10px;background:#0c0f09;border:1px solid var(--border);border-radius:3px;color:var(--gain);font-family:'Share Tech Mono',monospace;font-size:12px;resize:vertical}
+.dh-label{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin:0 0 6px}
+.dh-pill{min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:3px;background:var(--surface);color:var(--text-muted);font-size:16px;font-weight:600}
+.dh-pill.on{background:#183420;border-color:var(--gain);color:var(--gain)}
+.dh-seg{flex:1;min-height:46px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);font-size:16px;font-weight:600;border-radius:0}
+.dh-seg.on{background:var(--accent-subtle);border-color:var(--accent);color:var(--accent)}
+.dh-btn{min-height:48px;padding:0 16px;border:1px solid var(--accent);background:var(--accent-subtle);color:var(--accent);border-radius:3px;font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:8px}
+.dh-btn.primary{background:linear-gradient(180deg,#dcbb63,#a8842f);color:#1a1405;border-color:#ecd081}
+.dh-btn.danger{border-color:var(--loss);color:var(--loss);background:#1e0c0a}
+.dh-btn.ghost{border-color:var(--border);background:transparent;color:var(--text-primary)}
+.dh-card{position:relative;border:1px solid var(--border);border-radius:3px;background:linear-gradient(180deg,#151910,#0e110b)}
+.dh-wcard{flex:none;width:196px;min-height:70px;padding:8px 10px;border:1px solid var(--border);border-radius:3px;background:var(--surface);text-align:left;display:flex;flex-direction:column;gap:3px}
+.dh-wcard.on{border-color:var(--accent);background:linear-gradient(180deg,#2a2210,#17130a);box-shadow:inset 0 0 0 1px var(--accent)}
+.dh-home{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px solid #5a4a24;border-radius:4px;background:radial-gradient(ellipse at 50% 35%,#1c2416 0%,#0e110b 75%);color:var(--accent)}
+.dh-home:active{transform:scale(.98);background:#1d2a18}
+.dh-tab{flex:1;min-height:46px;border:0;border-bottom:2px solid var(--border);background:transparent;color:var(--text-muted);font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.dh-tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.dh-toast{position:absolute;left:16px;right:16px;bottom:212px;z-index:55;padding:12px 14px;border:1px solid var(--accent);border-radius:3px;background:#17130a;color:var(--text-primary);font-size:16px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.6);animation:dhToast .18s ease-out}
+@keyframes dhToast{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dh-load{height:100%;background:var(--gain);box-shadow:0 0 10px var(--gain);animation:dhLoad 1.3s ease-in-out infinite}
+@keyframes dhLoad{0%{width:4%}100%{width:100%}}
+.dh-blink{animation:dhBlink 1s steps(2) infinite}
+@keyframes dhBlink{50%{opacity:0}}
+.dh-switch{flex:none;width:44px;height:26px;border-radius:13px;border:1px solid var(--border);background:#0c0f09;position:relative}
+.dh-switch.on{border-color:var(--gain);background:#183420}
+.dh-knob{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--text-muted);transition:left .12s}
+.dh-switch.on .dh-knob{left:21px;background:var(--gain)}
+.dh-row{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border:1px solid var(--border);border-radius:3px;background:var(--surface);text-align:left}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; background: #0a0b08;">
+<dc-import name="Main" seed="demo" scenario="armory-data-error" hint-size="390px,844px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

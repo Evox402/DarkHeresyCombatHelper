@@ -1,0 +1,216 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "Live app (tap through)",
+      "is_interactive": true
+    },
+    {
+      "file": "Home.dc.html",
+      "x": 470,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "Home",
+      "is_interactive": true
+    },
+    {
+      "file": "Chars.dc.html",
+      "x": 940,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "Acolyte switcher",
+      "is_interactive": true
+    },
+    {
+      "file": "Empty.dc.html",
+      "x": 1410,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "Empty: create your acolyte",
+      "is_interactive": true
+    },
+    {
+      "file": "Loading.dc.html",
+      "x": 1880,
+      "y": 300,
+      "w": 390,
+      "h": 844,
+      "title": "Loading: first launch",
+      "is_interactive": true
+    },
+    {
+      "file": "RangedS1.dc.html",
+      "x": 0,
+      "y": 1544,
+      "w": 390,
+      "h": 844,
+      "title": "§8 #1 · Long Las aimed into melee",
+      "is_interactive": true
+    },
+    {
+      "file": "RangedS3.dc.html",
+      "x": 470,
+      "y": 1544,
+      "w": 390,
+      "h": 844,
+      "title": "§8 #3 · Semi-Auto disables Called Shot",
+      "is_interactive": true
+    },
+    {
+      "file": "RangedFlame.dc.html",
+      "x": 940,
+      "y": 1544,
+      "w": 390,
+      "h": 844,
+      "title": "Flamer: NO ROLL",
+      "is_interactive": true
+    },
+    {
+      "file": "Templates.dc.html",
+      "x": 1410,
+      "y": 1544,
+      "w": 390,
+      "h": 844,
+      "title": "Templates sheet",
+      "is_interactive": true
+    },
+    {
+      "file": "NoWeapons.dc.html",
+      "x": 1880,
+      "y": 1544,
+      "w": 390,
+      "h": 844,
+      "title": "No weapons: Requisition CTA",
+      "is_interactive": true
+    },
+    {
+      "file": "MeleeS8.dc.html",
+      "x": 0,
+      "y": 2788,
+      "w": 390,
+      "h": 844,
+      "title": "§8 #8 · capped at +60, pinned tile",
+      "is_interactive": true
+    },
+    {
+      "file": "MeleeAutoHit.dc.html",
+      "x": 470,
+      "y": 2788,
+      "w": 390,
+      "h": 844,
+      "title": "Helpless: AUTO HIT",
+      "is_interactive": true
+    },
+    {
+      "file": "DefenseCant.dc.html",
+      "x": 940,
+      "y": 2788,
+      "w": 390,
+      "h": 844,
+      "title": "After All-Out: CAN’T DEFEND",
+      "is_interactive": true
+    },
+    {
+      "file": "DefenseS10.dc.html",
+      "x": 1410,
+      "y": 2788,
+      "w": 390,
+      "h": 844,
+      "title": "§8 #10 · untrained Dodge auto-fail",
+      "is_interactive": true
+    },
+    {
+      "file": "ArmoryAcolyte.dc.html",
+      "x": 0,
+      "y": 4032,
+      "w": 390,
+      "h": 844,
+      "title": "Armory: acolyte",
+      "is_interactive": true
+    },
+    {
+      "file": "ArmoryWeapons.dc.html",
+      "x": 470,
+      "y": 4032,
+      "w": 390,
+      "h": 844,
+      "title": "Armory: weapons",
+      "is_interactive": true
+    },
+    {
+      "file": "Catalog.dc.html",
+      "x": 940,
+      "y": 4032,
+      "w": 390,
+      "h": 844,
+      "title": "Weapon catalog",
+      "is_interactive": true
+    },
+    {
+      "file": "Editor.dc.html",
+      "x": 1410,
+      "y": 4032,
+      "w": 390,
+      "h": 844,
+      "title": "Weapon editor",
+      "is_interactive": true
+    },
+    {
+      "file": "DataError.dc.html",
+      "x": 1880,
+      "y": 4032,
+      "w": 390,
+      "h": 844,
+      "title": "Data: import failed",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "row0",
+      "x": 0,
+      "y": 40,
+      "w": 240,
+      "maxW": 2270,
+      "text": "Live prototype — saves on this device",
+      "kind": "title1"
+    },
+    {
+      "id": "row1",
+      "x": 0,
+      "y": 1284,
+      "w": 240,
+      "maxW": 2270,
+      "text": "Ranged attack",
+      "kind": "title1"
+    },
+    {
+      "id": "row2",
+      "x": 0,
+      "y": 2528,
+      "w": 240,
+      "maxW": 1800,
+      "text": "Melee & defense",
+      "kind": "title1"
+    },
+    {
+      "id": "row3",
+      "x": 0,
+      "y": 3772,
+      "w": 240,
+      "maxW": 2270,
+      "text": "Armory & data",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}
