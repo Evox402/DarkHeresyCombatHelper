@@ -4,7 +4,7 @@ import hooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['.claude', 'claude-design-input', 'dist', 'design-handoff', 'book', 'dev-dist', 'node_modules'] },
+  { ignores: ['.claude', 'claude-design-input', 'dist', 'design-handoff', 'book', 'dev-dist', 'meta', 'node_modules'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { files: ['src/**/*.{ts,tsx}'], languageOptions: { globals: globals.browser }, plugins: { 'react-hooks': hooks }, rules: hooks.configs.recommended.rules },

@@ -64,16 +64,16 @@ completes the smoke flow; Lighthouse PWA "installable".
 **Depends on:** Phase 2
 
 ### Tasks
-- [ ] **T3.1** PWA config
+- [x] **T3.1** PWA config
   - `vite-plugin-pwa` generateSW, precache all assets incl. JSON, fonts, icons; manifest (name, short_name,
     theme/background colors, 192/512/maskable icons, `display: standalone`, portrait); configurable `base`.
   - Acceptance: WHEN offline after first load THEN reload shows Home and Ranged computes scenario 1 = +20.
   - Dependencies: T2.1
-- [ ] **T3.2** Asset compliance
+- [x] **T3.2** Asset compliance
   - Fonts self-hosted; audit icons/images: original or CC-BY, listed in `CREDITS.md` and the About screen; no GW assets.
   - Acceptance: WHEN the built `dist/` is grepped for external URLs THEN none are fetched at runtime.
   - Dependencies: T3.1
-- [ ] **T3.3** Usability pass
+- [x] **T3.3** Usability pass
   - `playwright-utility` screenshots of all screens at 390×844 and 820×1180; check tile ≥ 72 px, total
     readable, ≤ 5 taps for scenario 1 from Home; fix deviations (keep the handoff look).
   - Acceptance: WHEN scenario 1 is performed from Home THEN it takes ≤ 5 taps.

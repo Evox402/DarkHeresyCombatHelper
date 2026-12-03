@@ -3,6 +3,7 @@ import { Header } from '../components/Header';
 const CARDS = [
   { title: 'Icons', text: 'Original silhouette icons drawn for this app in the style of game-icons.net. Any icon later taken from game-icons.net is CC BY 3.0 and gets listed here with its author.' },
   { title: 'Fonts', text: 'Pirata One, VT323, Share Tech Mono, Barlow Condensed. All are SIL Open Font License, bundled with the app (no network).' },
+  { title: 'Full list', text: 'CREDITS.md in the repository lists every asset, font and library with its licence.' },
   { title: 'Legal', text: 'Dark Heresy and Warhammer 40,000 belong to their owners. This unofficial fan tool uses no official artwork, logos or scans. The emblems are original drawings.' },
 ];
 
