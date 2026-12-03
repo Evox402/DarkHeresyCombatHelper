@@ -3,6 +3,12 @@
 Running handoff log. Every session appends before ending. New sessions read the last entry first.
 Tag entries for post-MVP work with the change slug, e.g. `## [2026-09-10] [2026-09-10-export-csv] — ...`.
 
+## [2026-12-03] — Phase 4: deploy workflow + README (partial)
+**Done:** T4.1 `.github/workflows/deploy.yml` (push to main / manual: npm ci, test, lint, build with `BASE_PATH=/<repo-name>/`, upload + deploy Pages). Verified locally that a `BASE_PATH=/DarkHeresyCombatHelper/` build yields base-aware manifest start_url and icon links. T4.2 README + CREDITS written.
+**Not done (owner):** T4.2 stays unchecked — no git remote exists; owner creates the public GitHub repo, enables Pages (Source: GitHub Actions), and I push only after confirmation. The workflow has never run, so T4.1's "site redeploys" is unverified. Phone install/offline check pending the URL.
+**Next:** owner creates repo → push → confirm Actions green → install on phone → check T4.2 → Completion beat (/code-review, SPEC.md update for catalog shape/db/session storage, final worklog).
+**Blockers:** Public repo + push approval.
+
 ## [2026-12-03] — Phase 3: installable offline PWA
 **Done:** T3.1–T3.3. vite-plugin-pwa generateSW (autoUpdate, precache 31 entries / 718 KiB incl. fonts woff2, icons, manifest; navigateFallback), manifest (standalone, portrait, 192/512/maskable PNG, `base`-aware start_url/scope), original cog+plus icon (public/icons, SVG source + PNGs rendered via Playwright), `%BASE_URL%` favicon/apple-touch links. CREDITS.md written; About lists it; dist grep: no external URLs fetched (only namespace/doc strings), 0 external requests at runtime. Verified with `vite preview` + Playwright offline (meta/screens/offline-smoke.mjs): legacy localStorage→Dexie migration works, offline reload shows Home, scenario 1 = +20, target ≤62, **4 taps from Home** (Ranged, Aim Full, Short, In melee; Single is default). Usability (meta/screens/usability.mjs → u-*.png, 9 screens × 390×844 & 820×1180): all tiles ≥78 px tall, ≥117 px wide, no horizontal overflow; 820 px renders the centered phone column per handoff.
 **Not done:** Lighthouse "installable" audit not run (manifest + SW + icons present); real-phone install check belongs to Phase 4.

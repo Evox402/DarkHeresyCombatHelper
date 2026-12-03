@@ -85,7 +85,7 @@ completes the smoke flow; Lighthouse PWA "installable".
 **Depends on:** Phase 3
 
 ### Tasks
-- [ ] **T4.1** CI workflow
+- [x] **T4.1** CI workflow
   - `.github/workflows/deploy.yml`: Node LTS, `npm ci`, `npm test`, `npm run build` with
     `base=/<repo-name>/`, upload + deploy Pages artifact.
   - Acceptance: WHEN a commit lands on main THEN tests run and the site redeploys.
