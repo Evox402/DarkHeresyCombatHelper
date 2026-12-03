@@ -3,6 +3,12 @@
 Running handoff log. Every session appends before ending. New sessions read the last entry first.
 Tag entries for post-MVP work with the change slug, e.g. `## [2026-09-10] [2026-09-10-export-csv] — ...`.
 
+## [2026-12-03] — Phase 2: Dexie persistence + backup
+**Done:** T2.1–T2.3. `src/lib/db.ts`: Dexie flat tables (characters, weapons[characterId,pos], templates, settings{activeCharacterId,keepMode,collapsed,sessions}); `saveAll` (one transaction), `loadAll`; store loads async, writes queued after every mutate; one-time move of Phase 1 localStorage blob; banner if IndexedDB unavailable. Backup `{app,version:1,exportedAt,characters,weapons,templates,activeCharacterId,keepMode}` via `backupText/parseBackup/exportAll/importAll` (app marker + version check, validation, single transaction); import now shows a confirm card before replacing. Keep-mode/pins/templates CRUD already existed from Phase 1; added `state.test.ts` (nextAttack smart/keep/clear, pins, exclusive groups). 34 tests green (db round-trip via fake-indexeddb), tsc/eslint clean. Playwright: create acolyte + weapon → reload → export shows same data; import confirm dialog visible (meta/screens/settings-import.png).
+**Deviations:** no mock-data seed on first run (empty-state UI kept; demoData() stays for tests). Weapon catalog shape still the prototype's (`classes`/`group`/`craft`) vs SPEC (`trainingGroup`/`craftsmanship`) — SPEC to be updated at completion rather than renaming. Selections persist inside `settings.sessions` (per acolyte) instead of SPEC's `selections`.
+**Next:** Phase 3 T3.1 PWA config.
+**Blockers:** None.
+
 ## [2026-12-03] — Phase 1: handoff runs in the repo
 **Done:** T1.1–T1.4. Vite/React/TS/Tailwind v4 project at repo root; prototype (Main.dc.html, custom `<x-dc>` runtime) ported to React: `src/rules/{modifiers,compute,types}.ts` (pure engine), `src/lib/{state,store,format,ui}`, screens Home/Attack/Armory/Catalog/Editor/About + Templates/Chars sheets, HashRouter routes per SPEC. Fonts bundled via @fontsource. 23 Vitest tests (all 14 §8 rows + cap, range bands, halving, disables, flame, helpless, untrained) green; lint, tsc, build green. Playwright 390×844: meta/screens/home.png, ranged.png, ranged-s1.png; scenario 1 = +20, target ≤62, selection survives reload, no console errors.
 **Gap report vs PRD MVP:**

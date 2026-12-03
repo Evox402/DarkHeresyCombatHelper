@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { loadAll, saveAll } from './db';
 import { clone, emptyData, migrate, type AppData } from './state';
 
 const KEY = 'dh-combat-helper.v1';
@@ -7,6 +8,8 @@ interface Store {
   data: AppData;
   toast: string | null;
   purge: boolean;
+  /** False when IndexedDB is unavailable: data lives in memory only. */
+  storageOk: boolean;
   /** Clone data, run `fn`, persist; a returned string becomes a toast. */
   mutate: (fn: (d: AppData) => string | null | void) => void;
   replace: (d: AppData) => void;
@@ -16,28 +19,50 @@ interface Store {
 
 const Ctx = createContext<Store | null>(null);
 
-function load(): AppData {
-  try { const raw = window.localStorage.getItem(KEY); return raw ? migrate(JSON.parse(raw)) : emptyData(); }
-  catch { return emptyData(); }
+/** One-time move of the Phase 1 localStorage blob into IndexedDB. */
+function legacyLocal(): AppData | null {
+  try { const raw = window.localStorage.getItem(KEY); return raw ? migrate(JSON.parse(raw)) : null; }
+  catch { return null; }
 }
-function persist(d: AppData): void {
-  try { window.localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* storage unavailable: keep in memory */ }
+async function load(): Promise<{ data: AppData; ok: boolean }> {
+  try {
+    const stored = await loadAll();
+    if (stored) return { data: stored, ok: true };
+    const legacy = legacyLocal();
+    if (legacy) { await saveAll(legacy); try { window.localStorage.removeItem(KEY); } catch { /* ignore */ } return { data: legacy, ok: true }; }
+    return { data: emptyData(), ok: true };
+  } catch { return { data: legacyLocal() ?? emptyData(), ok: false }; }
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [data, setData] = useState<AppData>(load);
+  const [boot, setBoot] = useState<{ data: AppData; ok: boolean } | null>(null);
+  useEffect(() => {
+    let live = true;
+    load().then((r) => { if (live) setBoot(r); });
+    return () => { live = false; };
+  }, []);
+  if (!boot) return null;
+  return <Inner init={boot.data} initOk={boot.ok}>{children}</Inner>;
+}
+
+function Inner({ init, initOk, children }: { init: AppData; initOk: boolean; children: ReactNode }) {
+  const [data, setData] = useState<AppData>(init);
+  const [storageOk, setStorageOk] = useState(initOk);
   const [toast, setToast] = useState<string | null>(null);
   const [purge, setPurge] = useState(false);
-  const dataRef = useRef(data);
+  const dataRef = useRef<AppData>(init);
+  const writing = useRef<Promise<void>>(Promise.resolve());
   const tt = useRef<number>(0);
   const pt = useRef<number>(0);
-  useEffect(() => { dataRef.current = data; }, [data]);
+  const persist = useCallback((d: AppData) => {
+    writing.current = writing.current.then(() => saveAll(d)).catch(() => setStorageOk(false));
+  }, []);
 
   const showToast = useCallback((t: string) => {
     window.clearTimeout(tt.current); setToast(t);
     tt.current = window.setTimeout(() => setToast(null), 2400);
   }, []);
-  const replace = useCallback((d: AppData) => { dataRef.current = d; setData(d); persist(d); }, []);
+  const replace = useCallback((d: AppData) => { dataRef.current = d; setData(d); persist(d); }, [persist]);
   const mutate = useCallback((fn: (d: AppData) => string | null | void) => {
     const d = clone(dataRef.current);
     const msg = fn(d);
@@ -49,7 +74,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     pt.current = window.setTimeout(() => setPurge(false), 520);
   }, []);
 
-  const value = useMemo(() => ({ data, toast, purge, mutate, replace, showToast, firePurge }), [data, toast, purge, mutate, replace, showToast, firePurge]);
+  const value = useMemo(() => ({ data, toast, purge, storageOk, mutate, replace, showToast, firePurge }), [data, toast, purge, storageOk, mutate, replace, showToast, firePurge]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { Icon } from '../components/Icon';
 import { uid } from '../data/catalog';
 import { cap, glyphs, weaponLine } from '../lib/format';
-import { charOf, emptyData, exportText, newCharacter, parseImport, type Character } from '../lib/state';
+import { backupText, parseBackup } from '../lib/db';
+import { charOf, emptyData, newCharacter, type AppData, type Character } from '../lib/state';
 import { useStore } from '../lib/store';
 import { useUi } from '../lib/ui';
 import { TALENTS, TRAINING } from '../rules/modifiers';
@@ -192,13 +193,19 @@ function DataTab() {
   const [text, setText] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [confirm, setConfirm] = useState(false);
+  const [pending, setPending] = useState<AppData | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const doImport = (src: string) => {
-    const r = parseImport(src);
-    if ('error' in r) { setError(r.error); return; }
-    replace(r.data); setError(null); setText('');
-    const n = r.data.characters.length, t = r.data.templates.length;
+    const r = parseBackup(src);
+    if ('error' in r) { setError(r.error); setPending(null); return; }
+    setError(null); setPending(r.data);
+  };
+  const confirmImport = () => {
+    if (!pending) return;
+    replace(pending); setText('');
+    const n = pending.characters.length, t = pending.templates.length;
+    setPending(null);
     showToast('Imported ' + n + ' acolyte' + (n === 1 ? '' : 's') + ' and ' + t + ' template' + (t === 1 ? '' : 's'));
   };
   const onFile = (e: ChangeEvent<HTMLInputElement>) => {
@@ -210,7 +217,7 @@ function DataTab() {
     e.target.value = '';
   };
   const copy = () => {
-    try { navigator.clipboard.writeText(exportText(data)).then(() => showToast('Backup copied — paste it somewhere safe'), () => showToast('Copy blocked — select the text and copy it')); }
+    try { navigator.clipboard.writeText(backupText(data)).then(() => showToast('Backup copied — paste it somewhere safe'), () => showToast('Copy blocked — select the text and copy it')); }
     catch { showToast('Copy blocked — select the text and copy it'); }
   };
   return (
@@ -220,7 +227,7 @@ function DataTab() {
         <p className="m-0 text-[15px] text-muted">All acolytes, weapons and templates as one JSON backup.</p>
         <button className="dh-btn" onClick={() => setOpen(!open)}>{open ? 'Hide JSON' : 'Show export JSON'}</button>
         {open && (<>
-          <textarea className="dh-textarea min-h-[150px]" readOnly aria-label="Exported JSON" value={exportText(data)} />
+          <textarea className="dh-textarea min-h-[150px]" readOnly aria-label="Exported JSON" value={backupText(data)} />
           <button className="dh-btn primary" onClick={copy}>Copy JSON</button>
         </>)}
       </div>
@@ -232,6 +239,19 @@ function DataTab() {
         <label className="dh-label mt-1 mb-0" htmlFor="paste">…or paste JSON</label>
         <textarea id="paste" className="dh-textarea" value={text} onChange={(e) => { setText(e.target.value); setError(null); }} placeholder='{ "characters": [ … ] }' />
         <button className="dh-btn primary" onClick={() => doImport(text)}>Import pasted JSON</button>
+        {pending && (
+          <div role="alertdialog" aria-label="Confirm import" className="flex flex-col gap-2.5 rounded-[3px] border border-accent bg-[#1e1608] p-3">
+            <strong className="text-[17px] text-accent">Replace all data?</strong>
+            <span className="text-[15px] text-text">
+              This device's {data.characters.length} acolyte{data.characters.length === 1 ? '' : 's'} and {data.templates.length} template{data.templates.length === 1 ? '' : 's'} will
+              be replaced by {pending.characters.length} acolyte{pending.characters.length === 1 ? '' : 's'} and {pending.templates.length} template{pending.templates.length === 1 ? '' : 's'} from the backup.
+            </span>
+            <div className="flex gap-2.5">
+              <button className="dh-btn" onClick={() => setPending(null)}>Cancel</button>
+              <button className="dh-btn danger" onClick={confirmImport}>Replace</button>
+            </div>
+          </div>
+        )}
         {error && (
           <div role="alert" className="flex gap-2.5 rounded-[3px] border border-loss bg-[#1e0c0a] p-3">
             <Icon name="skull" className="flex-none text-loss" />

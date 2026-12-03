@@ -12,10 +12,11 @@ import { Home } from './screens/Home';
 import type { Screen } from './rules/types';
 
 function Shell() {
-  const { toast, purge } = useStore();
+  const { toast, purge, storageOk } = useStore();
   const { sheet, setSheet } = useUi();
   return (
     <div className="dh">
+      {!storageOk && <div role="alert" className="dh-banner">Storage unavailable — data won't be saved</div>}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/:screen" element={<AttackRoute />} />

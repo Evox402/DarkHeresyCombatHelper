@@ -233,22 +233,3 @@ export function applyTemplate(d: AppData, screen: Screen, ids: string[], name: s
   if (screen === 'melee') normalize(d, 'defense');
   return msg ? name + ' applied · ' + msg : name + ' applied';
 }
-
-// ---------- backup ----------
-export function exportText(d: AppData): string {
-  return JSON.stringify({ app: 'dh-combat-helper', v: 1, exportedAt: new Date().toISOString(), characters: d.characters, activeId: d.activeId, templates: d.templates, settings: d.settings }, null, 2);
-}
-
-export function parseImport(text: string): { data: AppData } | { error: string } {
-  let obj: { characters?: unknown; activeId?: string; templates?: Template[]; settings?: AppData['settings'] };
-  try { obj = JSON.parse(text); }
-  catch (e) { return { error: 'Invalid JSON — ' + (e instanceof Error ? e.message : 'could not parse') }; }
-  if (!obj || typeof obj !== 'object' || !Array.isArray(obj.characters)) return { error: 'Not a DH Combat Helper backup: missing "characters" list' };
-  const chars = obj.characters as Character[];
-  const bad = chars.findIndex((c) => !c || typeof c.name !== 'string' || (c.weapons && !Array.isArray(c.weapons)));
-  if (bad >= 0) return { error: 'Acolyte #' + (bad + 1) + ' has no name or a broken weapon list' };
-  const d = migrate({ characters: chars, activeId: obj.activeId, templates: obj.templates || [], settings: obj.settings || {}, sessions: {} });
-  d.characters.forEach((c) => { if (!c.id) c.id = uid('c'); c.weapons.forEach((w) => { if (!w.id) w.id = uid('w'); }); });
-  if (!d.characters.find((c) => c.id === d.activeId)) d.activeId = d.characters[0] ? d.characters[0].id : null;
-  return { data: d };
-}

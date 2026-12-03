@@ -97,3 +97,5 @@ body { color: var(--color-text); font-family: var(--font-sans); font-size: 16px;
 .dh-header { flex:none; display:flex; align-items:center; gap:4px; height:60px; padding:6px; border-bottom:1px solid var(--border); background:#0d0f0a; }
 .dh-glyph { font-family:var(--font-mono); font-size:11px; padding:1px 4px; border:1px solid #5a4a24; border-radius:2px; color:var(--accent); }
 .dh-sheet { position:relative; display:flex; flex-direction:column; border-top:2px solid var(--accent); background:#0f110b; border-radius:8px 8px 0 0; box-shadow:0 -12px 40px rgba(0,0,0,.7); }
+
+.dh-banner { position:absolute; top:0; left:0; right:0; z-index:60; padding:6px 12px; background:#3a1410; border-bottom:1px solid var(--loss); color:var(--text-primary); font-size:14px; font-weight:600; text-align:center; }

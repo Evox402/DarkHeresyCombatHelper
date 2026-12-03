@@ -42,16 +42,16 @@ screenshot of Home and Ranged at 390×844.
 **Depends on:** Phase 1
 
 ### Tasks
-- [ ] **T2.1** Dexie schema per SPEC Data Models
+- [x] **T2.1** Dexie schema per SPEC Data Models
   - Align `src/lib/db.ts` to SPEC (characters, weapons, templates, settings). Migrate handoff mock
     data to seed-on-first-run only if empty.
   - Acceptance: WHEN the app reloads THEN the active character, weapons and selected tiles are unchanged.
   - Dependencies: T1.2
-- [ ] **T2.2** Export / import
+- [x] **T2.2** Export / import
   - `exportAll()` / `importAll()` with version check, single transaction, confirm dialog; Settings screen buttons.
   - Acceptance: WHEN an exported file is imported into a cleared app THEN data matches (Vitest with fake-indexeddb).
   - Dependencies: T2.1
-- [ ] **T2.3** Templates + keep-mode + pins
+- [x] **T2.3** Templates + keep-mode + pins
   - Preset templates per screen in code; save/rename/delete user templates; `nextSelection()` per
     keep-mode with pins; unit tests for nextSelection.
   - Acceptance: WHEN Next attack is pressed in smart mode THEN action groups clear, scene groups and pinned tiles stay.
