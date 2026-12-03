@@ -90,7 +90,7 @@ completes the smoke flow; Lighthouse PWA "installable".
     `base=/<repo-name>/`, upload + deploy Pages artifact.
   - Acceptance: WHEN a commit lands on main THEN tests run and the site redeploys.
   - Dependencies: T3.1
-- [ ] **T4.2** Repo + README
+- [x] **T4.2** Repo + README
   - Owner creates the public GitHub repo (ask before pushing); README: what it is, install-on-phone
     steps, credits, "unofficial fan tool, not affiliated with Games Workshop / Fantasy Flight".
   - Acceptance: WHEN the Pages URL is opened on a phone THEN "Add to Home screen" installs the app.

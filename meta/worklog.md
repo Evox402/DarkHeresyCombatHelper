@@ -3,6 +3,11 @@
 Running handoff log. Every session appends before ending. New sessions read the last entry first.
 Tag entries for post-MVP work with the change slug, e.g. `## [2026-09-10] [2026-09-10-export-csv] — ...`.
 
+## [2026-12-03] — Phase 4: published
+**Done:** Public repo github.com/Evox402/DarkHeresyCombatHelper created; removed claude-design-input/ + initialInstructions.md (duplicates); pushed main; Pages enabled (build_type=workflow); Actions run green (tests, lint, build, deploy). Live: https://evox402.github.io/DarkHeresyCombatHelper/ — Playwright against the live URL: SW installs, offline reload works, scenario 1 = +20 / ≤62, 4 taps, no errors. T4.2 checked except the real-phone "Add to Home screen" check (owner).
+**Remaining:** Completion beat (/code-review, SPEC.md update: catalog field names, sessions in settings, backup format), Actions Node 20 deprecation notice (bump action versions later). CLAUDE.md / design_guideline.md still mention claude-design-input/ (CLAUDE.md not editable by me).
+**Blockers:** None.
+
 ## [2026-12-03] — Phase 4: deploy workflow + README (partial)
 **Done:** T4.1 `.github/workflows/deploy.yml` (push to main / manual: npm ci, test, lint, build with `BASE_PATH=/<repo-name>/`, upload + deploy Pages). Verified locally that a `BASE_PATH=/DarkHeresyCombatHelper/` build yields base-aware manifest start_url and icon links. T4.2 README + CREDITS written.
 **Not done (owner):** T4.2 stays unchecked — no git remote exists; owner creates the public GitHub repo, enables Pages (Source: GitHub Actions), and I push only after confirmation. The workflow has never run, so T4.1's "site redeploys" is unverified. Phone install/offline check pending the URL.
