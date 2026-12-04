@@ -3,6 +3,11 @@
 Running handoff log. Every session appends before ending. New sessions read the last entry first.
 Tag entries for post-MVP work with the change slug, e.g. `## [2026-09-10] [2026-09-10-export-csv] — ...`.
 
+## [2026-12-04] — MVP released (v0.1.0)
+**Done:** Actions bumped (checkout v7, setup-node v7, upload-pages-artifact v5, deploy-pages v5; run green), design_guideline.md stale reference fixed, tag v0.1.0 + GitHub release. Live: https://evox402.github.io/DarkHeresyCombatHelper/. Owner uses it and files bugs/improvements as GitHub issues.
+**Next:** triage GitHub issues → `/fix` or `/feature`. Known leftovers: CLAUDE.md still mentions claude-design-input/ (owner to edit), real-phone install check.
+**Blockers:** None.
+
 ## [2026-12-03] — Completion: review + SPEC
 **Done:** Full build/test/lint green (35 tests). /code-review (medium, whole diff): fixed duplicate weapon ids on import (regenerated), orphan weapons / bad keepMode rejected, null-tile guards in toggleTile/pinTile, `migrate` drops non-object entries, 4 s load timeout → in-memory fallback + banner, DB reload when a tab regains visibility (stale second tab no longer overwrites). Playwright offline smoke (preview) still +20/≤62/4 taps. SPEC.md updated to shipped shapes (Weapon/Character/Session/ComputeResult, tables, backup format, routes).
 **Left as is (known):** `saveAll` rewrites all tables on every mutation (tiny data; fine); backup excludes sessions/collapsed by design; legacy localStorage key removed only after first successful save — failed save + reload could resurrect it; `.woff` not precached (woff2 only; all target browsers); CLAUDE.md/design_guideline.md still mention deleted claude-design-input/ (CLAUDE.md not editable by agent); Actions node20 deprecation notice; real-phone install check.
