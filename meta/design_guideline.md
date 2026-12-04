@@ -1,9 +1,9 @@
 # Design Guidelines: DH Combat Helper
 
 ## Source of Truth
-Frontend design is owned by the Claude Design handoff bundle at `design-handoff/` (pending — the
-owner builds it in claude.ai/design from `claude-design-input/`). Edit visuals in Claude Design and
-re-export — do not hand-edit colors/typography/components here. Until the bundle exists, the
+Frontend design is owned by the Claude Design handoff bundle at `design-handoff/` (exported from claude.ai/design;
+the upload set `claude-design-input/` was removed from the repo — `meta/` is authoritative). Edit visuals in Claude Design and
+re-export — do not hand-edit colors/typography/components here. The
 "Aesthetic" and "Key interactions" parts of the Claude Design Brief in `meta/PRD.md` are the intent.
 
 ## Bundle Contents
